@@ -414,42 +414,29 @@ Other than the OSI or TCP/IP models, it’s also important to understand some ot
 
 
 Organization	Website	What they are known for:
-IETF
+IETF       https://www.ietf.org/standards/                          Mostly known for developing and publishing "white paper" standards known as Request for Comment (RFC).
+                                                                    Some notable ones are:
+                                                                    * IPv4 (791)
+                                                                    * IPv6 (2460)
+                                                                    * TCP (793)
+                                                                    * UDP (768)
+                                                                    * HTTP 1.1 (2616)
+                                                                    * List of other from Wikipedia
 
-https://www.ietf.org/standards/
+IANA       https://www.iana.org/                                    Controls all internet numbers such as:
+                                                                    * MAC OUI numbers
+                                                                    * Ethertypes
+                                                                    * IPv4 and IPv6 addresses
+                                                                    * IPv4 and IPv6 Multi-cast addresses
+                                                                    * Protocol Numbers
+                                                                    * Port Numbers
+                                                                    * 16/32-bit AS Numbers
+                                                                    * Domain Names (Root)
+                                                                    * ARP Operation Codes
 
-Mostly known for developing and publishing "white paper" standards known as Request for Comment (RFC).
-
-Some notable ones are:
-* IPv4 (791)
-* IPv6 (2460)
-* TCP (793)
-* UDP (768)
-* HTTP 1.1 (2616)
-* List of other from Wikipedia
-
-IANA
-
-https://www.iana.org/
-
-Controls all internet numbers such as:
-* MAC OUI numbers
-* Ethertypes
-* IPv4 and IPv6 addresses
-* IPv4 and IPv6 Multi-cast addresses
-* Protocol Numbers
-* Port Numbers
-* 16/32-bit AS Numbers
-* Domain Names (Root)
-* ARP Operation Codes
-
-IEEE
-
-https://www.ieee.org/
-
-https://en.wikipedia.org/wiki/Institute_of_Electrical_and_Electronics_Engineers
-
-https://en.wikipedia.org/wiki/IEEE_Standards_Association
+IEEE       https://www.ieee.org/                                   
+           https://en.wikipedia.org/wiki/Institute_of_Electrical_and_Electronics_Engineers
+           https://en.wikipedia.org/wiki/IEEE_Standards_Association
 
 Most notably they developed standards for Local Area Networks (802 series) such as:
 
