@@ -1762,6 +1762,7 @@ Routers, also called Gateways, are layer 3 devices that make their forwarding de
 
 
 
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/c69c630b-5ec4-4331-8ba3-c0f12bd0e142)
 Routing Example
 
 
@@ -1774,206 +1775,181 @@ References:
 https://en.wikipedia.org/wiki/Routing
 
 
-
-Instructor Note
-Instructor Notes
-
-
-
-2.2.1 Discuss Routing Tables
+### 2.2.1 Discuss Routing Tables
 A router’s job is to connect different networks. To do this the router must have a routing table that contains the networks known by the router to be able to forward on the packet. In this and the following sections it will be discussed what and how these network routes are added.
 
 First we need to understand the different types of networks that you may see in a routing table.
 
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/2f384af0-6974-4b73-87d3-5a9cee75b9ea)
 Routing Table Anatomy
 
 
-Ultimate route is any routing table entry that has a next-hop IPv4 address, exit interface, or both.
+* Ultimate route is any routing table entry that has a next-hop IPv4 address, exit interface, or both.
 
-Level 1 route is any route with the subnet mask (CIDR) is equal to or less than the classful mask of the network address. A level 1 route can be a:
+* Level 1 route is any route with the subnet mask (CIDR) is equal to or less than the classful mask of the network address. A level 1 route can be a:
 
-Network route - A network route that has a subnet mask equal to that of the classful mask.
+    * Network route - A network route that has a subnet mask equal to that of the classful mask.
 
-Class A - 255.0.0.0 (/8)
+        * Class A - 255.0.0.0 (/8)
 
-Class B - 255.255.0.0 (/16)
+        * Class B - 255.255.0.0 (/16)
 
-Class C - 255.255.255.0 (/24)
+        * Class C - 255.255.255.0 (/24)
 
-Supernet route - A network route with a mask less (smaller) than the classful mask.
+    * Supernet route - A network route with a mask less (smaller) than the classful mask.
 
-192.168.0.0/16
+        * 192.168.0.0/16
 
-These can be a range of IP addresses aggregated into a single, larger network address.
+        * These can be a range of IP addresses aggregated into a single, larger network address.
 
-Commonly used as network summary routes.
+        * Commonly used as network summary routes.
 
-Default route - A default route is a static route with the address 0.0.0.0/0 or ::.
+    * Default route - A default route is a static route with the address 0.0.0.0/0 or ::.
 
-Parent route is a level 1 network that is subnetted. A parent route will never be an ultimate route.
+* Parent route is a level 1 network that is subnetted. A parent route will never be an ultimate route.
 
-Level 2 child route are the subnets of a classful network address.
+* Level 2 child route are the subnets of a classful network address.
 
 Different Routing Tables are displayed below.
 
 Cisco Routing Table Example
 
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/e9c715d5-979e-41da-856c-3512ae1a6555)
 Cisco Routing Table Example
 
 
 Foundry Routing Table Example
 
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/915f48fb-2a33-487f-94d4-9c97e713ec2a)
 Foundry Routing Table Example
 
 
 Juniper Routing Table Example
 
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/798d4c1d-b987-40e6-abca-0aee4753a341)
 Juniper Routing Table Example
 
 
 Dell Routing Table Example
 
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/0dfd799c-c175-4d83-aacf-eef8a27bb2a7)
 Dell Routing Table Example
 
 
-The primary functions of a router are to:
+* The primary functions of a router are to:
 
-Determine the best path to send packets.
+    * Determine the best path to send packets.
 
-Builds and maintains routing tables to make this determination.
+        * Builds and maintains routing tables to make this determination.
 
-Uses directly connected networks, static routes, and dynamic routing protocols to assist in building and maintaining this routing table.
+        * Uses directly connected networks, static routes, and dynamic routing protocols to assist in building and maintaining this routing table.
 
-Forward packets toward their destination (this is called routing).
+    * Forward packets toward their destination (this is called routing).
 
-Strips the Frame header off packet from incoming interface.
+        * Strips the Frame header off packet from incoming interface.
 
-Adds new Frame header to packet for outgoing interface.
+        * Adds new Frame header to packet for outgoing interface.
 
-Similar to switches where it builds a CAM table built of MAC address to determine how to forward frames towards the destination, the router builds routing tables on where and how to forward packets. The router builds the table including information such as Route Source, Destination Network/CIDR, AD, Metric, Next-hop address, Route Timestamp and Outgoing Interface. As shown in the figure below.
+* Similar to switches where it builds a CAM table built of MAC address to determine how to forward frames towards the destination, the router builds routing tables on where and how to forward packets. The router builds the table including information such as Route Source, Destination Network/CIDR, AD, Metric, Next-hop address, Route Timestamp and Outgoing Interface. As shown in the figure below.
 
 
-
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/083f7aaf-1133-4d31-be57-3a38bb48eb29)
 Routing Table Entry
 
 
-The routing table includes routes to what it determines is the "best route" to the destination network. When a packet enters a router it will be decapsulated. The frame is stripped off and it will examine the destination address in the packet. Using this address it looks to find the "best match" in the routing table. Once the best match is determined it will use the next hop address and exit interface. It will re-encapsulate the packet into the appropriate frame for the exiting interface network and send it out.
+* The routing table includes routes to what it determines is the "best route" to the destination network. When a packet enters a router it will be decapsulated. The frame is stripped off and it will examine the destination address in the packet. Using this address it looks to find the "best match" in the routing table. Once the best match is determined it will use the next hop address and exit interface. It will re-encapsulate the packet into the appropriate frame for the exiting interface network and send it out.
 
 
-
-Packet Routing Flow Packet Routing Flow
-
-
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/08566b20-3791-4ffd-80c4-8fc4b1fed176)
+Packet Routing Flow
 
 Best Route = Longest Match
 
-Routers compare the destination address in the incoming packet to its entries in the routing table. It matches the address (bit by bit) to all the table entries and looks for the longest bit match it can find. Starting at the far left, it compares the bits up to the amounts of bits in the CIDR mask. (i.e. a /12 mask will match 12 bits and a /24 will match 24 bits.)
+* Routers compare the destination address in the incoming packet to its entries in the routing table. It matches the address (bit by bit) to all the table entries and looks for the longest bit match it can find. Starting at the far left, it compares the bits up to the amounts of bits in the CIDR mask. (i.e. a /12 mask will match 12 bits and a /24 will match 24 bits.)
 
-Since the IP packet only contains the IP address and not the subnetmask, the router does not know what network the address belongs to. So this matching process tries to narrow down the address to a list of "known" networks.
+* Since the IP packet only contains the IP address and not the subnetmask, the router does not know what network the address belongs to. So this matching process tries to narrow down the address to a list of "known" networks.
 
-Once a route with the most matched bits is found, it will forward the packet to the next-hop ip address in the table entry and re-encapsulate the packet into a new frame appropriate for the exiting interface.
+* Once a route with the most matched bits is found, it will forward the packet to the next-hop ip address in the table entry and re-encapsulate the packet into a new frame appropriate for the exiting interface.
 
 
 
 Routing Table Matching Process
 
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/d3f0c5cb-6f68-420d-a667-904f412ab031)
 Routing Table Matching Process
 
 
 Administrative Distance
 
-Routers uses an AD to determine the best source route to install into the IP routing table. The AD represents the "trustworthiness" of the route; the lower the AD, the more trustworthy the route source.
+* Routers uses an AD to determine the best source route to install into the IP routing table. The AD represents the "trustworthiness" of the route; the lower the AD, the more trustworthy the route source.
 
-For example, if a router learned about the 10.0.0.0/24 from EIGRP, OSPF and RIP, the EIGRP route entry would be in installed into the routing table. This is because EIGRP AD 90 is lower than OSPF AD 110 and RIP AD 120.
+* For example, if a router learned about the 10.0.0.0/24 from EIGRP, OSPF and RIP, the EIGRP route entry would be in installed into the routing table. This is because EIGRP AD 90 is lower than OSPF AD 110 and RIP AD 120.
 
-If anything should happen with the EIGRP route then the OSPF route is installed into the routing table.
+    * If anything should happen with the EIGRP route then the OSPF route is installed into the routing table.
 
 
 
 Route AD
 
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/d8717172-90df-4d38-b580-0e4d16ffaee9)
 Administrative Distance
 
 
 
-What if the router learned of the same network route via the same routing protocol?
+* What if the router learned of the same network route via the same routing protocol?
 
-Metric(s) then comes into account to determine the best path to a destination network.
+    * Metric(s) then comes into account to determine the best path to a destination network.
 
-Using 2 or more routes to a destination network is called "Load Balancing".
+    * Using 2 or more routes to a destination network is called "Load Balancing".
 
-Many routing protocols only allow "equal cost" load balancing. This means that the metric must be the same for each "Best route".
+    * Many routing protocols only allow "equal cost" load balancing. This means that the metric must be the same for each "Best route".
 
-Some routing protcols do allow unequal cost load balancing. This is where it can use the primary route as well as other routes that are close to the best route.
+    * Some routing protcols do allow unequal cost load balancing. This is where it can use the primary route as well as other routes that are close to the best route.
 
 Metric
 
 Some of the most common metrics that routing protocols can use are:
 
-hop
+* hop
 
-bandwidth
+* bandwidth
 
-delay
+* delay
 
-reliability
+* reliability
 
-load
+* load
 
-MTU
+* MTU
 
-cost
+* cost
 
-administratively defined
+* administratively defined
 
 
 
 Routing Protocol with Metric Name
-
-RIP
-
-Hop count
-
-EIGRP
-
-Bandwidth, Delay, Load, Reliability
-
-OSPF
-
-Cost (Bandwidth)
-
-IS-IS
-
-Cost (Assigned by Admin)
-
-BGP
-
-Policy assigned by Admin
-
+```
+RIP             Hop count
+EIGRP           Bandwidth, Delay, Load, Reliability
+OSPF            Cost (Bandwidth)
+IS-IS           Cost (Assigned by Admin)
+BGP             Policy assigned by Admin
+```
 
 
 Security Concern with the router lookup process
 
-The IPv4 protocol has an options field in its header and it is possible to add source routing information to specify the specific path for traffic to take regardless of what is in the routing table. This can allow attackers to manipulate the flow of traffic and possibly bypass some network security devices.
+* The IPv4 protocol has an options field in its header and it is possible to add source routing information to specify the specific path for traffic to take regardless of what is in the routing table. This can allow attackers to manipulate the flow of traffic and possibly bypass some network security devices.
 
-Typically an IPv4 packet does not include options and can easily be scanned for using BPF filters.
+* Typically an IPv4 packet does not include options and can easily be scanned for using BPF filters.
 
-ip[0] & 0x0f > 5
+    * ip[0] & 0x0f > 5
 
-Soon we will discuss routing protocols. By understanding the operation of these protocols a malicious attacker can "inject" fake routing updates in order to change your routing scheme.
-
-
-
-References:
+* Soon we will discuss routing protocols. By understanding the operation of these protocols a malicious attacker can "inject" fake routing updates in order to change your routing scheme.
 
 
-
-Instructor Note
-Instructor Notes
-
-
-
-2.2.2 Dynamic Routing Protocols operation and vulnerabilities
+### 2.2.2 Dynamic Routing Protocols operation and vulnerabilities
 Operation
 
 Dynamic routing protocols allow the automated updating of network routes within a routing Autonomous System (AS) network. Different routing protocols have different Administrative Distances (AD) and metrics to be used for route selection and entry into the routing table.
@@ -1981,169 +1957,137 @@ Dynamic routing protocols allow the automated updating of network routes within 
 When the router is configured with a dynamic routing protocol, and finds neighboring routers with the same routing protocols, it will begin to share and learn about remote networks storing this information in the Router Information Database (RIB). This will be used to populate the routing table.
 
 
-
-References:
-
-
-
-Instructor Note
-Instructor Notes
-
-
-
-2.2.2.1 Classful vs Classless
+#### 2.2.2.1 Classful vs Classless
 Classful vs Classless
 
-
-Routing protocols are either Classful or Classless.
-
-Classful routing protocols (RIPv1 and IGRP) do not send subnet mask information with their routing updates.
-
-Classless routing protocols (RIPv2, EIGRP, OSPF, and IS-IS) support VLSM and CIDR which include the subnet mask information in their routing updates; classful protocols do not.
-
-IPv6 routing protocols are all considered classless.
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/0329fbe8-8453-4a46-8fe1-d607470b704d)
 
 
+* Routing protocols are either Classful or Classless.
 
-References:
+    * Classful routing protocols (RIPv1 and IGRP) do not send subnet mask information with their routing updates.
+
+    * Classless routing protocols (RIPv2, EIGRP, OSPF, and IS-IS) support VLSM and CIDR which include the subnet mask information in their routing updates; classful protocols do not.
+
+    * IPv6 routing protocols are all considered classless.
 
 
-
-Instructor Note
-Instructor Notes
-
-
-
-2.2.2.2 Routed vs Routing Protocols
+#### 2.2.2.2 Routed vs Routing Protocols
 Routed vs Routing Protocols
+
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/0754115c-c3ad-47db-9ae9-c5d65b0e4069)
 
 
 Routed protocols allows data to be routed. These protocols provide an addressing scheme and sub-netting. The addressing scheme identifies the individual host and the network to which it belongs. Each host address must be unique. All hosts on an internetwork must use the services of a routed protocol to communicate.
 
-IPv4
+* IPv4
 
-IPv6
+* IPv6
 
-IPX
+* IPX
 
-AppleTalk
+* AppleTalk
 
 Routing Protocols are used by routers to communicate routing information with each other. Unless all routes are manually entered into the router, the router needs to learn from other routers about the networks that they know. They use this shared information to populate their routing tables so that they can make better decisions when forwarding routed protocols such as IPv4.
 
 Routing protocols are broken down to 2 types:
 
-Interior Gateway Protocol (IGP) - is a type of protocol used for exchanging routing information between gateways (commonly routers) within an autonomous system
+* Interior Gateway Protocol (IGP) - is a type of protocol used for exchanging routing information between gateways (commonly routers) within an autonomous system
 
-RIP (v1, v2, ng)
+    * RIP (v1, v2, ng)
 
-EIGRP and EIGRP for IPv6
+    * EIGRP and EIGRP for IPv6
 
-OSPF (v2 and v3)
+    * OSPF (v2 and v3)
 
-IS-IS
+    * IS-IS
 
-Exterior Gateway Protocol (EGP) - is a routing protocol used to exchange routing information between autonomous systems
+* Exterior Gateway Protocol (EGP) - is a routing protocol used to exchange routing information between autonomous systems
 
-BGP
+    * BGP
 
 Not all routing protocols support all "routed" protocols. If you are running more than one then its possible that you may have to run additional routing protocols to ensure that those routes are advertised.
 
 
-
-References:
-
-
-
-Instructor Note
-Instructor Notes
-
-
-
-2.2.2.3 IGP vs EGP
+#### 2.2.2.3 IGP vs EGP
 IGP vs EGP
 
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/cae6b8d5-734c-4896-9c63-402305e8ca4c)
 
-Interior Gateway Protocols (IGP):
 
-Routing protocols that are used within an Autonomous System (AS).
+* Interior Gateway Protocols (IGP):
 
-Referred to as intra-AS routing.
+    * Routing protocols that are used within an Autonomous System (AS).
 
-Organizations and service providers IGPs on their internal networks.
+    * Referred to as intra-AS routing.
 
-IGPs include RIP, EIGRP, OSPF, and IS-IS.
+    * Organizations and service providers IGPs on their internal networks.
 
-Exterior Gateway Protocols (EGP):
+    * IGPs include RIP, EIGRP, OSPF, and IS-IS.
 
-Used primarily for routing between autonomous systems.
+* Exterior Gateway Protocols (EGP):
 
-Referred to as inter-AS routing.
+    * Used primarily for routing between autonomous systems.
 
-Service providers and large companies will interconnect their AS using an EGP.
+    * Referred to as inter-AS routing.
 
-The Border Gateway Protocol (BGP) is the only currently viable EGP and is the official routing protocol used by the Internet.
+    * Service providers and large companies will interconnect their AS using an EGP.
+
+    * The Border Gateway Protocol (BGP) is the only currently viable EGP and is the official routing protocol used by the Internet.
 
 https://www.vskills.in/certification/tutorial/basic-network-support/routing-protocol-igp-and-egp-and-algorithms/
 
 
-
-References:
-
-
-
-Instructor Note
-Instructor Notes
-
-
-
-2.2.2.4 Autonomous Systems
+#### 2.2.2.4 Autonomous Systems
 IANA and RIRs
 
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/a15769bc-5d60-40fb-b4a4-4079ece0f77a)
 IANA
 
 
-IANA Regional Internet Registries (RIR):
+* IANA Regional Internet Registries (RIR):
 
-RIRs work in coordination with IANA to ensure the fair and efficient distribution of IP address resources globally. IANA allocates large blocks of IP addresses to the RIRs, and the RIRs, in turn, allocate smaller blocks of IP addresses to ISPs, organizations, and end-users within their respective regions. This hierarchical distribution system helps manage the limited pool of IPv4 addresses and ensure that IP address resources are allocated efficiently and fairly.
+    * RIRs work in coordination with IANA to ensure the fair and efficient distribution of IP address resources globally. IANA allocates large blocks of IP addresses to the RIRs, and the RIRs, in turn, allocate smaller blocks of IP addresses to ISPs, organizations, and end-users within their respective regions. This hierarchical distribution system helps manage the limited pool of IPv4 addresses and ensure that IP address resources are allocated efficiently and fairly.
 
-ARIN (American Registry for Internet Numbers):
+    * ARIN (American Registry for Internet Numbers):
 
-Responsible for the allocation and management of IP addresses in North America, parts of the Caribbean, and sub-equatorial Africa.
+        * Responsible for the allocation and management of IP addresses in North America, parts of the Caribbean, and sub-equatorial Africa.
 
-RIPE NCC (Réseaux IP Européens Network Coordination Centre):
+    * RIPE NCC (Réseaux IP Européens Network Coordination Centre):
 
-Responsible for the allocation and management of IP addresses in Europe, Central Asia, and the Middle East.
+        * Responsible for the allocation and management of IP addresses in Europe, Central Asia, and the Middle East.
 
-APNIC (Asia-Pacific Network Information Centre):
+    * APNIC (Asia-Pacific Network Information Centre):
 
-Responsible for the allocation and management of IP addresses in the Asia-Pacific region.
+         * Responsible for the allocation and management of IP addresses in the Asia-Pacific region.
 
-LACNIC (Latin America and Caribbean Network Information Centre):
+    * LACNIC (Latin America and Caribbean Network Information Centre):
 
-Responsible for the allocation and management of IP addresses in Latin America and parts of the Caribbean.
+        * Responsible for the allocation and management of IP addresses in Latin America and parts of the Caribbean.
 
-AfriNIC (African Network Information Centre):
+    * AfriNIC (African Network Information Centre):
 
-Responsible for the allocation and management of IP addresses in Africa.
+        * Responsible for the allocation and management of IP addresses in Africa.
 
-Autonomous systems
+* Autonomous systems
 
-An Autonomous System (AS) is a collection of IP networks and routers under the control of one entity (such as an Internet service provider, a university, or a large enterprise) that presents a common routing policy to the Internet.
+    * An Autonomous System (AS) is a collection of IP networks and routers under the control of one entity (such as an Internet service provider, a university, or a large enterprise) that presents a common routing policy to the Internet.
 
-Autonomous Systems are identified by unique numbers called Autonomous System Numbers (ASNs), which are assigned by regional Internet registries (RIRs) such as ARIN, RIPE NCC, APNIC, LACNIC, and AfriNIC.
+    * Autonomous Systems are identified by unique numbers called Autonomous System Numbers (ASNs), which are assigned by regional Internet registries (RIRs) such as ARIN, RIPE NCC, APNIC, LACNIC, and AfriNIC.
 
-Each administrative entity is assigned a 16-bit (prior to 2007) or 32-bit number (after 2007) to uniquely identify itself to everyone on the internet.
-
+    * Each administrative entity is assigned a 16-bit (prior to 2007) or 32-bit number (after 2007) to uniquely identify itself to everyone on the internet.
+```
 AS109   CISCO-EU-109 Cisco Systems Global ASN
 AS193   FORD-ASN - Lockheed Martin Western Development Labs
 AS721   DoD Network Information Center Network
 AS3598  MICROSOFT-CORP-AS - Microsoft Corporation
 AS15169 GOOGLE - Google Inc.
-AS numbers are assigned in blocks by the Internet Assigned Numbers Authority (IANA) to Regional Internet registries (RIRs).
+```
+    * AS numbers are assigned in blocks by the Internet Assigned Numbers Authority (IANA) to Regional Internet registries (RIRs).
 
-The appropriate RIR then assigns AS numbers to entities within its designated area from the block assigned by the IANA.
+    * The appropriate RIR then assigns AS numbers to entities within its designated area from the block assigned by the IANA.
 
-Entities wishing to receive an AS number must complete the application process of their local RIR and be approved before being assigned an AS number.
+    * Entities wishing to receive an AS number must complete the application process of their local RIR and be approved before being assigned an AS number.
 
 
 
@@ -2164,47 +2108,35 @@ ARIN: https://ftp.arin.net/pub/stats/arin/
 LACNIC: https://ftp.lacnic.net/pub/stats/lacnic/
 
 
-
-Instructor Note
-Instructor Notes
-
-
-
-2.2.2.5 Distance Vector Routing Protocols
+#### 2.2.2.5 Distance Vector Routing Protocols
 Distance Vector Routing
+
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/fad4004f-7302-478f-a187-e3023d9eb93f)
 
 
 Distance Vector protocols are simplistic in their operation. They share entire routing tables with their directly connected neighbors and from these shared tables they determine two factors:
 
-Distance: This identifies how far away the destination network is from the router and is based on a metric such as the hop count, cost, bandwidth, delay, and more. It takes the learned distance from their neighbor, adds the distance to their neighbor, and this gives them a total distance.
+* Distance: This identifies how far away the destination network is from the router and is based on a metric such as the hop count, cost, bandwidth, delay, and more. It takes the learned distance from their neighbor, adds the distance to their neighbor, and this gives them a total distance.
 
-Vector: This specifies the direction to the remote network. The router advertises a path that it has learned which allows access to a remote network via one of its interfaces.
+* Vector: This specifies the direction to the remote network. The router advertises a path that it has learned which allows access to a remote network via one of its interfaces.
 
 A router using a distance vector routing protocol will not have complete knowledge of the network or the entire path to a remote network. Distance vector protocols is typically called "routing by rumor". This means they only know what their directly connected neighbors tell them.
 
 There are four distance vector IPv4 IGPs:
 
-RIPv1: First generation legacy protocol
+* RIPv1: First generation legacy protocol
 
-RIPv2: Simple distance vector routing protocol
+* RIPv2: Simple distance vector routing protocol
 
-IGRP: First generation Cisco proprietary protocol (obsolete and replaced by EIGRP)
+* IGRP: First generation Cisco proprietary protocol (obsolete and replaced by EIGRP)
 
-EIGRP: Advanced version of distance vector routing
-
-
-
-References:
+* EIGRP: Advanced version of distance vector routing
 
 
-
-Instructor Note
-Instructor Notes
-
-
-
-2.2.2.6 Link State Routing Protocols
+#### 2.2.2.6 Link State Routing Protocols
 Link State Routing
+
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/2d611f52-3c31-4f1f-9139-f72895594a46)
 
 
 Compared to distance vector routing protocols, a router configured with a link-state routing protocol can create a complete view of the network. This is built by gathering information from all of the other routers to build a network topology.
@@ -2213,34 +2145,24 @@ Link state routing protocols tend to flood the network with Link State Advertise
 
 Link-state protocols work best in situations where:
 
-The network design is hierarchical, usually occurring in large networks
+* The network design is hierarchical, usually occurring in large networks
 
-Fast convergence of the network is crucial
+* Fast convergence of the network is crucial
 
-The administrators have good knowledge of the implemented link-state routing protocol
+* The administrators have good knowledge of the implemented link-state routing protocol
 
 There are two link-state IPv4 IGPs:
 
-OSPF: Popular open standards-based routing protocol
+* OSPF: Popular open standards-based routing protocol
 
-IS-IS: Popular in service provider networks
-
-
-
-References:
+* IS-IS: Popular in service provider networks
 
 
-
-Instructor Note
-Instructor Notes
-
-
-
-2.2.2.7 Distance Vector vs Link State
+#### 2.2.2.7 Distance Vector vs Link State
 This chart shows the comparision between different routing protocols:
 
 
-
+```
 Protocol	Type	Convergance	Class	AD	Metric	Hop Limit	Classless	Algorithm	Transport Type	Routing updates
 RIPv1
 
@@ -2449,30 +2371,21 @@ AD: Administrative distance. Trustworthiness of the information source. Higher i
 Algorithm: How it computes the "best path" to the destination network using its metrics.
 Transport Type: How is sends it update over the network.
 Routing updates: Destination address it uses to send updates to neighbor routers supporting the same protocol.
+```
 
 
-
-References:
-
-
-
-Instructor Note
-Instructor Notes
-
-
-
-2.2.2.7 Routing Protocol vulnerabilities
+#### 2.2.2.7 Routing Protocol vulnerabilities
 Like most other protocols, routing protocols are susceptible to various forms of attacks. These attacks are possible if the malicious actor can determine the protocols in use and the networks being advertised. This can be done either from passive sniffing or from a current router configuration file. Some common attacks are:
 
-Distributed Denial of Service (DDOS) - Attackers send more packets to the router than they can handle or process. This will cause the router to drop packets if proper QoS is not implemented.
+* Distributed Denial of Service (DDOS) - Attackers send more packets to the router than they can handle or process. This will cause the router to drop packets if proper QoS is not implemented.
 
-Packet Mistreating Attacks (PMA) - Similar to DOS attacks, packet mistreating injects packets with malicious codes designed to confuse and disrupt the router and network.
+* Packet Mistreating Attacks (PMA) - Similar to DOS attacks, packet mistreating injects packets with malicious codes designed to confuse and disrupt the router and network.
 
-Routing Table Poisoning (RTP) - Attackers can send specially crafted routing protocol packets to the router to poison the router’s tables. Enabling authentication can help mitigate this attack.
+* Routing Table Poisoning (RTP) - Attackers can send specially crafted routing protocol packets to the router to poison the router’s tables. Enabling authentication can help mitigate this attack.
 
-Hit and Run DDOS (HAR) - DDOS attack on a specific network or router.
+* Hit and Run DDOS (HAR) - DDOS attack on a specific network or router.
 
-Persistent Attacks (PA) - similar to hit and run, in which they both look to inject frequent harmful data packages into the router and network, helping the hackers gain control. The attacker can redirect traffic as they want, send wrong routing updates, or simply delete the configuration of that router.
+* Persistent Attacks (PA) - similar to hit and run, in which they both look to inject frequent harmful data packages into the router and network, helping the hackers gain control. The attacker can redirect traffic as they want, send wrong routing updates, or simply delete the configuration of that router.
 
 
 
@@ -2481,13 +2394,7 @@ References:
 https://www.intelligentcio.com/eu/2017/10/16/the-5-most-common-router-attacks-on-a-network/
 
 
-
-Instructor Note
-Instructor Notes
-
-
-
-2.2.2.9 BGP
+#### 2.2.2.9 BGP
 
 
 BGP is one of only 2 Exterior Gateway Routing Protocols (EGP) created. The other called simply Exterior Gateway Protocol (EGP) was developed in 1982 by Eric C Rosen and David Mills and specified in [RFC 827](https://tools.ietf.org/html/rfc827). It was a simple protocol that was eventually made obsolete by BGP version 4 published in [RFC 4271](https://tools.ietf.org/html/rfc4271).
@@ -2496,36 +2403,26 @@ BGP operates differently compared to IGP protocols. Rather than automatically ad
 
 [Wikipedia BGP link](https://en.wikipedia.org/wiki/Border_Gateway_Protocol)
 
-Roadmap of the Internet - If DNS is the "address-book" of the Internet then BGP is the Roadmap or "Google Maps" of the Internet. It defines the path all traffic takes through the Internet. The Internet is nothing more than a web of millions of interconnected networks.
+* Roadmap of the Internet - If DNS is the "address-book" of the Internet then BGP is the Roadmap or "Google Maps" of the Internet. It defines the path all traffic takes through the Internet. The Internet is nothing more than a web of millions of interconnected networks.
 
-Routes traffic between Autonomous System (AS) Number - Internet Service Providers (ISP) and large organizations are assigned an Autonomous System (AS) Number by IANA. Each AS is viewed as a single entity to the rest of the world but within the AS it can contain thousands of subnetworks and routers. [List of AS numbers and owners according to bgplokingglass.com](http://www.bgplookingglass.com/list-of-autonomous-system-numbers)
+* Routes traffic between Autonomous System (AS) Number - Internet Service Providers (ISP) and large organizations are assigned an Autonomous System (AS) Number by IANA. Each AS is viewed as a single entity to the rest of the world but within the AS it can contain thousands of subnetworks and routers. [List of AS numbers and owners according to bgplokingglass.com](http://www.bgplookingglass.com/list-of-autonomous-system-numbers)
 
-Think of an AS like a city or town and highways and interstates are the BGP pathways between them.
+    * Think of an AS like a city or town and highways and interstates are the BGP pathways between them.
 
-Advertises IP CIDR address blocks - Each AS is used to represent a CIDR block(s) of IP addresses and can contain thousands of individual routers and subnetworks. Rather than advertise each individual network address and CIDR throughout the AS like IGP do, BGP is manually configured to advertise "summary routes" that encompass all the internal networks. [How does BGP work video](https://www.youtube.com/watch?v=z8INzy9E628)
+* Advertises IP CIDR address blocks - Each AS is used to represent a CIDR block(s) of IP addresses and can contain thousands of individual routers and subnetworks. Rather than advertise each individual network address and CIDR throughout the AS like IGP do, BGP is manually configured to advertise "summary routes" that encompass all the internal networks. [How does BGP work video](https://www.youtube.com/watch?v=z8INzy9E628)
 
-Think of this like street and building numbers in a town or city.
+    * Think of this like street and building numbers in a town or city.
 
-Establishes Peer relationships - BGP is an application layer protocol that communicates using TCP port 179. ISPs use BGP in order to share routing information with their peers. Each ISP’s edge router uses TCP to establish "peer" relationships between other ISP edge routers in another AS to share addressing information. Rather than sending their updates to any BGP listening router, BGP must be manually configured to communicate with 'peer' neighbor routers. This eventually forms a web of communicating routers. [APNIC BGP map](http://thyme.apnic.net/BGP/)
+* Establishes Peer relationships - BGP is an application layer protocol that communicates using TCP port 179. ISPs use BGP in order to share routing information with their peers. Each ISP’s edge router uses TCP to establish "peer" relationships between other ISP edge routers in another AS to share addressing information. Rather than sending their updates to any BGP listening router, BGP must be manually configured to communicate with 'peer' neighbor routers. This eventually forms a web of communicating routers. [APNIC BGP map](http://thyme.apnic.net/BGP/)
 
-Complicated configuration - Does not operate and share routes automatically like other IGP. Network addresses must be manually configured to be advertised. Due to lack of trust between ISPs they employ series of filters and policies which makes BGP must harder and more complicated to configure.
+* Complicated configuration - Does not operate and share routes automatically like other IGP. Network addresses must be manually configured to be advertised. Due to lack of trust between ISPs they employ series of filters and policies which makes BGP must harder and more complicated to configure.
 
-This complicated configuration can lead to many errors and attacks over the internet.
+   * This complicated configuration can lead to many errors and attacks over the internet.
 
-Complicated and slow path selection - BGP uses a series of items in its path determination. [BGP path selection reference from CiscoZine.com](https://www.ciscozine.com/bgp-best-path-selection/). "Best Path" in BGP does not mean its the most optimal path. It only routes by AS #'s and not the attributes within the AS themselves. Typically BGP prefers the route that takes the packet through the fewest amount of AS’s.
-
-
-
-References:
+* Complicated and slow path selection - BGP uses a series of items in its path determination. [BGP path selection reference from CiscoZine.com](https://www.ciscozine.com/bgp-best-path-selection/). "Best Path" in BGP does not mean its the most optimal path. It only routes by AS #'s and not the attributes within the AS themselves. Typically BGP prefers the route that takes the packet through the fewest amount of AS’s.
 
 
-
-Instructor Note
-Instructor Notes
-
-
-
-2.2.2.9.1 BGP Hijacking
+##### 2.2.2.9.1 BGP Hijacking
 
 
 Each individual organization has the ability to enforce the policies within their networks. However, there is no one governing organization that can enforce the internet. Each individual network is privately owned and controlled in various countries throughout the world. Each county is governed by their own rules, regulations and laws. To allow for the explosive growth of the Internet, it operated on a "trust" model. This means that ISPs were allowed to connect and share their network information with the rest of the world and were trusted that they would "play nice" with others. There was no way to realistically prevent intentional or accidental advertising of networks that the organization does not own.
@@ -2593,13 +2490,7 @@ https://www.cloudflare.com/learning/security/glossary/bgp-hijacking/
 https://en.wikipedia.org/wiki/BGP_hijacking
 
 
-
-Instructor Note
-Instructor Notes
-
-
-
-2.2.2.9.2 BGP Hijacking Public incidents
+##### 2.2.2.9.2 BGP Hijacking Public incidents
 Below is a list of several examples of BGP Hijacking.
 
 [April 1997](https://web.archive.org/web/20090227181607/http://www.merit.edu/mail.archives/nanog/1997-04/msg00380.html): The ["AS 7007 incident"](https://en.wikipedia.org/wiki/AS_7007_incident)
@@ -2651,13 +2542,7 @@ References:
 https://en.wikipedia.org/wiki/BGP_hijacking#Public_incidents
 
 
-
-Instructor Note
-Instructor Notes
-
-
-
-2.2.2.9.3 BGP Demo
+#####2.2.2.9.3 BGP Demo
 
 
 Step 1:
@@ -2696,13 +2581,7 @@ https://stat.ripe.net/
 http://bgpupdates.potaroo.net/instability/bgpupd.html
 
 
-
-Instructor Note
-Instructor Notes
-
-
-
-2.2.3 Compare Static routing vs. dynamic routing
+### 2.2.3 Compare Static routing vs. dynamic routing
 
 
 References:
@@ -2716,13 +2595,7 @@ https://www.geeksforgeeks.org/difference-between-static-and-dynamic-routing/
 https://www.tutorialspoint.com/difference-between-static-routing-and-dynamic-routing
 
 
-
-Instructor Note
-Instructor Notes
-
-
-
-2.2.3.1 Static Routing
+#### 2.2.3.1 Static Routing
 Static Routing
 
 
@@ -2760,12 +2633,8 @@ https://www.dummies.com/programming/networking/cisco/pros-and-cons-of-static-rou
 
 https://www.hitechwhizz.com/2020/11/5-advantages-and-disadvantages-drawbacks-benefits-of-static-routing.html
 
-Instructor Note
-Instructor Notes
 
-
-
-2.2.3.2 Dynamic Routing
+#### 2.2.3.2 Dynamic Routing
 Dynamic Routing
 
 
@@ -2802,13 +2671,7 @@ References:
 https://www.hitechwhizz.com/2020/11/7-advantages-and-disadvantages-drawbacks-benefits-of-dynamic-routing.html
 
 
-
-Instructor Note
-Instructor Notes
-
-
-
-2.2.3.3 Routing Protocol Security Issues
+#### 2.2.3.3 Routing Protocol Security Issues
 Routing table poisoning - The issue with routing protocols is that they inherently trust neighbors running the same routing protocol. This means that an attacker can "inject" fake or falsified routing updates into the network to either direct traffic to his system or to cause a DOS.
 
 
@@ -2820,13 +2683,7 @@ https://www.giac.org/paper/gcih/239/security-ip-routing-protocols/102313
 https://www.intelligentcio.com/eu/2017/10/16/the-5-most-common-router-attacks-on-a-network/#
 
 
-
-Instructor Note
-Instructor Notes
-
-
-
-2.2.4 Understand First Hop Redundancy Protocols and their vulnerabilities
+### 2.2.4 Understand First Hop Redundancy Protocols and their vulnerabilities
 First Hop Redundancy Protocol
 
 First Hop Redundancy Protocol
@@ -2897,9 +2754,6 @@ https://study-ccna.com/cisco-fhrp-explained/
 https://www.expertnetworkconsultant.com/configuring/understanding-first-hop-redundancy-protocols-fhrp/
 
 https://www.computernetworkingnotes.com/ccna-study-guide/first-hop-redundancy-protocol-explained.html
-
-Instructor Note
-Instructor Notes
 
 
 
