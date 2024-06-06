@@ -278,9 +278,9 @@ Subnetting Example.png
 
     * CIDR’s of less than /24 follow a similar process except the increments can be in the 1st, 2nd, or 3rd octets.
 
-1     2     4    8     16    32    64    128    256
-256   128   64   32    16    8     4     2      1   
-/24   /25   /26  /27   /28   /29   /30   /31    /32
+| 1     2     4    8     16    32    64    128    256 |
+| 256   128   64   32    16    8     4     2      1   |
+| /24   /25   /26  /27   /28   /29   /30   /31    /32 |
 
 ![image](https://github.com/ruppertaj/WOBC/assets/93789685/e47f5838-9122-417a-867b-f136b60094dc)
 
