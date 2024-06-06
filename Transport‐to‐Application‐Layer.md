@@ -3,85 +3,85 @@
 
   - Describe Transport Layer Protocols
 
-Review Well-known, Registered and Dynamic port ranges
+  - Review Well-known, Registered and Dynamic port ranges
 
-Describe TCP reliability using sequence and acknowledgement numbers
+  - Describe TCP reliability using sequence and acknowledgement numbers
 
-Analyze TCP and UDP headers
+  - Analyze TCP and UDP headers
 
-Explain TCP Options
+  - Explain TCP Options
 
-Identify hexadecimal representations of transport layer protocol headers
+  - Identify hexadecimal representations of transport layer protocol headers
 
-Explain OSI Layer 5 protocols and headers
+- Explain OSI Layer 5 protocols and headers
 
-Understand Virtual Private Networks (VPN)
+  - Understand Virtual Private Networks (VPN)
 
-Examine L2TP and PPTP tunning protocols
+  - Examine L2TP and PPTP tunning protocols
 
-Understand proxies
+  - Understand proxies
 
-Examine SOCKS protocol
+  - Examine SOCKS protocol
 
-Examine Network Basic Input Output System (NETBIOS) protocol
+  - Examine Network Basic Input Output System (NETBIOS) protocol
 
-Recognize well-known NetBIOS suffixes (services) and their potential for operational impact
+  - Recognize well-known NetBIOS suffixes (services) and their potential for operational impact
 
-Examine Server Message Block protocol
+  - Examine Server Message Block protocol
 
-Examine Remote Procedure Call (RPC) protocol
+  - Examine Remote Procedure Call (RPC) protocol
 
-Explain OSI Layer 6 functions and responsibilities
+- Explain OSI Layer 6 functions and responsibilities
 
-Explain the presentation layer functions and responsibilities
+  - Explain the presentation layer functions and responsibilities
 
-Explain OSI Layer 7 protocols and headers
+- Explain OSI Layer 7 protocols and headers
 
-Analyze Telnet protocol
+  - Analyze Telnet protocol
 
-Analyze Secure Shell Protocol (SSH)
+  - Analyze Secure Shell Protocol (SSH)
 
-Analyze Hypertext Transfer Protocol (Secure) (HTTP(s))
+  - Analyze Hypertext Transfer Protocol (Secure) (HTTP(s))
 
-Analyze Domain Name System (DNS) protocol
+  - Analyze Domain Name System (DNS) protocol
 
-Examine DNS usage with UDP and TCP
+  - Examine DNS usage with UDP and TCP
 
-Explain DNS Records
+  - Explain DNS Records
 
-Explain DNS architecture
+  - Explain DNS architecture
 
-Analyze File Transfer Protocol (FTP)
+  - Analyze File Transfer Protocol (FTP)
 
-Analyze Trivial File Transfer Protocol (TFTP)
+  - Analyze Trivial File Transfer Protocol (TFTP)
 
-Analyze Simple Mail Transfer Protocol (SMTP)
+  - Analyze Simple Mail Transfer Protocol (SMTP)
 
-Analyze Post Office Protocol (POP)
+  - Analyze Post Office Protocol (POP)
 
-Analyze Internet Message Access Protocol (IMAP)
+  - Analyze Internet Message Access Protocol (IMAP)
 
-Analyze Dynamic Host Configuration Protocol (DHCP) version 4 and 6 protocol
+  - Analyze Dynamic Host Configuration Protocol (DHCP) version 4 and 6 protocol
 
-Explain DHCP Vulnerabilities
+  - Explain DHCP Vulnerabilities
 
-Analyze Network Time Protocol (NTP) and vulnerability
+  - Analyze Network Time Protocol (NTP) and vulnerability
 
-Analyze Terminal Access Controller Access-Control System Plus (TACACS+) Protocol
+  - Analyze Terminal Access Controller Access-Control System Plus (TACACS+) Protocol
 
-Analyze Remote Authentication Dial-In User Service (RADIUS) protocol
+  - Analyze Remote Authentication Dial-In User Service (RADIUS) protocol
 
-Analyze Diameter Protocol
+  - Analyze Diameter Protocol
 
-Analyze Simple Network Management Protocol (SNMP)
+  - Analyze Simple Network Management Protocol (SNMP)
 
-Analyze Real-time Transport Protocol (RTP)
+  - Analyze Real-time Transport Protocol (RTP)
 
-Analyze Remote Desktop Protocol (RDP)
+  - Analyze Remote Desktop Protocol (RDP)
 
-Analyze Kerberos
+  - Analyze Kerberos
 
-Analyze Lightweight Directory Access Protocol (LDAP)
+  - Analyze Lightweight Directory Access Protocol (LDAP)
 
 
 
@@ -96,42 +96,32 @@ Finally, Layer 7 (Application layer) protocols encompass a wide range of applica
 In summary, the functions and protocols at Layers 4 through 7 of the OSI model are critical components of cybersecurity, enabling secure and reliable communication, managing network traffic, and providing essential application-layer services. By understanding and leveraging these protocols effectively, cybersecurity professionals can enhance network security, protect against cyber threats, and ensure the confidentiality, integrity, and availability of critical assets and information.
 
 
-
-References:
-
-
-
-Instructor Note
-Instructor Notes
-
-
-
-3.1 Explain OSI Layer 4 ports, protocols and headers
+## 3.1 Explain OSI Layer 4 ports, protocols and headers
 Layer 4 of the OSI (Open Systems Interconnection) model is the Transport Layer. The Transport Layer is responsible for providing end-to-end communication between hosts, ensuring that data is reliably delivered and that communication sessions are established, maintained, and terminated.
 
-The two main protocols at this layer are:
+- The two main protocols at this layer are:
 
-TCP (Transmission Control Protocol) provides reliable, connection-oriented communication by establishing a connection, ensuring data delivery, and handling error detection and recovery. TCP is commonly used for applications that require reliable and ordered delivery of data, such as web browsing, email, and file transfer.
+  - TCP (Transmission Control Protocol) provides reliable, connection-oriented communication by establishing a connection, ensuring data delivery, and handling error detection and recovery. TCP is commonly used for applications that require reliable and ordered delivery of data, such as web browsing, email, and file transfer.
 
-The protocol data unit (PDU) for TCP is Segment.
+   - The protocol data unit (PDU) for TCP is Segment.
 
-TCP Header: The TCP header contains fields such as source port, destination port, sequence number, acknowledgment number, checksum, and control flags (e.g., SYN, ACK, FIN). These fields are used to establish connections, manage data transmission, and handle flow control and error recovery.
+   - TCP Header: The TCP header contains fields such as source port, destination port, sequence number, acknowledgment number, checksum, and control flags (e.g., SYN, ACK, FIN). These fields are used to establish connections, manage data transmission, and handle flow control and error recovery.
 
-UDP (User Datagram Protocol) provides unreliable, connectionless communication by sending data packets without establishing a connection or ensuring delivery. UDP is commonly used for real-time applications, multimedia streaming, DNS, and other applications where low overhead and minimal delay are preferred over reliability.
+  - UDP (User Datagram Protocol) provides unreliable, connectionless communication by sending data packets without establishing a connection or ensuring delivery. UDP is commonly used for real-time applications, multimedia streaming, DNS, and other applications where low overhead and minimal delay are preferred over reliability.
 
-The protocol data unit (PDU) for UDP is Datagram.
+   - The protocol data unit (PDU) for UDP is Datagram.
 
-UDP Header: The UDP header contains fields such as source port, destination port, length, and checksum. Unlike TCP, UDP does not include sequence numbers, acknowledgment numbers, or control flags, as it provides a simple, connectionless transport mechanism without reliability features.
+   - UDP Header: The UDP header contains fields such as source port, destination port, length, and checksum. Unlike TCP, UDP does not include sequence numbers, acknowledgment numbers, or control flags, as it provides a simple, connectionless transport mechanism without reliability features.
 
-Addressing used at this layer are ports.
+- Addressing used at this layer are ports.
 
-Ports are communication endpoints that allow multiple applications or services to run on a single device and communicate over a network. Ports are identified by numbers ranging from 0 to 65535.
+  - Ports are communication endpoints that allow multiple applications or services to run on a single device and communicate over a network. Ports are identified by numbers ranging from 0 to 65535.
 
-Well-known ports (0-1023) are reserved for specific services, such as HTTP (port 80) and SMTP (port 25).
+    - Well-known ports (0-1023) are reserved for specific services, such as HTTP (port 80) and SMTP (port 25).
 
-Registered ports (1024-49151) are used by applications and services registered with the Internet Assigned Numbers Authority (IANA).
+   - Registered ports (1024-49151) are used by applications and services registered with the Internet Assigned Numbers Authority (IANA).
 
-Dynamic or private ports (49152-65535) are available for temporary use by client applications when establishing connections.
+   - Dynamic or private ports (49152-65535) are available for temporary use by client applications when establishing connections.
 
 
 
