@@ -1,6 +1,3 @@
-# NETWORK ACCESS FG
-
-
 # 1.0 Outcomes
 Explain OSI Layer 1 data communications and technologies
 
