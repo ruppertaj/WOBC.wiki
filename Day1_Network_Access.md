@@ -1045,35 +1045,22 @@ Instructor Notes
 
 LAN (Local Area Network) technologies are used to connect devices within a limited geographical area, such as a home, office, or campus.There are many LAN technologies in use today. These technologies are mostly governed by IEEE standards such as:
 
-Technology	     Standard                                   	Advantages                               	Disadvantages
-Ethernet             IEEE 802.3, 802.3u, 802.3z, 802.3ae, 802.3de       Low cost                                        Does not prioritize traffic for QoS
-                                                                        Easy to install maintain and troubleshoot       Cabling infrastructure required
+Technology	     Standard                                   	                Advantages                               	Disadvantages
+Ethernet             IEEE 802.3, 802.3u, 802.3z, 802.3ae, 802.3de                       Low cost                                        Does not prioritize traffic for QoS
+                                                                                        Easy to install maintain and troubleshoot       Cabling infrastructure required
 
-                                                                        Fast and consistent data transfer speed
+                                                                                        Fast and consistent data transfer speed         
 
-Cabling infrastructure required
+Wireless             IEEE 802.11 (WI-Fi 0), 802.11b (Wi-Fi 1), 802.11a (Wi-Fi 2),       No cables                       Network interferance
+                     802.11g (Wi-Fi 3), 802.11n (Wi-Fi 4), 802.11ac (Wi-Fi 5),          Easy install and deployment     Traffic in the open
+                     802.11ax (Wi-Fi 6), 802.11be (Wi-Fi 7)                                                             Authenication needed
+                                                                                                                        Slow and inconsistent data transfer speed
+                                                                                                                        Half Duplex communications
 
-Wireless
+Token Ring           IEEE 802.5                                                         Fair access for all nodes       More complex compared to Ethernet
 
-IEEE 802.11 (WI-Fi 0), 802.11b (Wi-Fi 1), 802.11a (Wi-Fi 2), 802.11g (Wi-Fi 3), 802.11n (Wi-Fi 4), 802.11ac (Wi-Fi 5), 802.11ax (Wi-Fi 6), 802.11be (Wi-Fi 7)
+                                                                                        Eliminates collisions of contention-based access methods
 
-No cables
-Easy install and deployment
-
-Network interferance
-Traffic in the open
-Authenication needed
-Slow and inconsistent data transfer speed
-Half Duplex communications
-
-Token Ring
-
-IEEE 802.5
-
-Fair access for all nodes
-Eliminates collisions of contention-based access methods
-
-More complex compared to Ethernet
 
 This course will be focusing on Ethernet.
 
@@ -1194,7 +1181,7 @@ Data - This is the actual data being transmitted which contains the payload. Thi
 
 Footer - Commonly referred to as the trailer. The contents vary between communication methods or protocols. Usually the cyclical redundancy check (CRC) error-checking component is placed here. This is not always required for each protocol, but is especially important at the data-link layer.
 
-Message Format Image
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/986ffcd4-dfe4-4107-9933-f0b71e74c379)
 Figure 11. Message Format
 
 
@@ -1232,7 +1219,7 @@ Physical = Bits
 
 
 
-Bits_Nibbles_Bytes Comparison Image
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/cc4c38f0-4bf2-4368-8110-7318a1b0d046)
 Figure 12. PDU/SDU Representation
 
 
@@ -1345,7 +1332,7 @@ Instructor Notes
 
 A Layer 2 Ethernet switch uses the destination MAC addresses to make forwarding decisions. It is completely unaware of the protocol being carried in the data portion of the frame, such as an IPv4 packet. The switch makes its forwarding decisions based only on the Layer 2 Ethernet MAC addresses.
 
-Ethernet Frame
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/14356b88-1e46-4f81-8c9f-613a3107f199)
 Figure 13. Ethernet Frame
 
 
@@ -1408,8 +1395,7 @@ Broadcast - Frames are addressed to reach every computer on a given LAN segment 
 FF-FF-FF-FF-FF-FF or FF:FF:FF:FF:FF:FF or ffff.ffff.ffff
 
 
-
-MAC Address
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/95d08614-c2ad-4da0-b7d4-2126444e74f8)
 Figure 14. MAC Address
 
 
@@ -1519,11 +1505,11 @@ Instructor Notes
 
 ##### 1.3.6 Describe the contents of an Ethernet header and frame ##### 
 
-Ethernet Frame Preamble Image
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/164d6b8a-fb8d-48fc-b9ec-316ce1b58eb7)
 Figure 15. Ethernet Frame with preamble
 
 
-Ethernet II Header
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/2cec7db1-72a1-481c-8b1a-6a4f07adb2c6)
 Figure 16. Common Ethernet Type II Frame
 
 
@@ -1629,7 +1615,7 @@ Instructor Notes
 
 An 802.1Q Virtual Local Area Network (VLAN) frame is a type of Ethernet frame that includes additional information for VLAN tagging. This tagging allows network administrators to logically segment a single physical network into multiple virtual networks, known as VLANs, to improve network performance, security, and manageability.
 
-802.1Q Frame
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/0864acab-4316-489d-b16f-42740bf1e7ef)
 Figure 17. 802.1Q VLAN Tagged Frame
 
 
@@ -1833,7 +1819,7 @@ Instructor Notes
 ####### 1.3.7.4 Describe an 802.1AD Double Tagging VLANs ####### 
 
 
-802.1ad Frame
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/45490b68-b92c-4067-80b1-2dbae3fe84cb)
 Figure 18. 801.1ad Frame
 
 
@@ -2006,7 +1992,7 @@ Instructor Notes
 
 The Address Resolution Protocol (ARP) is a networking protocol used to map an IP address to a MAC address within a local network segment. ARP operates at the Data Link Layer (Layer 2) of the OSI model and is essential for communication between devices on the same network.
 
-Ethernet Frame Preamble Image
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/282501dd-73df-4d95-96b1-d5601b88b671)
 
 
 The Address Resolution Protocol (ARP) is a Layer 2 protocol of the OSI model. It is used for discovering the Layer 2 or data link layer address (MAC address or even DLCI (Data Link Connection Identifier for a Frame Relay virtual circuit)), associated with a given Layer 3 or network layer address such as an IPv4 address. This mapping is critical in the operation of IPv4. ARP is replaced with ICMPv6 Neighbor Discovery (ND) Protocol suite when using IPv6.
@@ -2297,7 +2283,7 @@ Instructor Notes
 
 ##### 1.3.10 Explain VTP with its vulnerabilities ##### 
 
-Virtual Trunking Protocol
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/864830e1-81f0-478a-a17c-ff470d5461cd)
 Figure 19. Virtual Trunking Protocol
 
 
@@ -2351,7 +2337,7 @@ Instructor Notes
 
 ##### 1.3.11 Explain DTP with its vulnerabilities ##### 
 
-Dynamic Trunking Protocol
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/cd987e2b-4eeb-4477-9316-6c8c5c537445)
 Figure 20. Dynamic Trunking Protocol
 
 
@@ -2456,7 +2442,7 @@ Instructor Notes
 
 ##### 1.3.13 Explain STP with its vulnerabilities ##### 
 
-Spanning-Tree Protocol
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/6379845d-8180-40e6-bcf8-ff2b13c14b87)
 Figure 21. Spanning-Tree Protocol
 
 
@@ -2706,7 +2692,7 @@ Must not use this command on any trunk or switch to switch connections.
 
 Without Spanning-Tree
 
-Broadcast Storm
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/7ff445bf-8d1b-40f6-84ac-089fa67ebdfb)
 Figure 22. Broadcast Storm
 
 
