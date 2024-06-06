@@ -1,12 +1,12 @@
 Cyber Common Technical Core - Networking Module
 
 
-NETWORK ACCESS FG
+# NETWORK ACCESS FG
 Cyber
 
 
 
-Table of Contents
+## Table of Contents
 1.0 Outcomes
 1.1 Discuss Networking Standards
 1.1.1 OSI Model
@@ -55,15 +55,18 @@ Table of Contents
 1.3.14 Explain Port Security with its vulnerabilities
 1.3.15 Layer 2 Attack mitigation techniques
 
+
 #########################################################################################
 #########################################################################################
 
-1.0 Outcomes
+# 1.0 Outcomes
 Explain OSI Layer 1 data communications and technologies
+
     Explain and compare binary, decimal, hexadecimal and base64 formats
     Describe LAN topologies and devices
 
 Explain OSI Layer 2 protocols, headers and technologies
+
     Describe LAN technologies and their benefits and hindrances
     Explain why and how frames are interpreted by different devices
     Identify how switches affect network traffic and the visibility of network traffic by other hosts
@@ -79,7 +82,6 @@ Explain OSI Layer 2 protocols, headers and technologies
     Explain STP with its vulnerabilities
     Explain Port Security with its vulnerabilities
     Describe VLANS and Security vulnerabilities
-
 
 
 Outcome: This section of facilitation serves as a cornerstone for reinforcing network fundamentals among students while offering instructors the chance to gauge the requisite level of network-based knowledge necessary for success in subsequent modules. It acts as an informal yet essential component, focusing on crucial aspects such as mathematical operations in networking, standard terminology, comprehension of OSI and TCP/IP models, familiarity with network protocols, proficiency in header construction, and understanding basic routing and switching behaviors and protocols. By solidifying these foundational concepts, students can build a robust understanding of network fundamentals, paving the way for deeper exploration and mastery of advanced topics in subsequent modules.
@@ -101,7 +103,7 @@ References:
 Instructor Note
 Instructor Notes
 
-### 1.1 Discuss Networking Standards ###
+## 1.1 Discuss Networking Standards 
 
 Networking standards play a crucial role in the realm of information technology, acting as the foundational framework that enables diverse devices and systems to communicate effectively within a network. These standards are essentially a set of guidelines, rules, and conventions that prescribe how data should be transmitted, received, and processed across various networked components. Their significance lies in ensuring interoperability and facilitating seamless communication, fostering a cohesive and efficient networking environment. These standards allow for:
 
@@ -140,7 +142,7 @@ Instructor Notes
 
 
 
-##### 1.1.1 OSI Model #####
+### 1.1.1 OSI Model 
 
 The Open Systems Interconnection (OSI) Model is a conceptual framework that standardizes the functions of a telecommunication or computing system into seven abstraction layers. It was developed by the International Organization for Standardization (ISO) to facilitate communication and interoperability between different systems and networks. Each layer in the OSI Model performs specific functions, and the model helps in understanding, designing, and discussing network architecture and protocols. Each layer operates independentantly of the other layers but services the other layers.
 
@@ -399,48 +401,14 @@ The OSI model describes networking functions as a set of layered, modular compon
 
 
 Table 1. The OSI Model
-OSI Layer	PDU	Common Protocols
-7 - Application
-
-Data
-
-DNS, HTTP, TELNET
-
-6 - Presentation
-
-Data
-
-SSL, TLS, JPEG, GIF
-
-5 - Session
-
-Data
-
-NetBIOS, PPTP, RPC, NFS
-
-4 - Transport
-
-Segment/Datagram
-
-TCP, UDP
-
-3 - Network
-
-Packet
-
-IP, ICMP, IGMP
-
-2 - Data Link
-
-Frames
-
-PPP, ATM, 802.2/3 Ethernet, Frame Relay
-
-1 - Physical
-
-Bits
-
-Bluetooth, USB, 802.11 (Wi-Fi), DSL, 1000Base-T
+OSI Layer	                   PDU	                                   Common Protocols
+7 - Application                    Data                                    DNS, HTTP, TELNET
+6 - Presentation                   Data                                    SSL, TLS, JPEG, GIF
+5 - Session                        Data                                    NetBIOS, PPTP, RPC, NFS
+4 - Transport                      Segment/Datagram                        TCP, UDP
+3 - Network                        Packet                                  IP, ICMP, IGMP
+2 - Data Link                      Frames                                  PPP, ATM, 802.2/3 Ethernet, Frame Relay
+1 - Physical                       Bits                                    Bluetooth, USB, 802.11 (Wi-Fi), DSL, 1000Base-T
 
 
 
