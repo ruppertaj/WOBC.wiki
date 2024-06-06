@@ -1779,17 +1779,17 @@ https://gitlab.com/wireshark/wireshark/-/wikis/AddressResolutionProtocol
 
     * ARP Request:
 
-When a device needs to communicate with another device on the same network segment but only knows the destination’s IP address, it broadcasts an ARP request message to the entire network.
+        * When a device needs to communicate with another device on the same network segment but only knows the destination’s IP address, it broadcasts an ARP request message to the entire network.
 
-The ARP request contains the sender’s IP address and MAC address and the IP address of the target device.
+        * The ARP request contains the sender’s IP address and MAC address and the IP address of the target device.
 
     * ARP Reply:
 
-The device with the IP address specified in the ARP request responds with an ARP reply.
+        * The device with the IP address specified in the ARP request responds with an ARP reply.
 
-The ARP reply contains the target device’s MAC address.
+        * The ARP reply contains the target device’s MAC address.
 
-Once the sender receives the ARP reply, it can use the MAC address to address frames destined for the target device.
+        * Once the sender receives the ARP reply, it can use the MAC address to address frames destined for the target device.
 
 * RARP - A request and response in order to resolve the destination L3 (IPv4) address when only the destination L2 (MAC) is known. (This protocol has been deprecated since the widespread use of protocols like BOOTP and DHCP.)
 
@@ -1813,17 +1813,17 @@ Once the sender receives the ARP reply, it can use the MAC address to address fr
 
     * These are commonly used for:
 
-Help in detecting IP conflicts
+        * Help in detecting IP conflicts
 
-Assist in updating other system’s ARP cache
+        * Assist in updating other system’s ARP cache
 
-To inform switches of the MAC address of the client connected to its port
+        * To inform switches of the MAC address of the client connected to its port
 
-Helps pre-load other systems ARP cache when the local systems IP interface comes up
+        * Helps pre-load other systems ARP cache when the local systems IP interface comes up
 
     * Maliciously used to:
 
-Poison a victim’s ARP cache
+        * Poison a victim’s ARP cache
 
 * Proxy ARP - A device (router) answers the ARP queries for IP address that is on a different network.
 
@@ -1836,10 +1836,10 @@ Poison a victim’s ARP cache
     * Maliciously the ARP requests can be intercepted and a Proxy ARP sent as a response to poision the victim’s ARP Cache.
 
 * ARP Cache - is a collection of Layer 2 to Layer 3 address mappings discovered utilizing the ARP request/response process. When a host needs to send a packet both the L2 and L3 addresses are needed. The host will look in this table to determine if it already knows both the L2 and L3 addresses. If the target is not in the table then a ARP request is initiated. The ARP cache can be populated statically but mostly its done dynamically. This cache can be exploited by attackers with the aim to poison the cache with incorrect information to either perform a DoS or MitM.
-
+```
 arp -a
 ip neighbor
-
+```
 
 DEMO of an ARP BROADCAST STORM
 
@@ -1852,15 +1852,9 @@ References:
 https://www.cloudshark.org/captures/ed6ca2889d61
 
 
+### 1.3.9 Explain man-in-the-middle (MitM) with ARP 
 
-Instructor Note
-Instructor Notes
-
-
-
-##### 1.3.9 Explain man-in-the-middle (MitM) with ARP ##### 
-
-Address Resolution Protocol (ARP) attack using Gratuitous ARPs
+* Address Resolution Protocol (ARP) attack using Gratuitous ARPs
 
 When ARP was developed security was not as much of an issue. Over time it was discovered that many protocols could be used in unintended ways. Typically a host will broadcast an ARP request over the network and expects only the intended host to respond. Gratuitous ARP on the other hand is another method that a host can announce itself to the network. All other hosts believe the message and will add this entry into their ARP cache. These are the legitimate uses of ARP but malicious actors can use the open, unencrypted, and unverified nature of the protocol to their own ends.
 
@@ -1869,8 +1863,7 @@ An attacker can broadcast a gratuitous ARP, announcing itself as the networks de
 This process creates a Layer 2 Man in the Middle.
 
 
-
-Proxy ARP and Security Concerns:
+* Proxy ARP and Security Concerns:
 
 Typically a PC will issue an ARP request to get the unknown MAC address of a device when its IP address is known. If the device is on the same network then that device will respond with ARP Reply. If the device happens to be on a different network, the router will respond with its own MAC address. The router responds because it will see that the destination IP address is on a different network and it knows how to get there from its routing tables. The router will respond to the ARP request with its own MAC to tell the host to send all the communication to itself to get to the remote destination. The host will update its ARP cache to reflect the router (default gateway) to be used to reach remote destinations. This is called a Proxy ARP.
 
@@ -1892,17 +1885,11 @@ RFC 5227: https://tools.ietf.org/html/rfc5227
 RFC 5495: https://tools.ietf.org/html/rfc5494
 
 
-
-Instructor Note
-Instructor Notes
-
-
-
-####### 1.3.9.1 Demonstrate man-in-the-middle (MitM) with ARP ####### 
+#### 1.3.9.1 Demonstrate man-in-the-middle (MitM) with ARP  
 
 
 DEMO ARP MitM attack
-
+```
 my_mac = ""             #Insert Your MAC address
 victim1_mac = ""        #Insert victim1 MAC address
 victim1_ip = ""         #Insert victim1 IP address
@@ -1941,7 +1928,7 @@ c.show()
 d.show()
 
 sendp(a/b); sendp(c/d)
-
+```
 
 References:
 
@@ -1954,13 +1941,7 @@ https://tools.ietf.org/html/rfc5227
 https://tools.ietf.org/html/rfc5494
 
 
-
-Instructor Note
-Instructor Notes
-
-
-
-##### 1.3.10 Explain VTP with its vulnerabilities ##### 
+### 1.3.10 Explain VTP with its vulnerabilities 
 
 ![image](https://github.com/ruppertaj/WOBC/assets/93789685/864830e1-81f0-478a-a17c-ff470d5461cd)
 Figure 19. Virtual Trunking Protocol
@@ -1968,34 +1949,24 @@ Figure 19. Virtual Trunking Protocol
 
 VLAN Trunking Protocol (VTP) is a Cisco proprietary protocol that propagates the definition of Virtual Local Area Networks (VLAN) on the whole local area network. VLAN Trunk Protocol (VTP) was developed to help reduce the administration of creating VLANs on all switches within a switched network. To do this, VTP sends VLAN information to all the switches in a VTP domain.
 
-Server - can create, modify or delete VLANs. Can create and forward VTP messages.
+* Server - can create, modify or delete VLANs. Can create and forward VTP messages.
 
-Client - can only adopt VLAN information in VTP messages. Can forward VTP messages.
+* Client - can only adopt VLAN information in VTP messages. Can forward VTP messages.
 
-Transparent - only forwards VTP messages but does not adopt any of the information.
+* Transparent - only forwards VTP messages but does not adopt any of the information.
 
 VTP advertisements are sent over all trunk links. VTP messages advertise the following on its trunk ports:
 
-Management domain
+* Management domain
 
-Configuration revision number
+* Configuration revision number
 
-Known VLANs and their specific parameters
+* Known VLANs and their specific parameters
 
 There are three versions of VTP, version 1, version 2, version 3.
 
 
-
-References:
-
-
-
-Instructor Note
-Instructor Notes
-
-
-
-####### 1.3.10.1 VTP Issue ####### 
+#### 1.3.10.1 VTP Issue
 
 VTP uses the configuration revision number to determine what is the most "up-to-date" VLAN information. Each time the server makes an update it will send a VTP message with a higher revision number. The other switches will see that the message revision number is higher than what they have recorded so they will adopt the information in the message believing it to be more current.
 
@@ -2004,17 +1975,7 @@ The concern is that if you add a new switch to the current VTP domain that has a
 Additionally, an attacker can use this same process to perform a Denial of Service on your VTP-switched network. The attacker can craft their own VTP message and send it over the network. This will cause all the switches in the VTP domain to flush all their VLAN information. This however does not change the VLANs assigned to the ports. The ports will stay assigned to the programmed VLANs. The switch however will no longer be forwarding traffic for those VLANS so the hosts will be isolated until the VLANs are re-introduced to the switch.
 
 
-
-References:
-
-
-
-Instructor Note
-Instructor Notes
-
-
-
-##### 1.3.11 Explain DTP with its vulnerabilities ##### 
+### 1.3.11 Explain DTP with its vulnerabilities 
 
 ![image](https://github.com/ruppertaj/WOBC/assets/93789685/cd987e2b-4eeb-4477-9316-6c8c5c537445)
 Figure 20. Dynamic Trunking Protocol
@@ -2031,13 +1992,7 @@ References:
 https://en.wikipedia.org/wiki/Dynamic_Trunking_Protocol
 
 
-
-Instructor Note
-Instructor Notes
-
-
-
-####### 1.3.11.1 DTP Attack (Switch Spoofing) ####### 
+#### 1.3.11.1 DTP Attack (Switch Spoofing) 
 DTP attacks relate to the VLAN hopping attack discussed earlier. Attackers can craft their own DTP frames in order to negotiate a trunk link between their device and the switchport. This trunking connection would allow the attacker to communicate with all VLANs on the switch and to inject traffic into whatever VLAN they desire. Typically the trunk link will not be "pruned" or allowed VLANs specified so this connection will allow the attacker access to all VLANs on that switch. This attack is sometimes called "Switch Spoofing".
 
 This attack can be mitigated by using the switchport nonegotiate interface command to disable DTP. Additionally you should manually assign switchports to either Access (switchport mode access) or Trunk (switchport mode trunk).
@@ -2051,33 +2006,27 @@ https://www.manageengine.com/products/oputils/tech-topics/switch-spoofing.html
 https://www.exploit-db.com/docs/45050
 
 
+### 1.3.12 Explain CDP, FDP and LLDP and the security vulnerabilities  
 
-Instructor Note
-Instructor Notes
+* Cisco Discovery Protocol (CDP) is a Layer 2, Cisco proprietary protocol used to share information with other directly connected Cisco devices. CDP is protocol and media independent and runs on all Cisco routers, switches, and other devices.
 
+    * CDP Shares information such as:
 
+      1. Type of device
 
-##### 1.3.12 Explain CDP, FDP and LLDP and the security vulnerabilities ##### 
+      2. Hostname
 
-Cisco Discovery Protocol (CDP) is a Layer 2, Cisco proprietary protocol used to share information with other directly connected Cisco devices. CDP is protocol and media independent and runs on all Cisco routers, switches, and other devices.
+      3. Number and type of interface
 
-CDP Shares information such as:
+      4. IP address
 
-Type of device
+      5. IOS software version
 
-Hostname
+    * CDP can be used as a Network Discovery tool as well as assist in network design decisions and troubleshooting.
 
-Number and type of interface
+* Foundry Discovery Protocol (FDP) is a proprietary data link layer protocol, originally developed by Foundry Networks, which was bought by Brocade. Similar to CDP, FDP enables Brocade devices to advertise to other directly connect Brocade devices on the network.
 
-IP address
-
-IOS software version
-
-CDP can be used as a Network Discovery tool as well as assist in network design decisions and troubleshooting.
-
-Foundry Discovery Protocol (FDP) is a proprietary data link layer protocol, originally developed by Foundry Networks, which was bought by Brocade. Similar to CDP, FDP enables Brocade devices to advertise to other directly connect Brocade devices on the network.
-
-Link Layer Discovery Protocol (LLDP) was designed by IEEE 802.1AB to be a vendor-neutral neighbor discovery protocol similar to CDP. LLDP also operates at layer 2 and shares similar information as does CDP with directly connected devices that support LLDP.
+* Link Layer Discovery Protocol (LLDP) was designed by IEEE 802.1AB to be a vendor-neutral neighbor discovery protocol similar to CDP. LLDP also operates at layer 2 and shares similar information as does CDP with directly connected devices that support LLDP.
 
 
 
@@ -2092,34 +2041,18 @@ References:
 https://www.cloudshark.org/captures/001ed6092974
 
 
-
-Instructor Note
-Instructor Notes
-
-
-
-####### 1.3.12.1 Cisco Discovery Protocol (CDP) Attack ####### 
+#### 1.3.12.1 Cisco Discovery Protocol (CDP) Attack 
 
 Due to the nature of how CDP works, it can be easily used by malicious actors to map out your network infrastructure. It also shares alot of device information that an attacker can use in preparation of an attack; information like IP addresses, router models, software versions and so on can be sensitive for your organization. All information is sent in clear text and unauthenticated. Any attacker sniffing the network is able to see this information and is possible to impersonate (spoof) another device.
 
 It is recommended to disable CDP/LLDP if not needed in your organization. It is however required for many VOIP phones to operate. Cisco VOIP send CDP messages to the switch. This is how switches know to place the phones on the "voice" vlan and not the "data" vlan.
 
-Disable Globally with no cdp run
+* Disable Globally with no cdp run
 
-Disable on an interface with no cdp enable
-
-
-
-References:
+* Disable on an interface with no cdp enable
 
 
-
-Instructor Note
-Instructor Notes
-
-
-
-##### 1.3.13 Explain STP with its vulnerabilities ##### 
+### 1.3.13 Explain STP with its vulnerabilities 
 
 ![image](https://github.com/ruppertaj/WOBC/assets/93789685/6379845d-8180-40e6-bcf8-ff2b13c14b87)
 Figure 21. Spanning-Tree Protocol
@@ -2133,19 +2066,19 @@ STP works by creating "tree" within a network of connected layer-2 switches, and
 
 STP operates by flooding Bridge Protocol Data Units (BPDUs) to all other switches in the network. BPDUs consist of:
 
-Switches priority value (default 32768. Lower numbers are preferred.)
+* Switches priority value (default 32768. Lower numbers are preferred.)
 
-MAC address (lowest one on the switch. Lower MAC address are preferred.)
+* MAC address (lowest one on the switch. Lower MAC address are preferred.)
 
 
 
 These BPDUs are used to:
 
-Elect the Root Bridge
+1. Elect the Root Bridge
 
-Identify the Root port on each non-root bridge
+2. Identify the Root port on each non-root bridge
 
-Identify the Designated port for each segment
+3. Identify the Designated port for each segment
 
 
 
@@ -2159,71 +2092,71 @@ In 2005, the IEEE introduced 802.1s, alternatively referred to as Multiple Spann
 
 Versions of Spanning Tree Protocol (STP)
 
-Open Standards-Based Versions:
+* Open Standards-Based Versions:
 
-STP (802.1D):
+    * STP (802.1D):
 
-Open standard defined by the IEEE 802.1D specification.
+        * Open standard defined by the IEEE 802.1D specification.
 
-Basic version of the Spanning Tree Protocol, widely supported by networking equipment from various vendors.
+        * Basic version of the Spanning Tree Protocol, widely supported by networking equipment from various vendors.
 
-Defines the original spanning tree algorithm for loop prevention in Ethernet networks.
+        * Defines the original spanning tree algorithm for loop prevention in Ethernet networks.
 
-Convergence Time: 30 to 50 seconds.
+        * Convergence Time: 30 to 50 seconds.
 
-RSTP (802.1w):
+    * RSTP (802.1w):
 
-Open standard defined by the IEEE 802.1w specification.
+        * Open standard defined by the IEEE 802.1w specification.
 
-Improves upon the original STP by providing faster convergence and better performance.
+        * Improves upon the original STP by providing faster convergence and better performance.
 
-Offers faster link failover times and better utilization of redundant links compared to STP.
+        * Offers faster link failover times and better utilization of redundant links compared to STP.
 
-Widely supported across networking equipment from multiple vendors.
+        * Widely supported across networking equipment from multiple vendors.
 
-Convergence Time: 6 seconds or less.
+        * Convergence Time: 6 seconds or less.
 
-MSTP (802.1s):
+    * MSTP (802.1s):
 
-Open standard defined by the IEEE 802.1s specification.
+        * Open standard defined by the IEEE 802.1s specification.
 
-Extends RSTP to support multiple spanning tree instances, each of which can encompass multiple VLANs.
+        * Extends RSTP to support multiple spanning tree instances, each of which can encompass multiple VLANs.
 
-Helps reduce the number of spanning tree instances needed in large networks with multiple VLANs, improving scalability and manageability.
+        * Helps reduce the number of spanning tree instances needed in large networks with multiple VLANs, improving scalability and manageability.
 
-Convergence Time: Similar to RSTP (6 seconds or less).
+        * Convergence Time: Similar to RSTP (6 seconds or less).
 
-Cisco Proprietary Versions:
+* Cisco Proprietary Versions:
 
-Per-VLAN Spanning Tree (PVST) and PVST+ (Per-VLAN Spanning Tree Plus):
+    * Per-VLAN Spanning Tree (PVST) and PVST+ (Per-VLAN Spanning Tree Plus):
 
-Proprietary spanning tree protocol developed by Cisco.
+        * Proprietary spanning tree protocol developed by Cisco.
 
-PVST and PVST+ extend the functionality of STP by creating a separate spanning tree instance for each VLAN.
+        * PVST and PVST+ extend the functionality of STP by creating a separate spanning tree instance for each VLAN.
 
-Allows for finer control over spanning tree behavior on a per-VLAN basis, optimizing network performance and stability.
+        * Allows for finer control over spanning tree behavior on a per-VLAN basis, optimizing network performance and stability.
 
-Convergence Time: Typically similar to STP (30 to 50 seconds).
+        * Convergence Time: Typically similar to STP (30 to 50 seconds).
 
-Rapid Per-VLAN Spanning Tree (Rapid PVST):
+    * Rapid Per-VLAN Spanning Tree (Rapid PVST):
 
-Cisco’s proprietary version of RSTP, tailored for use with PVST+.
+        * Cisco’s proprietary version of RSTP, tailored for use with PVST+.
 
-Offers faster convergence and better performance compared to traditional PVST+.
+        * Offers faster convergence and better performance compared to traditional PVST+.
 
-Provides rapid failover times for individual VLANs, enhancing network resilience and uptime.
+        * Provides rapid failover times for individual VLANs, enhancing network resilience and uptime.
 
-Convergence Time: Typically similar to RSTP (6 seconds or less).
+        * Convergence Time: Typically similar to RSTP (6 seconds or less).
 
-Cisco Multiple Spanning Tree Protocol (MSTP) Implementation:
+    * Cisco Multiple Spanning Tree Protocol (MSTP) Implementation:
 
-Cisco offers its implementation of MSTP, which is compatible with the IEEE 802.1s standard.
+        * Cisco offers its implementation of MSTP, which is compatible with the IEEE 802.1s standard.
 
-Allows Cisco devices to participate in MSTP environments alongside equipment from other vendors.
+        * Allows Cisco devices to participate in MSTP environments alongside equipment from other vendors.
 
-Offers enhanced features and integration with other Cisco networking technologies.
+        * Offers enhanced features and integration with other Cisco networking technologies.
 
-Convergence Time: Typically similar to RSTP (6 seconds or less).
+        * Convergence Time: Typically similar to RSTP (6 seconds or less).
 
 
 
@@ -2244,94 +2177,78 @@ https://en.wikipedia.org/wiki/Bridge_Protocol_Data_Unit
 https://www.ieee802.org/1/pages/802.1s.html
 
 
-
-Instructor Note
-Instructor Notes
-
-
-
-####### 1.3.13.1 STP Bridge Protocol Data Units (BPDU) ####### 
+#### 1.3.13.1 STP Bridge Protocol Data Units (BPDU)
 
 Spanning Tree Protocol (STP) uses Bridge Protocol Data Units (BPDUs) to exchange information between switches and determine the topology of the network. BPDUs contain vital information necessary for STP operation, including bridge IDs, port IDs, path costs, and other parameters.
 
-Contents of a BPDU:
+* Contents of a BPDU:
 
-Bridge ID (BID):
+    * Bridge ID (BID):
 
-The BID uniquely identifies each bridge (switch) in the network and consists of two components: bridge priority and bridge MAC address.
+        * The BID uniquely identifies each bridge (switch) in the network and consists of two components: bridge priority and bridge MAC address.
 
-The bridge priority is a numerical value (default is 32768) used to determine the root bridge.
+        * The bridge priority is a numerical value (default is 32768) used to determine the root bridge.
 
-The bridge MAC address is the MAC address of the bridge.
+        * The bridge MAC address is the MAC address of the bridge.
 
-Port ID:
+    * Port ID:
 
-The Port ID uniquely identifies each port on a bridge.
+        * The Port ID uniquely identifies each port on a bridge.
 
-It consists of two components: port priority and port number.
+        * It consists of two components: port priority and port number.
 
-The port priority is a numerical value (default is 128) used to determine the designated port.
+        * The port priority is a numerical value (default is 128) used to determine the designated port.
 
-The port number is the identifier of the port on the bridge.
+        * The port number is the identifier of the port on the bridge.
 
-Path Cost:
+    * Path Cost:
 
-The path cost represents the cumulative cost of the path from the sending bridge to the root bridge.
+        * The path cost represents the cumulative cost of the path from the sending bridge to the root bridge.
 
-Each port calculates its path cost based on the speed of the link. For example, a higher speed link (e.g., Gigabit Ethernet) has a lower path cost than a lower speed link (e.g., Fast Ethernet).
+        * Each port calculates its path cost based on the speed of the link. For example, a higher speed link (e.g., Gigabit Ethernet) has a lower path cost than a lower speed link (e.g., Fast Ethernet).
 
-Root Bridge ID:
+    * Root Bridge ID:
 
-The Root Bridge ID (RID) is the bridge ID of the root bridge, which is initially set to the bridge ID of the sending bridge.
+        * The Root Bridge ID (RID) is the bridge ID of the root bridge, which is initially set to the bridge ID of the sending bridge.
 
-As BPDUs propagate through the network, switches update the RID in the received BPDUs to reflect the bridge ID of the root bridge.
+        * As BPDUs propagate through the network, switches update the RID in the received BPDUs to reflect the bridge ID of the root bridge.
 
-Message Type:
+    * Message Type:
 
-BPDUs can be either Configuration BPDUs or Topology Change Notification (TCN) BPDUs.
+        * BPDUs can be either Configuration BPDUs or Topology Change Notification (TCN) BPDUs.
 
-Configuration BPDUs are used for regular STP operations, such as root bridge election, topology discovery, and path selection.
+        * Configuration BPDUs are used for regular STP operations, such as root bridge election, topology discovery, and path selection.
 
-TCN BPDUs are used to notify other switches of changes in the network topology, such as link failures or port state changes.
+        * TCN BPDUs are used to notify other switches of changes in the network topology, such as link failures or port state changes.
 
-BPDU Exchange Process:
+* BPDU Exchange Process:
 
-Transmission:
+    * Transmission:
 
-Each switch sends BPDUs out of all its designated ports at regular intervals (hello time), usually every 2 seconds by default.
+        * Each switch sends BPDUs out of all its designated ports at regular intervals (hello time), usually every 2 seconds by default.
 
-BPDUs are sent as multicast frames to the well-known address 01:80:C2:00:00:00.
+        * BPDUs are sent as multicast frames to the well-known address 01:80:C2:00:00:00.
 
-Reception:
+    * Reception:
 
-Switches receive BPDUs from neighboring switches on their designated ports.
+        * Switches receive BPDUs from neighboring switches on their designated ports.
 
-Upon receiving a BPDU, a switch compares the information in the BPDU with its own information to determine the best path to the root bridge.
+        * Upon receiving a BPDU, a switch compares the information in the BPDU with its own information to determine the best path to the root bridge.
 
-Processing:
+    * Processing:
 
-Switches process incoming BPDUs to update their internal spanning tree information, including root bridge selection, port roles (root, designated, or blocked), and path costs.
+        * Switches process incoming BPDUs to update their internal spanning tree information, including root bridge selection, port roles (root, designated, or blocked), and path costs.
 
-After the root bridge election, only the root will transmit BPDUs and non-root switches will process the BPDUs sent by the root.
+        * After the root bridge election, only the root will transmit BPDUs and non-root switches will process the BPDUs sent by the root.
 
-Decision Making:
+    * Decision Making:
 
-Based on the information in received BPDUs, switches make decisions about the state of their ports (forwarding, blocking, or listening/learning) and adjust their forwarding tables accordingly.
+        * Based on the information in received BPDUs, switches make decisions about the state of their ports (forwarding, blocking, or listening/learning) and adjust their forwarding tables accordingly.
 
-Switches use BPDUs to decide the root bridge in a STP environment. They determine the root as the one with the lowest priority. If there is a tie for priority then the lowest MAC address is used.
-
-
-
-References:
+        * Switches use BPDUs to decide the root bridge in a STP environment. They determine the root as the one with the lowest priority. If there is a tie for priority then the lowest MAC address is used.
 
 
-
-Instructor Note
-Instructor Notes
-
-
-
-####### 1.3.13.1 Spanning-Tree Attack ####### 
+#### 1.3.13.1 Spanning-Tree Attack 
 
 Spanning Tree Denial of Service attack.
 
@@ -2355,17 +2272,17 @@ The industry standard of 802.1D there is only 1 spanning tree instance no matter
 
 To mitigate STP attack you can:
 
-Enable portfast to have a port immediately come up to the forwarding state.
+* Enable portfast to have a port immediately come up to the forwarding state.
 
-Globally by using spanning-tree portfast default
+    * Globally by using spanning-tree portfast default
 
-By interface using spanning-tree portfast
+    * By interface using spanning-tree portfast
 
-Enable BPDU guard to prevent BPDUs from beign allowed on a switchport.
+* Enable BPDU guard to prevent BPDUs from beign allowed on a switchport.
 
-On each access port interface use spanning-tree bpduguard enable
+    * On each access port interface use spanning-tree bpduguard enable
 
-Must not use this command on any trunk or switch to switch connections.
+    * Must not use this command on any trunk or switch to switch connections.
 
 
 
@@ -2386,49 +2303,39 @@ Issues in a switched network
 In a switched network with physical loops, Spanning-Tree is crucial or else your whole network can be brought down with broadcasts. Without any configured physical loops in your network, spanning-tree can be safely disabled to conserve a little bandwidth and CPU processing of the BPDU messages. However, if a redundant link were to ever be connected the network will quickly shutdown.
 
 
-
-References:
-
-
-
-Instructor Note
-Instructor Notes
-
-
-
-##### 1.3.14 Explain Port Security with its vulnerabilities ##### 
+### 1.3.14 Explain Port Security with its vulnerabilities
 
 Port Security
 
 The purpose of configuring port security technologies is to limit, restrict, and protect network access. Configuring port security can be done on active access ports to limit the number of users or MAC addresses allowed to access onto the network. This will help to alleviate attacks such as DoS, MAC Address Flooding, and most unauthorized access.
 
-MAC Address Limit:
+* MAC Address Limit:
 
-Port security allows administrators to specify the maximum number of MAC addresses allowed on a switch port.
+    * Port security allows administrators to specify the maximum number of MAC addresses allowed on a switch port.
 
-When enabled, the switch monitors the MAC addresses of devices connected to the port and takes action if the number of MAC addresses exceeds the configured limit.
+    * When enabled, the switch monitors the MAC addresses of devices connected to the port and takes action if the number of MAC addresses exceeds the configured limit.
 
-MAC Address Learning:
+* MAC Address Learning:
 
-When a device sends traffic through a switch port, the switch learns the device’s MAC address and associates it with the port.
+    * When a device sends traffic through a switch port, the switch learns the device’s MAC address and associates it with the port.
 
-The switch maintains a table, known as the MAC address table or CAM table, which maps MAC addresses to switch ports.
+    * The switch maintains a table, known as the MAC address table or CAM table, which maps MAC addresses to switch ports.
 
-Violation Actions:
+* Violation Actions:
 
-Administrators can define violation actions to be taken when port security violations occur.
+    * Administrators can define violation actions to be taken when port security violations occur.
 
-Common violation actions include shutting down the port, sending an SNMP trap, or logging a message.
+    * Common violation actions include shutting down the port, sending an SNMP trap, or logging a message.
 
-These actions help alert administrators to potential security breaches and mitigate unauthorized access attempts.
+    * These actions help alert administrators to potential security breaches and mitigate unauthorized access attempts.
 
-The following are the possible modes:
+    * The following are the possible modes:
 
-protect - Drops any frames with an unknown source addresses.
+        * protect - Drops any frames with an unknown source addresses.
 
-restrict - Same as protect except it additionally creates a violation counter report.
+        * restrict - Same as protect except it additionally creates a violation counter report.
 
-shutdown - Places the interface into an "error-disabled" state immediately and sends an SNMP trap notification. This is typically the default mode.
+        * shutdown - Places the interface into an "error-disabled" state immediately and sends an SNMP trap notification. This is typically the default mode.
 
 
 
@@ -2439,9 +2346,9 @@ Port security’s effectiveness has seemingly diminished over the years. In the 
 
 Port security can help to:
 
-Restrict the possible allowed MAC addresses to a port to (1).
+* Restrict the possible allowed MAC addresses to a port to (1).
 
-Protect against CAM Table Overflow attack. This is were an attacker can flood a switch with hundreds of bogus MAC addresses in effort to fill its CAM tables. Once full, the switch will operate much like a Layer 1 Hub.
+* Protect against CAM Table Overflow attack. This is were an attacker can flood a switch with hundreds of bogus MAC addresses in effort to fill its CAM tables. Once full, the switch will operate much like a Layer 1 Hub.
 
 
 
@@ -2458,46 +2365,52 @@ https://packetpushers.net/do-we-really-need-layer-2-security/
 https://packetpushers.net/yes-we-really-need-port-security/
 
 
-
-Instructor Note
-Instructor Notes
-
-
-
-##### 1.3.15 Layer 2 Attack mitigation techniques ##### 
+### 1.3.15 Layer 2 Attack mitigation techniques 
 
 The following are some mechanisms that can be be configured to better secure your switched network:
 
-Shutdown unused ports - Bare minimum to secure access ports is to simply shut down any and all inactive ports.
-
+* Shutdown unused ports - Bare minimum to secure access ports is to simply shut down any and all inactive ports.
+```
 interface fastethernet 0/1
 shutdown
-Switchport Port Security - Can be used to limit the number of MAC addresses that can be dynamically learned on a port or static MAC addresses can be assigned to one. Violation modes of shut down can be used to secure the port should a violation occur.
+```
 
+* Switchport Port Security - Can be used to limit the number of MAC addresses that can be dynamically learned on a port or static MAC addresses can be assigned to one. Violation modes of shut down can be used to secure the port should a violation occur.
+```
 switchport port-security
 switchport port-security maximum 1
 switchport port-security mac-address sticky
 switchport port-security violation shutdown
-IP Source Guard - Mitigates the effects of IP address spoofing attacks on the Ethernet LAN. With IP source guard enabled, the source IP address in the packet sent from an untrusted access interface is validated against the DHCP snooping database. If the packet cannot be validated, it is discarded.
+```
 
+* IP Source Guard - Mitigates the effects of IP address spoofing attacks on the Ethernet LAN. With IP source guard enabled, the source IP address in the packet sent from an untrusted access interface is validated against the DHCP snooping database. If the packet cannot be validated, it is discarded.
+```
 interface fastethernet 0/1
 ip verify source
 ip source binding 0100.0230.0002 vlan 11 10.10.0.40 interface fastethernet 0/1
-Manually assign STP Root - Manually assign the Spanning Tree Protocol (STP) root bridge allows for a deterministic root bridge election rather than the bridge with the lowest bridge priority. This allows the central most switch to be the root that will best allow traffic to flow in an efficent manner.
+```
 
+* Manually assign STP Root - Manually assign the Spanning Tree Protocol (STP) root bridge allows for a deterministic root bridge election rather than the bridge with the lowest bridge priority. This allows the central most switch to be the root that will best allow traffic to flow in an efficent manner.
+```
 spanning-tree vlan <vlan-id> priority 0
-BPDU Guard - BPDU Guard is a feature used in network switches to enhance network security by protecting against unintentional loops and rogue devices. It works by automatically shutting down a port if it receives Bridge Protocol Data Units (BPDUs), which are indicative of spanning tree protocol (STP) activity.
+```
 
+* BPDU Guard - BPDU Guard is a feature used in network switches to enhance network security by protecting against unintentional loops and rogue devices. It works by automatically shutting down a port if it receives Bridge Protocol Data Units (BPDUs), which are indicative of spanning tree protocol (STP) activity.
+```
 interface fastethernet 0/1
 spanning-tree bpduguard enable
-DHCP Snooping - DHCP Snooping is a security feature commonly found in network switches that helps prevent rogue or unauthorized DHCP servers from distributing incorrect or malicious IP configuration information to network clients. It operates by monitoring and controlling DHCP messages exchanged between DHCP clients and servers. Configuration is done on ports that are connected to (or leading to) the DHCP server.
+```
 
+* DHCP Snooping - DHCP Snooping is a security feature commonly found in network switches that helps prevent rogue or unauthorized DHCP servers from distributing incorrect or malicious IP configuration information to network clients. It operates by monitoring and controlling DHCP messages exchanged between DHCP clients and servers. Configuration is done on ports that are connected to (or leading to) the DHCP server.
+```
 ip dhcp snooping
 interface fastethernet 0/1
  ip dhcp snooping trust
  ip dhcp snooping vlan <vlan-id>
-802.1x - The 802.1x standard defines a client-server-based access control and authentication protocol that prevents unauthorized clients from connecting to a LAN through ports until they are properly authenticated. The authentication server authenticates each client connected to a switchport before making available any services offered by the switch or the LAN.
+```
 
+* 802.1x - The 802.1x standard defines a client-server-based access control and authentication protocol that prevents unauthorized clients from connecting to a LAN through ports until they are properly authenticated. The authentication server authenticates each client connected to a switchport before making available any services offered by the switch or the LAN.
+```
 aaa new-model
 aaa authentication dot1x default group radius
 dot1x system-auth-control
@@ -2505,39 +2418,49 @@ identity profile default
 interface fastethernet 0/1
 access-session port-control auto
 dot1x pae authenticator
-Dynamic ARP inspection (DAI) - Prevents Address Resolution Protocol (ARP) spoofing or “man-in-the-middle” attacks. ARP requests and replies are compared against entries in the DHCP snooping database, and filtering decisions are made on the basis of the results of those comparisons.
+```
 
+* Dynamic ARP inspection (DAI) - Prevents Address Resolution Protocol (ARP) spoofing or “man-in-the-middle” attacks. ARP requests and replies are compared against entries in the DHCP snooping database, and filtering decisions are made on the basis of the results of those comparisons.
+```
 ip arp inspection vlan {vlan-id> | <vlan-range>}
 interface fastethernet 0/1
 ip arp inspection [ trust | untrust ]
 ip arp inspecion filter <arp-acl-name> vlan {vlan-id> | <vlan-range>} [static]
-Static CAM entries - Static CAM (Content Addressable Memory) entries refer to manually configured entries in the CAM table of Ethernet switches. These entries map specific MAC addresses to specific switch ports and are used to optimize network performance and facilitate specific network configurations.
+```
 
+* Static CAM entries - Static CAM (Content Addressable Memory) entries refer to manually configured entries in the CAM table of Ethernet switches. These entries map specific MAC addresses to specific switch ports and are used to optimize network performance and facilitate specific network configurations.
+```
 mac-address-table static 1234:abcd:5678 vlan 1 interface fastethernet 0/1
-Static ARP entries - Static ARP (Address Resolution Protocol) entries are manually configured mappings between IP addresses and MAC addresses in the ARP table of network devices. These entries are used to ensure stable communication between specific devices on the network.
+```
 
+* Static ARP entries - Static ARP (Address Resolution Protocol) entries are manually configured mappings between IP addresses and MAC addresses in the ARP table of network devices. These entries are used to ensure stable communication between specific devices on the network.
+```
 Linux:
 sudo ip neighbor add 10.10.0.50 lladdr 11:22:33:44:55:66 nud permanent dev eth0
 sudo ip neighbor delete 10.10.0.50 lladdr 11:22:33:44:55:66 nud permanent dev eth0
 Windows:
 arp -s 10.10.0.50 11:22:33:44:55:66
-Disable DTP negotiations - To disable Dynamic Trunking Protocol (DTP) negotiations on a Cisco switch interface, you need to manually configure the interface as an access port or set it to operate in a specific trunking mode, such as "trunk" or "nonegotiate."
+```
 
+* Disable DTP negotiations - To disable Dynamic Trunking Protocol (DTP) negotiations on a Cisco switch interface, you need to manually configure the interface as an access port or set it to operate in a specific trunking mode, such as "trunk" or "nonegotiate."
+```
 interface fastethernet 0/1
  switchport mode trunk
  switchport nonegotiate
 interface fastethernet 0/2
  switchport mode access
  switchport nonegotiate
-Manually assign Access/Trunk ports - By default, switch ports can be either a trunk or access port depending on the device connected to the port and dynamic negotiations that take place. Manually assigning ports as either trunk or access ports provides greater control and ensures that the network operates as intended.
+```
 
+* Manually assign Access/Trunk ports - By default, switch ports can be either a trunk or access port depending on the device connected to the port and dynamic negotiations that take place. Manually assigning ports as either trunk or access ports provides greater control and ensures that the network operates as intended.
+```
 interface fastethernet 0/1
  switchport mode trunk
  switchport nonegotiate
 interface fastethernet 0/2
  switchport mode access
  switchport nonegotiate
-
+```
 
 References:
 
@@ -2550,12 +2473,6 @@ https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst4500/12-2/25ew/config
 https://www.cisco.com/en/US/docs/switches/lan/catalyst3850/software/release/3.2_0_se/multibook/configuration_guide/b_consolidated_config_guide_3850_chapter_0110110.html
 
 https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst4500/12-2/25ew/configuration/guide/conf/dhcp.html
-
-
-
-Instructor Note
-Instructor Notes
-
 
 
 ACTIVITY: Frame and Packet Headers
