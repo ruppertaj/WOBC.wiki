@@ -2163,204 +2163,16 @@ This chart shows the comparision between different routing protocols:
 
 
 ```
-Protocol	Type	Convergance	Class	AD	Metric	Hop Limit	Classless	Algorithm	Transport Type	Routing updates
-RIPv1
-
-IGP
-
-Slow
-
-DV
-
-120
-
-Hop Count
-
-15
-
-NO
-
-Bellman-Ford
-
-UDP port 520
-
-Broadcast full tables every 30 Sec
-
-RIPv2
-
-IGP
-
-Slow
-
-DV
-
-120
-
-Hop Count
-
-15
-
-Yes
-
-Bellman-Ford
-
-UDP port 520
-
-Multicast 224.0.0.9 every 30 sec
-
-RIPng
-
-IGP
-
-Slow
-
-DV
-
-120
-
-Hop Count
-
-15
-
-Yes
-
-Bellman-Ford
-
-UDP port 521
-
-Multicast FF02::9 every 30 sec
-
-EIGRP
-
-IGP
-
-Very Fast
-
-DV(h)
-
-90
-
-B/D/L/R
-
-224
-
-Yes
-
-DUAL
-
-IP protocol 88
-
-Multicast 224.0.0.10
-
-EIGRP IPv6
-
-IGP
-
-Very Fast
-
-DV(h)
-
-90
-
-B/D/L/R
-
-224
-
-Yes
-
-Dual
-
-IP protocol 88
-
-Multicast FF02::A
-
-OSPF v2
-
-IGP
-
-Fast
-
-LS
-
-110
-
-Cost
-
-none
-
-Yes
-
-Dijkstra (SPF)
-
-IP protocol 89
-
-Multicast 224.0.0.5 and 224.0.0.6
-
-OSPF v3
-
-IGP
-
-Fast
-
-LS
-
-110
-
-Cost
-
-none
-
-Yes
-
-Dijkstra (SPF)
-
-IP protocol 89
-
-Multicast FF02::5 and FF02::6
-
-IS-IS
-
-IGP
-
-Fast
-
-LS
-
-115
-
-Cost
-
-none
-
-Yes
-
-Dijkstra (SPF)
-
-L2 Protocol
-
-Sends directly in a frame
-
-BGP
-
-EGP
-
-Average
-
-DV
-
-20/200
-
-Policy
-
-none
-
-Yes
-
-Best Path
-
-TCP port 179
-
-Unicasts updates to neighbors
+Protocol	Type	Convergance	Class	AD	Metric  	Hop Limit	Classless	Algorithm	Transport Type	Routing updates
+RIPv1           IGP     Slow            DV      120     Hop Count       15              NO              Bellman-Ford    UDP port 520    Broadcast full tables every 30 Sec
+RIPv2           IGP     Slow            DV      120     Hop Count       15              Yes             Bellman-Ford    UDP port 520    Multicast 224.0.0.9 every 30 sec
+RIPng           IGP     Slow            DV      120     Hop Count       15              Yes             Bellman-Ford    UDP port 521    Multicast FF02::9 every 30 sec
+EIGRP           IGP     Very Fast       DV(h)   90      B/D/L/R         224             Yes             DUAL            IP protocol 88  Multicast 224.0.0.10
+EIGRP IPv6      IGP     Very Fast       DV(h)   90      B/D/L/R         224             Yes             Dual            IP protocol 88  Multicast FF02::A
+OSPF v2         IGP     Fast            LS      110     Cost            none            Yes             Dijkstra (SPF)  IP protocol 89  Multicast 224.0.0.5 and 224.0.0.6
+OSPF v3         IGP     Fast            LS      110     Cost            none            Yes             Dijkstra (SPF)  IP protocol 89  Multicast FF02::5 and FF02::6
+IS-IS           IGP     Fast            LS      115     Cost            none            Yes             Dijkstra (SPF)  L2 Protocol     Sends directly in a frame
+BGP             EGP     Average         DV      20/200  Policy          none            Yes             Best Path       TCP port 179    Unicasts updates to neighbors
 
 KEY:
 Protocol: Routing protocol name
@@ -2435,23 +2247,23 @@ Attack Vector
 
 BGP propagates false information - When an AS announces a route to IP prefixes that it does not actually control, this announcement, if not filtered, can spread and be added to routing tables in BGP routers across the Internet. From then until somebody notices and corrects the routes, traffic to those IPs will be routed to that AS. It would be like claiming territory if there were no local government to verify and enforce property deeds.
 
-Purpose - As a result of BGP hijacking, Internet traffic can traverse incorrect paths for the purpose of:
+* Purpose - As a result of BGP hijacking, Internet traffic can traverse incorrect paths for the purpose of:
 
-stealing prefixes - mostly temporarily. This is usually noticed within minutes to hours. Although repairing issue can take minutes to hours as well depending on finding the right technicians to resolve the issue. Usually larger organizations can repair the issue faster than smaller ones due to their contacts and influence.
+    * stealing prefixes - mostly temporarily. This is usually noticed within minutes to hours. Although repairing issue can take minutes to hours as well depending on finding the right technicians to resolve the issue. Usually larger organizations can repair the issue faster than smaller ones due to their contacts and influence.
 
-monitoring traffic - this is useful to monitor traffic that the attacker may not be "in line" of. This will divert all traffic to a target through your network.
+    * monitoring traffic - this is useful to monitor traffic that the attacker may not be "in line" of. This will divert all traffic to a target through your network.
 
-intercept (and possibly modify) Internet traffic - similar to monitoring, packets can also be modified since it will traverse the attackers network infrastructure.
+    * intercept (and possibly modify) Internet traffic - similar to monitoring, packets can also be modified since it will traverse the attackers network infrastructure.
 
-'black holing' traffic- since the traffic was diverted, the attack’s intent could send traffic to the proverbial "bit bucket" and simple discard the packets.
+    * 'black holing' traffic- since the traffic was diverted, the attack’s intent could send traffic to the proverbial "bit bucket" and simple discard the packets.
 
-direct users to a fake website as part of a man-in-the-middle attack. Rather than taking users to a legitimate website, an attacker can direct traffic to a fake (cloned) website.
+    * direct users to a fake website as part of a man-in-the-middle attack. Rather than taking users to a legitimate website, an attacker can direct traffic to a fake (cloned) website.
 
 BGP favors the shortest, most specific path to the desired IP address - In order for the BGP hijack to be successful, the route announcement must either:
 
-Advertise a more specific route. This is easily done by announcing smaller range of IP addresses than what other AS’s had previously announced. (i.e. 192.168.1.0 /24 is more specific than 192.168.0.0 /16)
+1. Advertise a more specific route. This is easily done by announcing smaller range of IP addresses than what other AS’s had previously announced. (i.e. 192.168.1.0 /24 is more specific than 192.168.0.0 /16)
 
-Offer a shorter route to certain blocks of IP addresses. If the address can be advertised and the path is perceived to be "shorter" it will overwrite a legitimate path. (i.e. route to ip prefix with 4 AS 'hops" is better than route with 5 AS 'hops' )
+2. Offer a shorter route to certain blocks of IP addresses. If the address can be advertised and the path is perceived to be "shorter" it will overwrite a legitimate path. (i.e. route to ip prefix with 4 AS 'hops" is better than route with 5 AS 'hops' )
 
 [Cloudfare](https://www.cloudflare.com/learning/security/glossary/bgp-hijacking/)
 
@@ -2459,17 +2271,17 @@ Defense
 
 Ultimately it is difficult to defend against. Each ISP can only control their own advertisements and not what is advertised from other ISPs. There are some implementation to help guard against it but each has its own challenges.
 
-IP prefix filtering -The ISP can filter what IP prefixes (address blocks) it should advertise and accept. This can help prevent any accidental route hijacking but its not feasible to enforce all ISPs to perform this.
+* IP prefix filtering -The ISP can filter what IP prefixes (address blocks) it should advertise and accept. This can help prevent any accidental route hijacking but its not feasible to enforce all ISPs to perform this.
 
-BGP hijacking detection -Signs of BGP Hijacking can include:
+* BGP hijacking detection -Signs of BGP Hijacking can include:
 
-Tracking the change in TTL of incoming packets. This can be easily "mangled" by a MitM attacker to hide.
+    * Tracking the change in TTL of incoming packets. This can be easily "mangled" by a MitM attacker to hide.
 
-Increased Round Trip Time (RTT) which increases latency. This can be managed depending on proximity to the primary prefix owner. If closer, then latency can be minimized. Else the attack can be localized to a "Region".
+    * Increased Round Trip Time (RTT) which increases latency. This can be managed depending on proximity to the primary prefix owner. If closer, then latency can be minimized. Else the attack can be localized to a "Region".
 
-Monitoring misdirected traffic (change in AS path from tools like Looking Glass). Hard to discover without active monitoring.
+    * Monitoring misdirected traffic (change in AS path from tools like Looking Glass). Hard to discover without active monitoring.
 
-Making BGP more secure - Was designed to make the Internet work but not designed with security in mind. BGPsec is being developed but unsure when it will be adopted everywhere.
+* Making BGP more secure - Was designed to make the Internet work but not designed with security in mind. BGPsec is being developed but unsure when it will be adopted everywhere.
 
 
 
@@ -2493,47 +2305,47 @@ https://en.wikipedia.org/wiki/BGP_hijacking
 ##### 2.2.2.9.2 BGP Hijacking Public incidents
 Below is a list of several examples of BGP Hijacking.
 
-[April 1997](https://web.archive.org/web/20090227181607/http://www.merit.edu/mail.archives/nanog/1997-04/msg00380.html): The ["AS 7007 incident"](https://en.wikipedia.org/wiki/AS_7007_incident)
+* [April 1997](https://web.archive.org/web/20090227181607/http://www.merit.edu/mail.archives/nanog/1997-04/msg00380.html): The ["AS 7007 incident"](https://en.wikipedia.org/wiki/AS_7007_incident)
 
-[December 24, 2004](https://web.archive.org/web/20080228131639/http://www.renesys.com/blog/2005/12/internetwide_nearcatastrophela.shtml): TTNet in Turkey hijacks the Internet
+* [December 24, 2004](https://web.archive.org/web/20080228131639/http://www.renesys.com/blog/2005/12/internetwide_nearcatastrophela.shtml): TTNet in Turkey hijacks the Internet
 
-[May 7, 2005](https://www.ccsl.carleton.ca/paper-archive/twan-ssn-06.pdf): Google’s May 2005 Outage
+* [May 7, 2005](https://www.ccsl.carleton.ca/paper-archive/twan-ssn-06.pdf): Google’s May 2005 Outage
 
-[January 22, 2006](https://dyn.com/blog/coned-steals-the-net/): Con-Edison hijacks big chunk of the Internet
+* [January 22, 2006](https://dyn.com/blog/coned-steals-the-net/): Con-Edison hijacks big chunk of the Internet
 
-[February 24, 2008](https://web.archive.org/web/20080405030750/http://www.ripe.net/news/study-youtube-hijacking.html): Pakistan’s attempt to block YouTube access within their country takes down YouTube entirely.
+* [February 24, 2008](https://web.archive.org/web/20080405030750/http://www.ripe.net/news/study-youtube-hijacking.html): Pakistan’s attempt to block YouTube access within their country takes down YouTube entirely.
 
-[November 11, 2008](https://dyn.com/blog/brazil-leak-if-a-tree-falls-in/): The Brazilian ISP CTBC - Companhia de Telecomunicações do Brasil Central leaked their internal table into the global BGP table. It lasts over 5 minutes. Although, it was detected by a RIPE route server and then it was not propagated, affecting only their own ISP customers and few others.
+* [November 11, 2008](https://dyn.com/blog/brazil-leak-if-a-tree-falls-in/): The Brazilian ISP CTBC - Companhia de Telecomunicações do Brasil Central leaked their internal table into the global BGP table. It lasts over 5 minutes. Although, it was detected by a RIPE route server and then it was not propagated, affecting only their own ISP customers and few others.
 
-[April 8, 2010](https://web.archive.org/web/20190415002259/https://bgpmon.net/chinese-isp-hijacked-10-of-the-internet/): Chinese ISP hijacks the Internet
+* [April 8, 2010](https://web.archive.org/web/20190415002259/https://bgpmon.net/chinese-isp-hijacked-10-of-the-internet/): Chinese ISP hijacks the Internet
 
-[July 2013](https://bgpmon.net/how-hacking-team-helped-italian-special-operations-group-with-bgp-routing-hijack/): linkhttps://en.wikipedia.org/wiki/Hacking_Team[The Hacking Team] aided Raggruppamento Operativo Speciale (ROS - Special Operations Group of the Italian National Military police) in regaining access to Remote Access Tool (RAT) clients after they abruptly lost access to one of their control servers when the Santrex IPv4 prefix 46.166.163.0/24 became permanently unreachable. ROS and the Hacking Team worked with the Italian network operator Aruba S.p.A. (AS31034) to get the prefix announced in BGP in order to regain access to the control server.
+* [July 2013](https://bgpmon.net/how-hacking-team-helped-italian-special-operations-group-with-bgp-routing-hijack/): linkhttps://en.wikipedia.org/wiki/Hacking_Team[The Hacking Team] aided Raggruppamento Operativo Speciale (ROS - Special Operations Group of the Italian National Military police) in regaining access to Remote Access Tool (RAT) clients after they abruptly lost access to one of their control servers when the Santrex IPv4 prefix 46.166.163.0/24 became permanently unreachable. ROS and the Hacking Team worked with the Italian network operator Aruba S.p.A. (AS31034) to get the prefix announced in BGP in order to regain access to the control server.
 
-[February, 2014](https://www.wired.com/2014/08/isp-bitcoin-theft/): Canadian ISP used to redirect data from ISPs.- In 22 incidents between February and May a hacker redirected traffic for roughly 30 seconds each session. Bitcoin and other crypto-currency mining operations were targeted and currency was stolen. Arti
+* [February, 2014](https://www.wired.com/2014/08/isp-bitcoin-theft/): Canadian ISP used to redirect data from ISPs.- In 22 incidents between February and May a hacker redirected traffic for roughly 30 seconds each session. Bitcoin and other crypto-currency mining operations were targeted and currency was stolen. Arti
 
-[January 2017](https://www.theverge.com/2017/1/7/14195118/iran-porn-block-censorship-overflow-bgp-hijack): Iranian pornography censorship.
+* [January 2017](https://www.theverge.com/2017/1/7/14195118/iran-porn-block-censorship-overflow-bgp-hijack): Iranian pornography censorship.
 
-[April 2017](https://www.noction.com/blog/bgp-hijacking): Russian telecommunication company Rostelecom (AS12389) originated 37 prefixes for numerous other Autonomous Systems. The hijacked prefixes belonged to financial institutions (most notably Master Card and Visa), other telecom companies, and a [variety of other organizations](https://bgpmon.net/bgpstream-and-the-curious-case-of-as12389/). Even though the possible hijacking lasted no more than 7 minutes it is still not clear if the traffic got intercepted or modified.
+* [April 2017](https://www.noction.com/blog/bgp-hijacking): Russian telecommunication company Rostelecom (AS12389) originated 37 prefixes for numerous other Autonomous Systems. The hijacked prefixes belonged to financial institutions (most notably Master Card and Visa), other telecom companies, and a [variety of other organizations](https://bgpmon.net/bgpstream-and-the-curious-case-of-as12389/). Even though the possible hijacking lasted no more than 7 minutes it is still not clear if the traffic got intercepted or modified.
 
-[December 2017](https://bgpmon.net/popular-destinations-rerouted-to-russia/): Eighty high-traffic prefixes normally announced by Google, Apple, Facebook, Microsoft, Twitch, NTT Communications, Riot Games, and others, were announced by a Russian AS, DV-LINK-AS (AS39523).[19][20]
+* [December 2017](https://bgpmon.net/popular-destinations-rerouted-to-russia/): Eighty high-traffic prefixes normally announced by Google, Apple, Facebook, Microsoft, Twitch, NTT Communications, Riot Games, and others, were announced by a Russian AS, DV-LINK-AS (AS39523).[19][20]
 
-[April 2018](https://arstechnica.com/information-technology/2018/04/suspicious-event-hijacks-amazon-traffic-for-2-hours-steals-cryptocurrency/): Roughly 1300 IP addresses within Amazon Web Services space, dedicated to [Amazon Route 53](https://en.wikipedia.org/wiki/Amazon_Route_53), were hijacked by eNet (or a customer thereof), an ISP in Columbus, Ohio. Several peering partners, such as Hurricane Electric, blindly propagated the announcements.
+* [April 2018](https://arstechnica.com/information-technology/2018/04/suspicious-event-hijacks-amazon-traffic-for-2-hours-steals-cryptocurrency/): Roughly 1300 IP addresses within Amazon Web Services space, dedicated to [Amazon Route 53](https://en.wikipedia.org/wiki/Amazon_Route_53), were hijacked by eNet (or a customer thereof), an ISP in Columbus, Ohio. Several peering partners, such as Hurricane Electric, blindly propagated the announcements.
 
-[July 2018](https://www.cyberscoop.com/telegram-iran-bgp-hijacking/): Iran Telecommunication Company (AS58224) originated 10 prefixes of [Telegram Messenger](https://en.wikipedia.org/wiki/Telegram_(software)).
+* [July 2018](https://www.cyberscoop.com/telegram-iran-bgp-hijacking/): Iran Telecommunication Company (AS58224) originated 10 prefixes of [Telegram Messenger](https://en.wikipedia.org/wiki/Telegram_(software)).
 
-[November 2018](https://blog.thousandeyes.com/internet-vulnerability-takes-down-google/): US-based China Telecom site originated Google addresses.
+* [November 2018](https://blog.thousandeyes.com/internet-vulnerability-takes-down-google/): US-based China Telecom site originated Google addresses.
 
-[November 2018](https://arstechnica.com/information-technology/2018/12/how-3ves-bgp-hijackers-eluded-the-internet-and-made-29m/): A group called "3ve" used BGP hijacking to make 29M in ad clicking.
+* [November 2018](https://arstechnica.com/information-technology/2018/12/how-3ves-bgp-hijackers-eluded-the-internet-and-made-29m/): A group called "3ve" used BGP hijacking to make 29M in ad clicking.
 
-[April 1 2020](https://www.manrs.org/2020/04/not-just-another-bgp-hijack/). Many networks witnessed a massive BGP hijack by AS12389 (Rostelecom).
+* [April 1 2020](https://www.manrs.org/2020/04/not-just-another-bgp-hijack/). Many networks witnessed a massive BGP hijack by AS12389 (Rostelecom).
 
-[April 5 2020](https://www.zdnet.com/article/russian-telco-hijacks-internet-traffic-for-google-aws-cloudflare-and-others/). Russian telco hijacks internet traffic for Google, AWS, Cloudflare, and others. (another link)
+* [April 5 2020](https://www.zdnet.com/article/russian-telco-hijacks-internet-traffic-for-google-aws-cloudflare-and-others/). Russian telco hijacks internet traffic for Google, AWS, Cloudflare, and others. (another link)
 
-[September 29 2020](https://securityboulevard.com/2020/09/inadvertent-routing-error-causing-major-outage/). Radware customers experienced cloud service interruptions. The outage was caused by a so-called BGP Hijacking incident as a consequence of an unintended and unfortunate technical error in one of the world’s largest ISPs, Telstra. While Radware immediately detected and cooperated closely with Telstra to mitigate the problem, the interruptions and suffered outages were out of Radware’s direct control.
+* [September 29 2020](https://securityboulevard.com/2020/09/inadvertent-routing-error-causing-major-outage/). Radware customers experienced cloud service interruptions. The outage was caused by a so-called BGP Hijacking incident as a consequence of an unintended and unfortunate technical error in one of the world’s largest ISPs, Telstra. While Radware immediately detected and cooperated closely with Telstra to mitigate the problem, the interruptions and suffered outages were out of Radware’s direct control.
 
-[April 16 2021](https://www.catchpoint.com/blog/vodafone-idea-bgp-leak). Large BGP routing leak out of India: over 30,000 BGP prefixes hijacked via Vodaphone Idea Ltd (AS55410) causing 13X spike in inbound traffic. Prefixes were from around the globe but mostly US including Google, Microsoft, Akamai, and Cloudflare. (another link)
+* [April 16 2021](https://www.catchpoint.com/blog/vodafone-idea-bgp-leak). Large BGP routing leak out of India: over 30,000 BGP prefixes hijacked via Vodaphone Idea Ltd (AS55410) causing 13X spike in inbound traffic. Prefixes were from around the globe but mostly US including Google, Microsoft, Akamai, and Cloudflare. (another link)
 
-[October 4 2021](https://www.theverge.com/2021/10/4/22709806/facebook-says-the-six-hour-outage). Facebook along with Instagram, Messenger, Whatsapp, and OculusVR were BGP routes were taken down by a mistaken BGP update. Cloudfare reports that the service saw a ton of BGP updates from Facebook (most of which were route withdrawals, or erasing lines on the map leading to Facebook) right before it went dark.
+* [October 4 2021](https://www.theverge.com/2021/10/4/22709806/facebook-says-the-six-hour-outage). Facebook along with Instagram, Messenger, Whatsapp, and OculusVR were BGP routes were taken down by a mistaken BGP update. Cloudfare reports that the service saw a ton of BGP updates from Facebook (most of which were route withdrawals, or erasing lines on the map leading to Facebook) right before it went dark.
 
 
 
@@ -2542,12 +2354,12 @@ References:
 https://en.wikipedia.org/wiki/BGP_hijacking#Public_incidents
 
 
-#####2.2.2.9.3 BGP Demo
+##### 2.2.2.9.3 BGP Demo
 
 
 Step 1:
 
-Goto: https://www.whatismyip.com/ to get your IP address.
+Go to: https://www.whatismyip.com/ to get your IP address.
 
 Step 2:
 
@@ -2598,32 +2410,32 @@ https://www.tutorialspoint.com/difference-between-static-routing-and-dynamic-rou
 #### 2.2.3.1 Static Routing
 Static Routing
 
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/c03cd8cc-1dfc-4673-9ef0-0037a2a82464)
+
 
 Static routes are manually configured on each router by a network administrator to route traffic for every specific remote network. This is common for small networks with few a routes but becomes cumbersome on larger networks. They also provide security for some larger networks as all traffic takes predetermined routes.
 
-
-
 Static routing provides some advantages over dynamic routing, including:
 
-Static routes do not advertise over the network, resulting in better security.
+* Static routes do not advertise over the network, resulting in better security.
 
-Static routes do not use bandwidth like dynamic routing protocols to send updates and no CPU cycles are used to calculate and communicate routes.
+* Static routes do not use bandwidth like dynamic routing protocols to send updates and no CPU cycles are used to calculate and communicate routes.
 
-The path a static route uses to send data is predetermined.
+* The path a static route uses to send data is predetermined.
 
 
 
 Static routing has the following disadvantages:
 
-Initial configuration and maintenance is time-consuming.
+* Initial configuration and maintenance is time-consuming.
 
-Configuration is prone to error, especially on large networks.
+* Configuration is prone to error, especially on large networks.
 
-Administrator must intervene to update routing information or to bypass network faults.
+* Administrator must intervene to update routing information or to bypass network faults.
 
-Does not scale well with growing networks; maintenance becomes cumbersome.
+* Does not scale well with growing networks; maintenance becomes cumbersome.
 
-Requires complete knowledge of the whole network for proper implementation.
+* Requires complete knowledge of the whole network for proper implementation.
 
 
 
@@ -2637,32 +2449,34 @@ https://www.hitechwhizz.com/2020/11/5-advantages-and-disadvantages-drawbacks-ben
 #### 2.2.3.2 Dynamic Routing
 Dynamic Routing
 
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/3b9ca2e2-6de0-4715-9a1a-483ba2b0e1db)
+
 
 Routing protocols allow routers to dynamically exchange routing information to build routing tables. If 2 or more routers share the same protocol they can communicate with each other. The purpose of dynamic routing protocols includes:
 
-Discover new remote networks
+* Discover new remote networks
 
-Maintaining current routing information
+* Maintaining current routing information
 
-Choose best path to remote networks
+* Choose best path to remote networks
 
-Recalculate a new path to a remote network should the primary fail
+* Recalculate a new path to a remote network should the primary fail
 
 Dynamic routing provides some advantages over static routing, including:
 
-Easier to configure and maintain.
+* Easier to configure and maintain.
 
-Administrator does not need to intervene to update tables during network outages.
+* Administrator does not need to intervene to update tables during network outages.
 
-Scales very well on growing networks.
+* Scales very well on growing networks.
 
 Dynamic routing has the following disadvantages:
 
-Routing protocols flood the network updates which consumes bandwidth and can be intercepted.
+* Routing protocols flood the network updates which consumes bandwidth and can be intercepted.
 
-Uses extensive CPU and RAM to run its algorithms and build its databases.
+* Uses extensive CPU and RAM to run its algorithms and build its databases.
 
-Path data can travel is not deterministic and can change fluidly.
+* Path data can travel is not deterministic and can change fluidly.
 
 
 
@@ -2672,7 +2486,7 @@ https://www.hitechwhizz.com/2020/11/7-advantages-and-disadvantages-drawbacks-ben
 
 
 #### 2.2.3.3 Routing Protocol Security Issues
-Routing table poisoning - The issue with routing protocols is that they inherently trust neighbors running the same routing protocol. This means that an attacker can "inject" fake or falsified routing updates into the network to either direct traffic to his system or to cause a DOS.
+* Routing table poisoning - The issue with routing protocols is that they inherently trust neighbors running the same routing protocol. This means that an attacker can "inject" fake or falsified routing updates into the network to either direct traffic to his system or to cause a DOS.
 
 
 
@@ -2686,6 +2500,7 @@ https://www.intelligentcio.com/eu/2017/10/16/the-5-most-common-router-attacks-on
 ### 2.2.4 Understand First Hop Redundancy Protocols and their vulnerabilities
 First Hop Redundancy Protocol
 
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/64a9c057-634e-408b-8bc8-9f23c784512c)
 First Hop Redundancy Protocol
 
 
@@ -2697,43 +2512,43 @@ FHRP works by assigning a virtual router to 2 or more gateway routers. This work
 
 Several types of FHRPs were developed:
 
-Hot Standby Router Protocol (HSRP)
+* Hot Standby Router Protocol (HSRP)
 
-A Cisco-proprietary FHRP designed to allow for transparent fail-over of IPv4 networks.
+    * A Cisco-proprietary FHRP designed to allow for transparent fail-over of IPv4 networks.
 
-One router interface will be set as "active" and the others set as "standby".
+    * One router interface will be set as "active" and the others set as "standby".
 
-Once the active interface will forward traffic to other networks.
+    * Once the active interface will forward traffic to other networks.
 
-Standby interfaces serve as backups in case the active fails.
+    * Standby interfaces serve as backups in case the active fails.
 
-Active interface sends multicast "Hello" packets to inform the backups that its still operational.
+    * Active interface sends multicast "Hello" packets to inform the backups that its still operational.
 
-HSRP for IPv6 - Cisco-proprietary FHRP providing the same functionality as HSRP but for IPv6 addressing.
+* HSRP for IPv6 - Cisco-proprietary FHRP providing the same functionality as HSRP but for IPv6 addressing.
 
-Virtual Router Redundancy Protocol version 2 (VRRPv2)
+* Virtual Router Redundancy Protocol version 2 (VRRPv2)
 
-An industry-standard protocol defined in RFC 3768 that offers similar functionality to HSRP.
+    * An industry-standard protocol defined in RFC 3768 that offers similar functionality to HSRP.
 
-Like HSRP, VRRP allows multiple routers to work together to provide redundancy for the default gateway.
+    * Like HSRP, VRRP allows multiple routers to work together to provide redundancy for the default gateway.
 
-One router is elected as the master router, and the others are backup routers.
+    * One router is elected as the master router, and the others are backup routers.
 
-The master router sends periodic advertisements to inform the backup routers of its status.
+    * The master router sends periodic advertisements to inform the backup routers of its status.
 
-If the master router fails, one of the backup routers is elected as the new master.
+    * If the master router fails, one of the backup routers is elected as the new master.
 
-VRRPv3 - VRRP for IPv6 addressing.
+* VRRPv3 - VRRP for IPv6 addressing.
 
-Gateway Load Balancing Protocol (GLBP)
+* Gateway Load Balancing Protocol (GLBP)
 
-GLBP is another Cisco proprietary protocol that extends the functionality of HSRP and VRRP by providing load balancing in addition to redundancy.
+    * GLBP is another Cisco proprietary protocol that extends the functionality of HSRP and VRRP by providing load balancing in addition to redundancy.
 
-GLBP allows multiple routers to share the traffic load for a virtual IP address, providing both redundancy and increased network capacity.
+    * GLBP allows multiple routers to share the traffic load for a virtual IP address, providing both redundancy and increased network capacity.
 
-GLBP uses an active virtual gateway (AVG) to assign different virtual MAC addresses to different routers, distributing traffic across multiple gateways.
+    * GLBP uses an active virtual gateway (AVG) to assign different virtual MAC addresses to different routers, distributing traffic across multiple gateways.
 
-GLBP for IPv6 - CGLBP for IPv6 addressing.
+    * GLBP for IPv6 - CGLBP for IPv6 addressing.
 
 
 
