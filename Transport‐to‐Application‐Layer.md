@@ -1,7 +1,7 @@
 # 3.0 Outcomes
 - Explain OSI Layer 4 ports, protocols and headers
 
-  -Describe Transport Layer Protocols
+  - Describe Transport Layer Protocols
 
 Review Well-known, Registered and Dynamic port ranges
 
