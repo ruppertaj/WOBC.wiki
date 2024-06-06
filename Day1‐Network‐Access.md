@@ -463,51 +463,33 @@ Instructor Notes
 
 
 
-### 1.2 Explain OSI Layer 1 data communications and technologies ### 
+## 1.2 Explain OSI Layer 1 data communications and technologies 
 Layer 1 or the physical layer is responsible for the transmission and reception of unstructured raw data between a device and a physical transmission medium (twisted-pair cable, coaxial cable, and fiber-optic cable). It converts the digital bits into electrical, radio, or optical signals. Layer specifications define characteristics such as voltage levels, the timing of voltage changes, physical data rates, maximum transmission distances, modulation scheme, channel access method and physical connectors. This includes the layout of pins, voltages, line impedance, cable specifications, signal timing and frequency for wireless devices. Bit rate control is done at the physical layer and may define transmission mode as simplex, half duplex, and full duplex. The components of a physical layer can be described in terms of network interface cards (NICs), connectors and interfaces, and cables that facilitate the transmission of data from source to destination. Physical layer specifications are included in the specifications for the ubiquitous Bluetooth, Ethernet, and USB standards.
 
 The physical layer is the lowest layer of the OSI model, it is where data is physically sent across the network as ones and zeros. Additionally, voltage levels, data rates, maximum transmission distance, and physical connections are defined at the physical layer. The devices that exist at this layer do not have knowledge of the contents of messages being sent across, they simply take the input bits and re-transmit them as output bits.
 
 
 
-References:
-
-
-
-Instructor Note
-Instructor Notes
-
-
-
-##### 1.2.1 Explain and compare Binary, Decimal, Hexadecimal and Base64 formats ##### 
+### 1.2.1 Explain and compare Binary, Decimal, Hexadecimal and Base64 formats 
 
 There must be an understanding of fundamental number conversions and math that occurs in networking before moving on to more advanced topics involving headers.
 
 
 
-References:
+#### 1.2.1.1 Binary
 
-
-
-Instructor Note
-Instructor Notes
-
-
-
-####### 1.2.1.1 Binary ####### 
-
-Binary (Base 2)
+* Binary (Base 2)
 Used internally by nearly all computers, is base 2. Uses two symbols which are "0" and "1", expressed from switches displaying OFF and ON respectively.
 
-Depending on its place value (as it moves right to left) it will have an incremental value of the powers of 2. (i.e. 20=1, 21=2, 22=4, 23=8, 24=16, etc.).
+    * Depending on its place value (as it moves right to left) it will have an incremental value of the powers of 2. (i.e. 20=1, 21=2, 22=4, 23=8, 24=16, etc.).
 
-Common Format
+* Common Format
 
-Base 2 - Lowest level format and is the base language used by computer systems. Uses a series of "0" and "1" in groupings of 8-bits or 1 byte.
+    * Base 2 - Lowest level format and is the base language used by computer systems. Uses a series of "0" and "1" in groupings of 8-bits or 1 byte.
 
-01000010 01100001 01110011 01100101 00100000 00110010
+    * 01000010 01100001 01110011 01100101 00100000 00110010
 
-Representation of binary information : Bits=1, Nibbles=4, Bytes=8, etc.
+* Representation of binary information : Bits=1, Nibbles=4, Bytes=8, etc.
 The bit is a binary representation of the smallest set of information in a computer. A collection of these bits must be used to store large amounts of information. The most common groupings and associated terms are listed below:
 
 
@@ -516,61 +498,61 @@ The bit is a binary representation of the smallest set of information in a compu
 Figure 2. Comparison of Common Binary Data Groupings
 
 
-Bit - The most basic unit of information in computing and digital communications.
+* Bit - The most basic unit of information in computing and digital communications.
 
-Values of a bit can vary greatly depending on which 'powers of 2' position its holding.
+    * Values of a bit can vary greatly depending on which 'powers of 2' position its holding.
 
-The name is a contraction of binary digit.
+    * The name is a contraction of binary digit.
 
-The bit represents a logical state with one of two possible values.
+    * The bit represents a logical state with one of two possible values.
 
-These values are most commonly represented as either "1" or "0", but other representations such as true/false, yes/no, +/−, or on/off are common.
+    * These values are most commonly represented as either "1" or "0", but other representations such as true/false, yes/no, +/−, or on/off are common.
 
-Nibble - is a four-bit aggregation, or half an octet. It is also known as half-byte or tetrade.
+* Nibble - is a four-bit aggregation, or half an octet. It is also known as half-byte or tetrade.
 
-The decimal values of each nibble (hex) can vary depending on whether it’s in the high-order or low-order.
+    * The decimal values of each nibble (hex) can vary depending on whether it’s in the high-order or low-order.
 
-Low-order can be from 0x00 (0) to 0x0F (15)
+    * Low-order can be from 0x00 (0) to 0x0F (15)
 
-High-order can be in incremental sums of 16, 32, 64 and 128.
+    * High-order can be in incremental sums of 16, 32, 64 and 128.
 
-In a networking or telecommunication context, the nibble is often called a semi-octet, quadbit, or quartet.
+    * In a networking or telecommunication context, the nibble is often called a semi-octet, quadbit, or quartet.
 
-A nibble has sixteen possible values (o-15 or rather 0-9 and A-F). A nibble can be represented by a single hexadecimal digit and called a hex digit.
+    * A nibble has sixteen possible values (o-15 or rather 0-9 and A-F). A nibble can be represented by a single hexadecimal digit and called a hex digit.
 
-A full byte (octet) is represented by two hexadecimal digits; therefore, it is common to display a byte of information as two nibbles.
+    * A full byte (octet) is represented by two hexadecimal digits; therefore, it is common to display a byte of information as two nibbles.
 
-Sometimes the set of all 256 byte values is represented as a 16×16 table, which gives easily readable hexadecimal codes for each value.
+    * Sometimes the set of all 256 byte values is represented as a 16×16 table, which gives easily readable hexadecimal codes for each value.
 
 HEX        8    4    2    1    8    4    2    1
 
 Decimal   128   64   32   16   8    4    2    1
 
 
-Byte - A unit of digital information that most commonly consists of eight bits.
+* Byte - A unit of digital information that most commonly consists of eight bits.
 
-Values that can be achieved are 0 to 255 or 0x00 to 0xFF.
+    * Values that can be achieved are 0 to 255 or 0x00 to 0xFF.
 
-Historically, the byte was the number of bits used to encode a single character of text in a computer and for this reason it is the smallest addressable unit of memory in many computer architectures.
+    * Historically, the byte was the number of bits used to encode a single character of text in a computer and for this reason it is the smallest addressable unit of memory in many computer architectures.
 
-To disambiguate arbitrarily sized bytes from the common 8-bit definition, network protocol documents such as The Internet Protocol (RFC 791)(1981) refer to an 8-bit byte as an octet.
+    * To disambiguate arbitrarily sized bytes from the common 8-bit definition, network protocol documents such as The Internet Protocol (RFC 791)(1981) refer to an 8-bit byte as an octet.
 
-Those bits in an octet are usually counted with numbering from 0 to 7 or 7 to 0 depending on the endianness. The first bit is number 0, making the eighth bit number 7.
+    * Those bits in an octet are usually counted with numbering from 0 to 7 or 7 to 0 depending on the endianness. The first bit is number 0, making the eighth bit number 7.
 
 2^7   2^6    2^5    2^4    2^3    2^2    2^1    2^0    
 128   64     32     16     8      4      2      1
 
-Halfword - a unit of digital addressable information in a grouping of 2 (combined) bytes (16-bits).
+* Halfword - a unit of digital addressable information in a grouping of 2 (combined) bytes (16-bits).
 
-Values can range from 0x0000 (0) to 0xFFFF (65,535).
+    * Values can range from 0x0000 (0) to 0xFFFF (65,535).
 
 2^15    2^14     2^13    2^12    2^11    2^10    2^9    2^8         2^7   2^6    2^5    2^4    2^3    2^2    2^1    2^0
 
 32768   16384    8192    4096    2048    1024    512    256         128   64     32     16     8      4      2      1
 
-Words - a unit of digital addressable information in a grouping of 4 (combined) bytes (32-bits).
+* Words - a unit of digital addressable information in a grouping of 4 (combined) bytes (32-bits).
 
-Values can range from 0x00000000 (0) to 0xFFFFFFFF (4,294,967,295).
+    * Values can range from 0x00000000 (0) to 0xFFFFFFFF (4,294,967,295).
 
 
 
@@ -579,25 +561,19 @@ References:
 https://www.advanced-ict.info/interactive/binary.html
 
 
+#### 1.2.1.2 Decimal
 
-Instructor Note
-Instructor Notes
+* Decimal (Base 10)
 
+    * The most used system of numbers in the world, is used in arithmetic. Uses ten symbols which are "0–9". Like binary it’s place value will increment by the powers of 10 as it moves from right to left.
 
+* Common Format
 
-####### 1.2.1.2 Decimal ####### 
+    * Base 10 - Basis for the numbering system used by humans.
 
-Decimal (Base 10)
+    * Place values are powers of 10. (100=1, 101=10, 102=100, 103=1000, etc. )
 
-The most used system of numbers in the world, is used in arithmetic. Uses ten symbols which are "0–9". Like binary it’s place value will increment by the powers of 10 as it moves from right to left.
-
-Common Format
-
-Base 10 - Basis for the numbering system used by humans.
-
-Place values are powers of 10. (100=1, 101=10, 102=100, 103=1000, etc. )
-
-66 97 115 101 32 49 48
+    * 66 97 115 101 32 49 48
 
 10^5    10^4    10^3    10^2    10^1    10^0
 
@@ -610,31 +586,25 @@ References:
 https://en.wikipedia.org/wiki/Decimal
 
 
+#### 1.2.1.3 Hexadecimal 
 
-Instructor Note
-Instructor Notes
+* Hexadecimal (Base 16)
 
+    * Often used in computing as a more compact representation of binary (1 hex digit per 4 bits).
 
+    * The sixteen digits are "0–9" followed by "A–F" or "a–f".
 
-####### 1.2.1.3 Hexadecimal ####### 
+        * A = 10, B = 11, C = 12, D = 13, E = 14, F = 15.
 
-Hexadecimal (Base 16)
+    * It’s place values are 8, 4, 2, or 1 as it moves from left to right.
 
-Often used in computing as a more compact representation of binary (1 hex digit per 4 bits).
+    * The combination of these 4 bits will give you the values of the HEX digits ( 0-15 or 16 total).
 
-The sixteen digits are "0–9" followed by "A–F" or "a–f".
+* Common Format
 
-A = 10, B = 11, C = 12, D = 13, E = 14, F = 15.
+    * Base 16 - Used by computers and humans to express larger decimal numbers or long streams of binary into more manageable groupings.
 
-It’s place values are 8, 4, 2, or 1 as it moves from left to right.
-
-The combination of these 4 bits will give you the values of the HEX digits ( 0-15 or 16 total).
-
-Common Format
-
-Base 16 - Used by computers and humans to express larger decimal numbers or long streams of binary into more manageable groupings.
-
-0x42 0xE3 0x73 0xA5 0x20 0x31 0x2B
+    * 0x42 0xE3 0x73 0xA5 0x20 0x31 0x2B
 
 HEX        8    4    2    1    8    4    2    1
 
@@ -652,63 +622,57 @@ https://en.wikipedia.org/wiki/Hexadecimal
 https://www.advanced-ict.info/interactive/binary_hexadecimal.html
 
 
-
-Instructor Note
-Instructor Notes
-
-
-
-####### 1.2.1.4 Decimal to Hexadecimal Conversion ####### 
+#### 1.2.1.4 Decimal to Hexadecimal Conversion
 
 When converting Decimal to Hexadecimal (or converting Hexacedimal to Decimal) it is easiest to convert to 8-bit, 16-bit, or 32-bit binary first.
 
-Convert from Decimal to Hex
+* Convert from Decimal to Hex
 
-Convert the decimal number to its binary equivalent.
+    1. Convert the decimal number to its binary equivalent.
 
-0 - 255 will be contained within 1 byte
+    * 0 - 255 will be contained within 1 byte
 
-256 - 65,535 will be contained within 2 bytes.
+    * 256 - 65,535 will be contained within 2 bytes.
 
-65,536 - 4,294,967,296 will be contained within 4 bytes.
+    * 65,536 - 4,294,967,296 will be contained within 4 bytes.
 
-Split the byte(s) into 4-bit nibbles with values of 8, 4, 2, and 1 for each nibble.
+    2. Split the byte(s) into 4-bit nibbles with values of 8, 4, 2, and 1 for each nibble.
 
-1 byte will have 2 nibbles, 2 bytes with have 4 nibbles, and 4 bytes will have 8 nibbles.
+    * 1 byte will have 2 nibbles, 2 bytes with have 4 nibbles, and 4 bytes will have 8 nibbles.
 
-Convert the values of each 4-bit nibble back into decimal
+    3. Convert the values of each 4-bit nibble back into decimal
 
-Each nibble of 4 bits will give you a value from 0 to 15.
+    * Each nibble of 4 bits will give you a value from 0 to 15.
 
-10 = A, 11 = B, 12 = C, 13 = D, 14 = E, and 15 = F
+    * 10 = A, 11 = B, 12 = C, 13 = D, 14 = E, and 15 = F
 
-Order each hexadecimal digit in order from left to right.
+    4. Order each hexadecimal digit in order from left to right.
 
-The symbol of 0x is placed in front of the value to designate it as a hexidecimal number.
+    5. The symbol of 0x is placed in front of the value to designate it as a hexidecimal number.
 
 
 
-Convert from Hex to Decimal
+* Convert from Hex to Decimal
 
-Align each Hex digit to the bit chart
+    1. Align each Hex digit to the bit chart
 
-2 Hex to 1-byte, 4 Hex to 2-bytes, 8 hex to 4-bytes.
+    * 2 Hex to 1-byte, 4 Hex to 2-bytes, 8 hex to 4-bytes.
 
-The leftmost Hex will align with the High order bits while the rightmost Hex will align with the lowest-order bits.
+    * The leftmost Hex will align with the High order bits while the rightmost Hex will align with the lowest-order bits.
 
-Convert each Hex to its decimal equivalent.
+    2. Convert each Hex to its decimal equivalent.
 
-A = 10, B = 11, C = 12, D = 13, E = 14, F = 15
+    * A = 10, B = 11, C = 12, D = 13, E = 14, F = 15
 
-Convert each decimal to its binary equivalent and place into each 4-bit nibble.
+    3. Convert each decimal to its binary equivalent and place into each 4-bit nibble.
 
-Add up all the bits that are turned on.
+    4. Add up all the bits that are turned on.
 
-1 byte will return values from 0 - 255
+    * 1 byte will return values from 0 - 255
 
-2 bytes will return values from 256 - 65,535
+    * 2 bytes will return values from 256 - 65,535
 
-4 bytes will return values from 65,536 - 4,294,967,296
+    * 4 bytes will return values from 65,536 - 4,294,967,296
 
 
 ![image](https://github.com/ruppertaj/WOBC/assets/93789685/cec127c8-520f-4c6b-b313-37b094d10407)
@@ -741,23 +705,23 @@ Instructor Notes
 
 
 
-####### 1.2.1.5 Base64 ####### 
+#### 1.2.1.5 Base64 
 
-Tetrasexagesimal (Base 64)
+* Tetrasexagesimal (Base 64)
 
-This system is conveniently coded into ASCII by using the 26 letters of the Latin alphabet in both upper and lower case (52 total) plus 10 numerals (62 total) and then adding two special characters
+    * This system is conveniently coded into ASCII by using the 26 letters of the Latin alphabet in both upper and lower case (52 total) plus 10 numerals (62 total) and then adding two special characters
 
-Common Format
+* Common Format
 
-Base 64 - Like HEX, it allows groupings up to 6-bits of binary (0-63 decimal).
+    * Base 64 - Like HEX, it allows groupings up to 6-bits of binary (0-63 decimal).
 
-Characters used are (A-Z), (a-z), (0-9), and (+, /). That is (26) + (26) + (10) + (2) respectively.
+    * Characters used are (A-Z), (a-z), (0-9), and (+, /). That is (26) + (26) + (10) + (2) respectively.
 
-In order to be compatible with binary, it uses 4 groupings of 6-bits (24 total bits) so that it will equate to 3 bytes of binary ( 24 bits).
+    * In order to be compatible with binary, it uses 4 groupings of 6-bits (24 total bits) so that it will equate to 3 bytes of binary ( 24 bits).
 
-For data not consuming the full 24-bits, it will use "=" signs for each 6 unused bits at the end as padding. Not more than 2 "=" will be used.
+    * For data not consuming the full 24-bits, it will use "=" signs for each 6 unused bits at the end as padding. Not more than 2 "=" will be used.
 
-MTI=, MTIzNA==, MTIzNDU2Nzg=, QmFzZSA2NA==
+    * MTI=, MTIzNA==, MTIzNDU2Nzg=, QmFzZSA2NA==
 
 2^5 2^4 2^3 2^2 2^1 2^0     2^5 2^4 2^3 2^2 2^1 2^0     2^5 2^4 2^3 2^2 2^1 2^0     2^5 2^4 2^3 2^2 2^1 2^0
 32  16  8   4   2   1       32  16  8   4   2   1       32  16  8   4   2   1       32  16  8   4   2   1       
@@ -774,92 +738,68 @@ https://www.base64encode.org/
 
 
 
-Instructor Note
-Instructor Notes
-
-
-
-##### 1.2.2 Describe LAN topologies and devices ##### 
+### 1.2.2 Describe LAN topologies and devices 
 
 LAN (Local Area Network) topologies refer to the physical or logical layout of devices and connections within a local network. We will discuss the common topology types.
 
 
+#### 1.2.2.1 Topologies  
 
-References:
-
-
-
-Instructor Note
-Instructor Notes
-
-
-
-####### 1.2.2.1 Topologies ####### 
-
-Bus
+* Bus
 A bus network is a network topology in which nodes are directly connected to a common half-duplex link called a bus.
 
 ![image](https://github.com/ruppertaj/WOBC/assets/93789685/ae7e5c41-c310-4268-853f-b8620410e9a9)
 Figure 5. Bus Topology
 
 
-Star
+* Star
 A star network is an implementation of a spoke–hub distribution paradigm in computer networks. In a star network, every host is connected to a central hub. In its simplest form, one central hub acts as a conduit to transmit messages.
 
 ![image](https://github.com/ruppertaj/WOBC/assets/93789685/7e5d1709-bbd6-4393-86d2-068eaf097c05)
 Figure 6. Star Topology
 
 
-Ring
+* Ring
 A ring network is a network topology in which each node connects to exactly two other nodes, forming a single continuous pathway for signals through each node – a ring. Data travels from node to node, with each node along the way handling every packet.
 
 ![image](https://github.com/ruppertaj/WOBC/assets/93789685/9dd571bb-613b-43b1-9c35-b310777d40d4)
 Figure 7. Ring Topology
 
 
-Mesh
+* Mesh
 A mesh network is a local network topology in which the infrastructure nodes (i.e. bridges, switches, and other infrastructure devices) connect directly, dynamically and non-hierarchically to as many other nodes as possible and cooperate with one another to efficiently route data from/to clients. This lack of dependency on one node allows for every node to participate in the relay of information. Mesh networks dynamically self-organize and self-configure, which can reduce installation overhead. The ability to self-configure enables dynamic distribution of workloads, particularly in the event a few nodes should fail. This in turn contributes to fault-tolerance and reduced maintenance costs.
 
 ![image](https://github.com/ruppertaj/WOBC/assets/93789685/accad673-f9d8-4e5e-826d-c2296dcb25af)
 Figure 8. Mesh Topology
 
 
-Wireless
+* Wireless
 A wireless network is a computer network that uses wireless data connections between network nodes. Note: All wireless connections eventually connect to a wired network.
 
 ![image](https://github.com/ruppertaj/WOBC/assets/93789685/301bff11-b7b9-4706-a624-afe8112669ba)
 Figure 9. Wireless Topology
 
 
-Hierarchial
+* Hierarchial
 The hierarchical topology model is made up of the following:
 
-A core layer of high-end switches optimized for network availability and performance.
+    * A core layer of high-end switches optimized for network availability and performance.
 
-A distribution layer of switches implementing forwarding decisions.
+    * A distribution layer of switches implementing forwarding decisions.
 
-An access layer connecting users via hubs, bridges, or switches.
+    * An access layer connecting users via hubs, bridges, or switches.
 
 ![image](https://github.com/ruppertaj/WOBC/assets/93789685/05408e8e-ce58-4640-b00b-7f4af1e7994e)
 Figure 10. Hierarchial Topology
 
 
-References:
+#### 1.2.2.2 Devices 
 
+* Hubs are devices that allow multiple nodes to connect on the same wire (Collision Domain). https://en.wikipedia.org/wiki/Ethernet_hub
 
+* Switches are devices that allow multiple nodes to connect on the network, but on their own collision domain. The layer 2 originating MAC address of the frame are learned from the incoming frames and are stored in the mac address table memory, also called a Content Addressable Memory (CAM) table. https://en.wikipedia.org/wiki/Network_switch
 
-Instructor Note
-Instructor Notes
-
-
-
-####### 1.2.2.2 Devices ####### 
-
-Hubs are devices that allow multiple nodes to connect on the same wire (Collision Domain). https://en.wikipedia.org/wiki/Ethernet_hub
-
-Switches are devices that allow multiple nodes to connect on the network, but on their own collision domain. The layer 2 originating MAC address of the frame are learned from the incoming frames and are stored in the mac address table memory, also called a Content Addressable Memory (CAM) table. https://en.wikipedia.org/wiki/Network_switch
-
-Repeaters are devices that allow a connection to be extended beyond the normal operational cable or wireless limits.
+* Repeaters are devices that allow a connection to be extended beyond the normal operational cable or wireless limits.
 
 
 
@@ -869,17 +809,11 @@ https://en.wikipedia.org/wiki/Ethernet_hub
 https://en.wikipedia.org/wiki/Network_switch
 
 
-
-Instructor Note
-Instructor Notes
-
-
-
-####### 1.2.2.3 Ethernet Timing ####### 
+#### 1.2.2.3 Ethernet Timing 
 
 Ethernet timing refers to the synchronization mechanisms used in Ethernet networks to ensure proper transmission and reception of data frames.
 
-Bit Time - is the period of time is required for a bit to be placed and sensed on the media. Network speeds are measured by how many bits can be placed or sensed on the media in 1 second. Each increase in speed requires more bits to be sent during the same 1 second internal. To accomplish this the bit-times are reduced.
+* Bit Time - is the period of time is required for a bit to be placed and sensed on the media. Network speeds are measured by how many bits can be placed or sensed on the media in 1 second. Each increase in speed requires more bits to be sent during the same 1 second internal. To accomplish this the bit-times are reduced.
 
 
 
@@ -901,28 +835,12 @@ References:
 http://ictechnotes.blogspot.com/2011/06/ethernet-timing.html
 
 
-
-Instructor Note
-Instructor Notes
-
-
-
-### 1.3 Explain OSI Layer 2 protocols, headers and technologies ### 
+## 1.3 Explain OSI Layer 2 protocols, headers and technologies
 
 Layer 2 of the OSI (Open Systems Interconnection) model, also known as the Data Link Layer, is responsible for the efficient and reliable transfer of data between adjacent nodes on a network segment. Layer 2 protocols, headers, and technologies operate at this layer to facilitate communication within the local network.
 
 
-
-References:
-
-
-
-Instructor Note
-Instructor Notes
-
-
-
-##### 1.3.1 Describe LAN technologies and their benefits and hindrances ##### 
+### 1.3.1 Describe LAN technologies and their benefits and hindrances  
 
 LAN (Local Area Network) technologies are used to connect devices within a limited geographical area, such as a home, office, or campus.There are many LAN technologies in use today. These technologies are mostly governed by IEEE standards such as:
 
@@ -954,71 +872,65 @@ https://en.wikipedia.org/wiki/IEEE_802.11
 https://en.wikipedia.org/wiki/Token_Ring
 
 
+### 1.3.2 Data Link Sub-layers  
 
-Instructor Note
-Instructor Notes
+* Data link layer is unique because it has the function to communicate in "logical" and "physical". To accommodate this the functionality of this layer is divided into two logical sub-layers. An upper sub-layer, LLC, to interact with the network layer above and a lower sub-layer, MAC, to interact with the physical layer.
 
+    * Media Access Control (MAC):
 
+        * The MAC sub-layer is responsible for controlling access to the physical transmission medium.
 
-##### 1.3.2 Data Link Sub-layers ##### 
+        * Handles the transmission and reception of data frames over the physical medium, including addressing, framing, and error checking.
 
-Data link layer is unique because it has the function to communicate in "logical" and "physical". To accommodate this the functionality of this layer is divided into two logical sub-layers. An upper sub-layer, LLC, to interact with the network layer above and a lower sub-layer, MAC, to interact with the physical layer.
+        * Act as a sublayer governing protocol access to the physical medium, physical addressing, and acts as an interface between the LLC and physical layer. Most of the frame construction happens at this layer.
 
-Media Access Control (MAC):
+             * Provides the destination MAC address.
 
-The MAC sub-layer is responsible for controlling access to the physical transmission medium.
+                 * Either a broadcast (FF:FF:FF:FF:FF:FF) to address all nodes on LAN.
 
-Handles the transmission and reception of data frames over the physical medium, including addressing, framing, and error checking.
+                 * Unicast MAC (4A:30:10:19:10:1A) to address one node on LAN.
 
-Act as a sublayer governing protocol access to the physical medium, physical addressing, and acts as an interface between the LLC and physical layer. Most of the frame construction happens at this layer.
+                 * Multicast MAC (01:00:5E:00:00:C8) to address a group of nodes on a LAN. Will have a Multicast address as the destination IP.
 
-Provides the destination MAC address.
+             * Provides the source MAC address.
 
-Either a broadcast (FF:FF:FF:FF:FF:FF) to address all nodes on LAN.
+                 * Always a Unicast MAC.
 
-Unicast MAC (4A:30:10:19:10:1A) to address one node on LAN.
+             * Calculates the Cyclic Redundancy Check (CRC) on the Frame and appends to the Frame Check Sequence (FCS) field.
 
-Multicast MAC (01:00:5E:00:00:C8) to address a group of nodes on a LAN. Will have a Multicast address as the destination IP.
+             * Controls access to/from the medium.
 
-Provides the source MAC address.
+                 * Sending bit-rate (bit speed)
 
-Always a Unicast MAC.
+                 * Duplex (Half or Full) and CSMA/CD functions
 
-Calculates the Cyclic Redundancy Check (CRC) on the Frame and appends to the Frame Check Sequence (FCS) field.
+                 * Frame delimiting and recognition
 
-Controls access to/from the medium.
+    * Logical Link Control (LLC):
 
-Sending bit-rate (bit speed)
+        * The LLC sub-layer is responsible for establishing, maintaining, and terminating logical links between network devices.
 
-Duplex (Half or Full) and CSMA/CD functions
+        * Provides services such as error detection and flow control to ensure reliable data transmission over the physical medium.
 
-Frame delimiting and recognition
+        * LLC defines the framing and addressing mechanism for data frames and handles the multiplexing of network layer protocols.
 
-Logical Link Control (LLC):
+        * It acts as an interface between the Network Layer (Layer 3) and the MAC sub-layer, enabling communication between the two layers regardless of the underlying physical media.
 
-The LLC sub-layer is responsible for establishing, maintaining, and terminating logical links between network devices.
+        * Manages communication between devices over a single link of the network that includes error checking and data flow.
 
-Provides services such as error detection and flow control to ensure reliable data transmission over the physical medium.
+        * Multiplexes protocols to be sent over the MAC sub-layer.
 
-LLC defines the framing and addressing mechanism for data frames and handles the multiplexing of network layer protocols.
+        * Follows the IEEE 802.2 standard.
 
-It acts as an interface between the Network Layer (Layer 3) and the MAC sub-layer, enabling communication between the two layers regardless of the underlying physical media.
+        * This layer provides the Ethertype to the MAC sublayer in the frame construction to identify the encapsulated protocol.
 
-Manages communication between devices over a single link of the network that includes error checking and data flow.
+             * 0x0800 for IPv4
 
-Multiplexes protocols to be sent over the MAC sub-layer.
+             * 0x0806 for ARP
 
-Follows the IEEE 802.2 standard.
+             * 0x86dd for IPv6
 
-This layer provides the Ethertype to the MAC sublayer in the frame construction to identify the encapsulated protocol.
-
-0x0800 for IPv4
-
-0x0806 for ARP
-
-0x86dd for IPv6
-
-0x8100 for 802.1q VLAN tag
+             * 0x8100 for 802.1q VLAN tag
 
 
 
@@ -1031,36 +943,20 @@ https://en.wikipedia.org/wiki/Medium_access_control
 https://en.wikipedia.org/wiki/IEEE_802.2
 
 
-
-Instructor Note
-Instructor Notes
-
-
-
-##### 1.3.2 Explain why and how frames are interpreted by different devices ##### 
+### 1.3.2 Explain why and how frames are interpreted by different devices 
 
 Frames are fundamental units of data transmission at the Data Link Layer (Layer 2) of the OSI model. They contain data encapsulated within headers and trailers that provide essential information for transmitting and receiving data over a network. Different network devices interpret frames in various ways based on their roles and functionalities.
 
 
-
-References:
-
-
-
-Instructor Note
-Instructor Notes
-
-
-
-####### 1.3.2.1 Message Formatting Method and Terminology ####### 
+#### 1.3.2.1 Message Formatting Method and Terminology 
 
 The structure that is used for sending information over a network is often referred to as a message. This message varies greatly between different protocols and technologies. While exact formatting of particular messages are dependent on the technology or protocol being used, they typically utilize a similar formatting method consisting of a header, data, and footer.
 
-Header - The header contains information related to control and communication processes between different protocol elements for different devices. This typically consists of information such as the source and destination address, clock information for transmission synchronization, and alert signals to indicate a packet is being transmitted.
+* Header - The header contains information related to control and communication processes between different protocol elements for different devices. This typically consists of information such as the source and destination address, clock information for transmission synchronization, and alert signals to indicate a packet is being transmitted.
 
-Data - This is the actual data being transmitted which contains the payload. This payload may include another higher level message that consists of the same elements. For example, the data may contain information used to setup a logical connection before data is sent.
+* Data - This is the actual data being transmitted which contains the payload. This payload may include another higher level message that consists of the same elements. For example, the data may contain information used to setup a logical connection before data is sent.
 
-Footer - Commonly referred to as the trailer. The contents vary between communication methods or protocols. Usually the cyclical redundancy check (CRC) error-checking component is placed here. This is not always required for each protocol, but is especially important at the data-link layer.
+* Footer - Commonly referred to as the trailer. The contents vary between communication methods or protocols. Usually the cyclical redundancy check (CRC) error-checking component is placed here. This is not always required for each protocol, but is especially important at the data-link layer.
 
 ![image](https://github.com/ruppertaj/WOBC/assets/93789685/986ffcd4-dfe4-4107-9933-f0b71e74c379)
 Figure 11. Message Format
@@ -1076,27 +972,27 @@ The actual data transmission is vertical, however each layer is programmed as if
 
 Protocols and Interfaces
 
-Protocols - Protocols refer to communications occurring at the same layer within the OSI model (horizontal). Protocols allow communication to take place logically at layer 4 on two separate devices as if they were directly connected at layer 4.
+* Protocols - Protocols refer to communications occurring at the same layer within the OSI model (horizontal). Protocols allow communication to take place logically at layer 4 on two separate devices as if they were directly connected at layer 4.
 
-Interfaces - Interfaces refer to information moving between different layers in the OSI model (vertical) on the same device. In order for protocols to communicate effectively they must pass information up and down the stack.
+* Interfaces - Interfaces refer to information moving between different layers in the OSI model (vertical) on the same device. In order for protocols to communicate effectively they must pass information up and down the stack.
 
 
 
 Encapsulation and Decapsulation
 
-The communication between every layer other than the Physical layer is logical in nature. Therefore in order to pass information between protocol layers a protocol data unit (PDU) must be used. Each PDU for each protocol layer has specifications for the features or requirements at its layer. The PDU is passed down to a lower layer for transmission, the next lower layer is providing the service of handling the previous layer’s PDU. This is why the previous layer’s PDU is now referred to as an service data unit (SDU).
+* The communication between every layer other than the Physical layer is logical in nature. Therefore in order to pass information between protocol layers a protocol data unit (PDU) must be used. Each PDU for each protocol layer has specifications for the features or requirements at its layer. The PDU is passed down to a lower layer for transmission, the next lower layer is providing the service of handling the previous layer’s PDU. This is why the previous layer’s PDU is now referred to as an service data unit (SDU).
 
-Protocol Data Units for each OSI Layer:
+    * Protocol Data Units for each OSI Layer:
 
-Application, Presentation, and Session = Data
+    * Application, Presentation, and Session = Data
 
-Transport = Segment (TCP) or Datagram (UDP)
+    * Transport = Segment (TCP) or Datagram (UDP)
 
-Network = Packet
+    * Network = Packet
 
-Data Link = Frame
+    * Data Link = Frame
 
-Physical = Bits
+    * Physical = Bits
 
 
 
@@ -1104,54 +1000,44 @@ Physical = Bits
 Figure 12. PDU/SDU Representation
 
 
-The passing of information among the layers through this process may seem complex due to the formatting that must take place multiple times with PDU assembly and disassembly. However, this is necessary in providing modularity for network communication to take place.
+* The passing of information among the layers through this process may seem complex due to the formatting that must take place multiple times with PDU assembly and disassembly. However, this is necessary in providing modularity for network communication to take place.
 
 
+### 1.3.3 Identify how switches affect network traffic and the visibility of network traffic by other hosts 
 
-References:
+* Switch Operation A switch allows multiple users to access the network and can provide segmentation to isolate traffic flow and reduce collisions, relieving network congestion in most cases. All switches add small latency delays due to packet processing. These delays could be caused by port speed, frame processing (Cut-through or Store and Forward), port delay, and buffering delay. Deploying switches unnecessarily can actually slow down network performance.
 
+    * Building the MAC-Address Table:
 
+        * Switches contain a special type of computer memory called Content-addressable memory (CAM) which allows very fast searching and table lookups. CAM is much faster than RAM. This is essential for switches to do very fast table lookups. CAM is a very expensive type of memory and generates very high levels of heat. Thus CAM is not typically used in most other types of electronic devices. It is used to "look up" information (such as MAC addresses) and requires it to have an exact match.
 
-Instructor Note
-Instructor Notes
+        * Switches will dynamically build the MAC address table by examining the source MAC address of the frames received on a port. The switch determines that if it receives a frame on an interface, whatever the source address is, that device can be reached if traffic was sent back through that interface.
 
+    * Switch frame forwarding process:
 
+        * When a switch receives a frame, it will identify and check the destination MAC address information on the frame against the switch’s MAC address table.
 
-##### 1.3.3 Identify how switches affect network traffic and the visibility of network traffic by other hosts ##### 
+        * If the MAC address is found in the table, it will then send it out to the appropriate interface only.
 
-Switch Operation A switch allows multiple users to access the network and can provide segmentation to isolate traffic flow and reduce collisions, relieving network congestion in most cases. All switches add small latency delays due to packet processing. These delays could be caused by port speed, frame processing (Cut-through or Store and Forward), port delay, and buffering delay. Deploying switches unnecessarily can actually slow down network performance.
+        * If the MAC address is not found in the MAC address table, then it will flood the frame out of all ports (except the source port) in an attempt to get the frame to the destination MAC address. If a reply is sent back, the switch will store the new MAC address information in its MAC address table and finally forward the frame. If no response is received, then the frame will be dropped.
 
-Building the MAC-Address Table:
+        * If the frame is a broadcast MAC address (FF:FF:FF:FF:FF:FF) then the frame will be flooded out all ports (except the source port).
 
-Switches contain a special type of computer memory called Content-addressable memory (CAM) which allows very fast searching and table lookups. CAM is much faster than RAM. This is essential for switches to do very fast table lookups. CAM is a very expensive type of memory and generates very high levels of heat. Thus CAM is not typically used in most other types of electronic devices. It is used to "look up" information (such as MAC addresses) and requires it to have an exact match.
+        * If the frame is a multicast MAC address (01:00:5E:00:00:C8) then the frame can be:
 
-Switches will dynamically build the MAC address table by examining the source MAC address of the frames received on a port. The switch determines that if it receives a frame on an interface, whatever the source address is, that device can be reached if traffic was sent back through that interface.
+            * Sent out specific ports assigned to the group as managed by Cisco Group Management Protocol (CGMP) or Internet Group Management Protocol (IGMP) snooping.
 
-Switch frame forwarding process:
+            * Flooded out all ports (except the source port) if no Cisco Group Management Protocol (CGMP) or Internet Group Management Protocol (IGMP) snooping.
 
-When a switch receives a frame, it will identify and check the destination MAC address information on the frame against the switch’s MAC address table.
+    * Switching Modes:
 
-If the MAC address is found in the table, it will then send it out to the appropriate interface only.
+        * Store-and-Forward accepts and analyzes the entire frame before forwarding it to its destination. It takes more time to examine the entire frame, but it allows the switch to catch certain frame errors and collisions and keep them from propagating bad frames through the network. This method is required to switch frames between links of different speeds; this is due to bit-timing. The speed at which the bits enter one interface may be slower than the speed at which the switch needs to send the bits to a different interface.
 
-If the MAC address is not found in the MAC address table, then it will flood the frame out of all ports (except the source port) in an attempt to get the frame to the destination MAC address. If a reply is sent back, the switch will store the new MAC address information in its MAC address table and finally forward the frame. If no response is received, then the frame will be dropped.
+        * Cut-Through (sometimes called fast forward) only examines the destination address before forwarding it to its destination segment. This is the fastest switching mode but requires the interfaces to be the same speed.
 
-If the frame is a broadcast MAC address (FF:FF:FF:FF:FF:FF) then the frame will be flooded out all ports (except the source port).
+        * Fragment-Free read at least 64 bytes of the Ethernet frame before switching it to avoid forwarding Ethernet runt frames (Ethernet frames smaller than 64 bytes). A frame should have a minimum of 46 bytes of payload plus its 18-byte frame header.
 
-If the frame is a multicast MAC address (01:00:5E:00:00:C8) then the frame can be:
-
-Sent out specific ports assigned to the group as managed by Cisco Group Management Protocol (CGMP) or Internet Group Management Protocol (IGMP) snooping.
-
-Flooded out all ports (except the source port) if no Cisco Group Management Protocol (CGMP) or Internet Group Management Protocol (IGMP) snooping.
-
-Switching Modes:
-
-Store-and-Forward accepts and analyzes the entire frame before forwarding it to its destination. It takes more time to examine the entire frame, but it allows the switch to catch certain frame errors and collisions and keep them from propagating bad frames through the network. This method is required to switch frames between links of different speeds; this is due to bit-timing. The speed at which the bits enter one interface may be slower than the speed at which the switch needs to send the bits to a different interface.
-
-Cut-Through (sometimes called fast forward) only examines the destination address before forwarding it to its destination segment. This is the fastest switching mode but requires the interfaces to be the same speed.
-
-Fragment-Free read at least 64 bytes of the Ethernet frame before switching it to avoid forwarding Ethernet runt frames (Ethernet frames smaller than 64 bytes). A frame should have a minimum of 46 bytes of payload plus its 18-byte frame header.
-
-The switch’s operation of using the MAC address table to forward traffic out to only the designated ports, helps reduce network traffic and allows for a more efficient flow of traffic. If a host does happen to receive a frame not intended for them, the host will simply drop it.
+    * The switch’s operation of using the MAC address table to forward traffic out to only the designated ports, helps reduce network traffic and allows for a more efficient flow of traffic. If a host does happen to receive a frame not intended for them, the host will simply drop it.
 
 
 
@@ -1168,48 +1054,34 @@ https://en.wikipedia.org/wiki/Network_switch
 https://www.cbtnuggets.com/blog/technology/networking/cam-table-overflow-attack-explained
 
 
+#### 1.3.3.1 CAM Table Overflow/Media Access Control (MAC) Attack 
 
-Instructor Note
-Instructor Notes
+* CAM Table Overflow/Media Access Control (MAC) Attack
 
+    * A CAM (Content Addressable Memory) table overflow attack, also known as a MAC (Media Access Control) flooding attack, is a type of security exploit that targets network switches. This attack aims to overwhelm a switch’s CAM table, which is used to store MAC address-to-port mappings, leading to a denial of service (DoS) condition or facilitating a man-in-the-middle attack.
 
+    * This attack focuses on the Content Addressable Memory (CAM) table that stores the MAC addresses on a switch. A switch with only one VLAN will just have one CAM table. A switch will create a serarate CAM table for each VLAN supported by the switch.
 
-####### 1.3.3.1 CAM Table Overflow/Media Access Control (MAC) Attack ####### 
+    * CAM tables have a fixed memory size and this is what makes them a target for attack. The amount of MAC address the switch can "learn" varies depending on the vendor of the switch and factor such as:
 
-CAM Table Overflow/Media Access Control (MAC) Attack
+         * Entry-level switches designed for home or small office use may have smaller CAM tables, typically in the range of a few hundred to many one thousand entries.
 
-A CAM (Content Addressable Memory) table overflow attack, also known as a MAC (Media Access Control) flooding attack, is a type of security exploit that targets network switches. This attack aims to overwhelm a switch’s CAM table, which is used to store MAC address-to-port mappings, leading to a denial of service (DoS) condition or facilitating a man-in-the-middle attack.
+         * Switches used in larger enterprise networks often have larger CAM tables to accommodate a higher number of devices. These tables can range from several thousand to tens of thousands of entrie
 
-This attack focuses on the Content Addressable Memory (CAM) table that stores the MAC addresses on a switch. A switch with only one VLAN will just have one CAM table. A switch will create a serarate CAM table for each VLAN supported by the switch.
+         * High-end switches used in data centers or large-scale enterprise environments may have even larger CAM tables. These switches are designed to handle extensive network traffic and support a large number of connected devices.
 
-CAM tables have a fixed memory size and this is what makes them a target for attack. The amount of MAC address the switch can "learn" varies depending on the vendor of the switch and factor such as:
+    * Similar to a buffer overflow attack, the goal is to fill the switches table with "learned" MAC addresses and see what happens. The attacker sits on one port and generates a vast number of "spoofed" MAC entries. When the CAM table is full, all additional MACs will not be learned and will default to "open". This means that traffic without a CAM entry will be flooded out on all ports of the VLAN in question. Traffic with a CAM entry won’t be affected, but neighbor switches could be.
 
-Entry-level switches designed for home or small office use may have smaller CAM tables, typically in the range of a few hundred to many one thousand entries.
+    * Depending on the switch in question, this type of attack can be mitigated.
 
-Switches used in larger enterprise networks often have larger CAM tables to accommodate a higher number of devices. These tables can range from several thousand to tens of thousands of entrie
-
-High-end switches used in data centers or large-scale enterprise environments may have even larger CAM tables. These switches are designed to handle extensive network traffic and support a large number of connected devices.
-
-Similar to a buffer overflow attack, the goal is to fill the switches table with "learned" MAC addresses and see what happens. The attacker sits on one port and generates a vast number of "spoofed" MAC entries. When the CAM table is full, all additional MACs will not be learned and will default to "open". This means that traffic without a CAM entry will be flooded out on all ports of the VLAN in question. Traffic with a CAM entry won’t be affected, but neighbor switches could be.
-
-Depending on the switch in question, this type of attack can be mitigated.
-
+```
 switch(config)# interface fa0/10
 switch(config-if)# switchport port security
 switch(config-if)# switchport port security maximum 1
 switch(config-if)# switchport port security violation shutdown
+```
 
-
-References:
-
-
-
-Instructor Note
-Instructor Notes
-
-
-
-##### 1.3.4 Describe MAC addressing ##### 
+### 1.3.4 Describe MAC addressing 
 
 A Layer 2 Ethernet switch uses the destination MAC addresses to make forwarding decisions. It is completely unaware of the protocol being carried in the data portion of the frame, such as an IPv4 packet. The switch makes its forwarding decisions based only on the Layer 2 Ethernet MAC addresses.
 
@@ -1217,63 +1089,63 @@ A Layer 2 Ethernet switch uses the destination MAC addresses to make forwarding 
 Figure 13. Ethernet Frame
 
 
-Unique identifier assigned to a Network Interface (NIC) used for layer 2 addressing for communications between nodes.
+* Unique identifier assigned to a Network Interface (NIC) used for layer 2 addressing for communications between nodes.
 
-MAC addresses are only locally significant.
+    * MAC addresses are only locally significant.
 
-MAC addresses are used to communicate with devices on the same newtwork only.
+    * MAC addresses are used to communicate with devices on the same newtwork only.
 
-MAC addresses are removed/replaced by each OSI Layer 3 device or above.
+    * MAC addresses are removed/replaced by each OSI Layer 3 device or above.
 
-Devices with the same MAC address on the same network will create conflilcts.
+    * Devices with the same MAC address on the same network will create conflilcts.
 
-Devices with the same MAC address on different networks will not create any conflicts.
+    * Devices with the same MAC address on different networks will not create any conflicts.
 
-Length:
+* Length:
 
-48 bits or 6 bytes in length represented by 12 hexadecimal digits.
+    * 48 bits or 6 bytes in length represented by 12 hexadecimal digits.
 
-Different Formatting:
+    * Different Formatting:
 
-Windows: 01-23-45-12-34-56
+    * Windows: 01-23-45-12-34-56
 
-Unix/Linux: 01:23:45:12:34:56
+    * Unix/Linux: 01:23:45:12:34:56
 
-Cisco: 1234.5612.3456
+    * Cisco: 1234.5612.3456
 
-MAC Address is split into two main parts:
+* MAC Address is split into two main parts:
 
-Organizationally Unique Identifier (OUI) - First 24 bits or 3 bytes or 6 HEX.
+    * Organizationally Unique Identifier (OUI) - First 24 bits or 3 bytes or 6 HEX.
 
-The OUI is typically assigned by IANA to a vendor, manufacturer, or other organization.
+        * The OUI is typically assigned by IANA to a vendor, manufacturer, or other organization.
 
-Virtual Machines (VM) do not normally use a particular OUI and may randomly assign their MAC addresses.
+        * Virtual Machines (VM) do not normally use a particular OUI and may randomly assign their MAC addresses.
 
-Vendor assigned - Last 24 bits or 3 bytes or 6 HEX.
+    * Vendor assigned - Last 24 bits or 3 bytes or 6 HEX.
 
-IANA controls the assignment of the OUIs.
+* IANA controls the assignment of the OUIs.
 
-Universal versus local (U/L bit) (7th bit from the left in the MAC address)
+* Universal versus local (U/L bit) (7th bit from the left in the MAC address)
 
-Universally Administered Addresses (UAA) - bit set to '0'
+    * Universally Administered Addresses (UAA) - bit set to '0'
 
-Locally administered (LAA) - bit set to '1'
+    * Locally administered (LAA) - bit set to '1'
 
-Unicast versus multicast (I/G bit) (8th bit from the left in the MAC address)
+* Unicast versus multicast (I/G bit) (8th bit from the left in the MAC address)
 
-Unicast bit set to '0' the frame is meant to reach only one receiving NIC.
+    * Unicast bit set to '0' the frame is meant to reach only one receiving NIC.
 
-Unicast MAC with 8th bit off: fa:16:3e:12:1d:99
+        * Unicast MAC with 8th bit off: fa:16:3e:12:1d:99
 
-Multicast bit set to '1' the frame is treated as multicast frames and are flooded to all points on the network.
+    * Multicast bit set to '1' the frame is treated as multicast frames and are flooded to all points on the network.
 
-Typically starts with 01 in the first byte.
+        * Typically starts with 01 in the first byte.
 
-Multicast MAC with 8th bit on: 01:00:5e:00:00:00.
+        * Multicast MAC with 8th bit on: 01:00:5e:00:00:00.
 
-Broadcast - Frames are addressed to reach every computer on a given LAN segment using an address of all 'f’s.
+* Broadcast - Frames are addressed to reach every computer on a given LAN segment using an address of all 'f’s.
 
-FF-FF-FF-FF-FF-FF or FF:FF:FF:FF:FF:FF or ffff.ffff.ffff
+    * FF-FF-FF-FF-FF-FF or FF:FF:FF:FF:FF:FF or ffff.ffff.ffff
 
 
 ![image](https://github.com/ruppertaj/WOBC/assets/93789685/95d08614-c2ad-4da0-b7d4-2126444e74f8)
@@ -1295,30 +1167,24 @@ https://en.wikipedia.org/wiki/Multicast_address
 http://www.tcpipguide.com/free/t_TCPIPAddressResolutionForIPMulticastAddresses.htm
 
 
+#### 1.3.4.1 MAC Spoofing 
 
-Instructor Note
-Instructor Notes
+* Spoofing is the act of disguising a communication from an unknown source as being from a known or trusted source. Spoofing is an attack vector done at several different layers of the OSI. At the Data-link layer attackers will commonly spoof the MAC-address.
 
+* Originally MAC addresses were hard coded into the firmware of the NIC and could not be easily changed. This is why MAC addresses were commonly called "Firmware", "Hardware", or "Burned-in" addresses. In order to facilitate MAC spoofing attacks it required crafting of special frames with the MAC address pre-programmed in.
 
+* Today most MAC addresses are programmed using the software. This makes modification of a device’s MAC address much simpler. In order to perform a MAC spoofing attack the malicious actor can either change their MAC address to a known or trusted address or create crafted frames with the MAC address already programmed in. MAC spoofing can be used to perform:
 
-####### 1.3.4.1 MAC Spoofing ####### 
+    * ARP-Cache poisoning - modify the ARP cache of devices on the same network segment.
 
-Spoofing is the act of disguising a communication from an unknown source as being from a known or trusted source. Spoofing is an attack vector done at several different layers of the OSI. At the Data-link layer attackers will commonly spoof the MAC-address.
-
-Originally MAC addresses were hard coded into the firmware of the NIC and could not be easily changed. This is why MAC addresses were commonly called "Firmware", "Hardware", or "Burned-in" addresses. In order to facilitate MAC spoofing attacks it required crafting of special frames with the MAC address pre-programmed in.
-
-Today most MAC addresses are programmed using the software. This makes modification of a device’s MAC address much simpler. In order to perform a MAC spoofing attack the malicious actor can either change their MAC address to a known or trusted address or create crafted frames with the MAC address already programmed in. MAC spoofing can be used to perform:
-
-ARP-Cache poisoning - modify the ARP cache of devices on the same network segment.
-
-ARP Man-in-the-middle (MitM) attacks - Specially crafted ARP messages to force 2 or more victims to send traffic thru the attacker’s system. Here the attacker can sniff or alter traffic.
+    * ARP Man-in-the-middle (MitM) attacks - Specially crafted ARP messages to force 2 or more victims to send traffic thru the attacker’s system. Here the attacker can sniff or alter traffic.
 
 
 
 DEMO MAC Spoofing
 
 Scapy Script to demonstrate MAC Spoofing
-
+```
 a=Ether()
 a.dst="ff:ff:ff:ff:ff:ff"   #Specify any target MAC you require
 a.src="01:02:03:aa:bb:cc"   #Insert your Spoofed MAC here
@@ -1336,7 +1202,7 @@ c.dport=80
 d="message"
 
 sendp(a/b/c/d)
-
+```
 
 References:
 
@@ -1344,32 +1210,25 @@ https://www.geeksforgeeks.org/what-is-mac-spoofing-attack/
 
 https://en.wikipedia.org/wiki/MAC_spoofing
 
-
-
-Instructor Note
-Instructor Notes
-
-
-
-##### 1.3.5 Analyze 802.3 frame headers ##### 
+### 1.3.5 Analyze 802.3 frame headers 
 
 In this section, we are going to step you through how to analyze a packet down to the frame, identifying different parts of the frame, and where they are located in the packet.
 
-STEP 1: Open the following link: https://www.cloudshark.org/captures/fe65ed807bc3
+* STEP 1: Open the following link: https://www.cloudshark.org/captures/fe65ed807bc3
 
-STEP 2: In the packet list pane (top section), click the first frame listed. You should see Echo (ping) request under the Info heading. This should highlight the line blue.
+* STEP 2: In the packet list pane (top section), click the first frame listed. You should see Echo (ping) request under the Info heading. This should highlight the line blue.
 
-STEP 3: Examine the first line in the packet details pane (lower left section). This line displays the length of the frame; 74 bytes in this example.
+* STEP 3: Examine the first line in the packet details pane (lower left section). This line displays the length of the frame; 74 bytes in this example.
 
-STEP 4: The second line in the packet details pane shows that it is an Ethernet II frame. The source and destination MAC addresses are also displayed.
+* STEP 4: The second line in the packet details pane shows that it is an Ethernet II frame. The source and destination MAC addresses are also displayed.
 
-STEP 5: Click the arrow sign at the beginning of the second line in the packet details pane to obtain more information about the Ethernet II frame. You should see the Destination, Source, and Type.
+* STEP 5: Click the arrow sign at the beginning of the second line in the packet details pane to obtain more information about the Ethernet II frame. You should see the Destination, Source, and Type.
 
-STEP 6: Click on the Destination, observe the Packet Bytes pane (bottom right section) displays the highlighted hex and ASCII equivalent. You can see that the Destination starts at byte 0 and ends at byte 5. That is a total of 6 bytes or 48 bits.
+* STEP 6: Click on the Destination, observe the Packet Bytes pane (bottom right section) displays the highlighted hex and ASCII equivalent. You can see that the Destination starts at byte 0 and ends at byte 5. That is a total of 6 bytes or 48 bits.
 
-STEP 7: Click on the Source, observe the Packet Bytes pane (bottom right section) displays the highlighted hex and ASCII equivalent. You can see that the Source starts at byte 6 and ends at byte 11. That is a total of 6 bytes or 48 bits.
+* STEP 7: Click on the Source, observe the Packet Bytes pane (bottom right section) displays the highlighted hex and ASCII equivalent. You can see that the Source starts at byte 6 and ends at byte 11. That is a total of 6 bytes or 48 bits.
 
-STEP 8: Click on the Type, observe that the Type comes after the Source and is only 1 byte in size. The Type of frame is identified as 0x0800 or IPv4.
+* STEP 8: Click on the Type, observe that the Type comes after the Source and is only 1 byte in size. The Type of frame is identified as 0x0800 or IPv4.
 
 
 
@@ -1377,14 +1236,7 @@ References:
 
 https://www.cloudshark.org
 
-
-
-Instructor Note
-Instructor Notes
-
-
-
-##### 1.3.6 Describe the contents of an Ethernet header and frame ##### 
+### 1.3.6 Describe the contents of an Ethernet header and frame 
 
 ![image](https://github.com/ruppertaj/WOBC/assets/93789685/164d6b8a-fb8d-48fc-b9ec-316ce1b58eb7)
 Figure 15. Ethernet Frame with preamble
@@ -1394,88 +1246,88 @@ Figure 15. Ethernet Frame with preamble
 Figure 16. Common Ethernet Type II Frame
 
 
-Specification Information:
+* Specification Information:
 Defined by IEEE 802.3 standard, major participants in the development of the commonly used Ethernet II frame include XEC, Intel, and Xerox.
 
-Structure:
+* Structure:
 
-Preamble (7 bytes) +Consists of alternating 1’s and 0’s to allow network synchronization with receiver clocks. Ethernet is self-clocked, the clock is extracted from the signal. The clock is used to set the bit-timing. This is so that the receiver knows what speed the bits will be arriving at. This is stripped off at the NIC and not visible by packet analyzer software.
+    * Preamble (7 bytes) +Consists of alternating 1’s and 0’s to allow network synchronization with receiver clocks. Ethernet is self-clocked, the clock is extracted from the signal. The clock is used to set the bit-timing. This is so that the receiver knows what speed the bits will be arriving at. This is stripped off at the NIC and not visible by packet analyzer software.
 
-SFD (Start Frame Delimiter) (1 byte field) Marks the end of the preamble, and the beginning of the Ethernet frame and send an announcement that data is about to be sent to any other hosts on the same network segment. This is stripped off at the NIC and not visible by packet analyzer software.
+    * SFD (Start Frame Delimiter) (1 byte field) Marks the end of the preamble, and the beginning of the Ethernet frame and send an announcement that data is about to be sent to any other hosts on the same network segment. This is stripped off at the NIC and not visible by packet analyzer software.
 
-Destination MAC Addresses (6 bytes)
+    * Destination MAC Addresses (6 bytes)
 
-Initial 6 bytes (48 bits) contain the Destination MAC address.
+        * Initial 6 bytes (48 bits) contain the Destination MAC address.
 
-This can be Unicast, Multicast, or Broadcst MAC address.
+        * This can be Unicast, Multicast, or Broadcst MAC address.
 
-This is sent first to assist in switch operation of the cut-through mode.
+        * This is sent first to assist in switch operation of the cut-through mode.
 
-Source MAC Addresses (6 bytes)
+    * Source MAC Addresses (6 bytes)
 
-Next 6 bytes (48 bits) contain the Source MAC Address.
+        * Next 6 bytes (48 bits) contain the Source MAC Address.
 
-This is always a Unicast MAC address.
+        * This is always a Unicast MAC address.
 
-It is worth noting that this is pretty much the only time that the destination address comes before the source. The source address will come first in most other headers that we deal with in this course.
+        * It is worth noting that this is pretty much the only time that the destination address comes before the source. The source address will come first in most other headers that we deal with in this course.
 
-Ethertype (2 bytes) Used to indicate the next protocol encapsulated in the frame. This is provided by the LLC sub-layer.
+    * Ethertype (2 bytes) Used to indicate the next protocol encapsulated in the frame. This is provided by the LLC sub-layer.
 
-Common Ethertypes controlled by IANA.org <https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml#ieee-802-numbers-1>:
+        * Common Ethertypes controlled by IANA.org <https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml#ieee-802-numbers-1>:
 
-0x0800 - IPv4
+            * 0x0800 - IPv4
 
-0x0806 - ARP
+            * 0x0806 - ARP
 
-0x86DD - IPv6
+            * 0x86DD - IPv6
 
-0x8100 - VLAN Tagging 802.1q
+            * 0x8100 - VLAN Tagging 802.1q
 
-0x88A8 - Service VLAN tag identifier (S-Tag) (Q-in-Q tunnel)
+            * 0x88A8 - Service VLAN tag identifier (S-Tag) (Q-in-Q tunnel)
 
-0x8863(4) - PPP over Ethernet (PPPoE)
+            * 0x8863(4) - PPP over Ethernet (PPPoE)
 
-0x8847(8) - MPLS
+            * 0x8847(8) - MPLS
 
-0x8892 - PROFINET Protocol
+            * 0x8892 - PROFINET Protocol
 
-Data / Payload (46-1500 bytes)
+    * Data / Payload (46-1500 bytes)
 
-Consists of the encapsulated upper layer headers and data payload which may be 46-1500 bytes.
+        * Consists of the encapsulated upper layer headers and data payload which may be 46-1500 bytes.
 
-The minimum 46 bytes is based on the fact that the smallest "legal" ethernet frame size is 64 bytes; so 46 bytes of data with 18 bytes of Frame header equates to 64 bytes. Anything less than 64-bytes is assumed to be a collision fragment (or "runt"). "Padding" is used when there is less than 46-bytes of data.
+        * The minimum 46 bytes is based on the fact that the smallest "legal" ethernet frame size is 64 bytes; so 46 bytes of data with 18 bytes of Frame header equates to 64 bytes. Anything less than 64-bytes is assumed to be a collision fragment (or "runt"). "Padding" is used when there is less than 46-bytes of data.
 
-The maximum data bytes is determined by the MTU for the network segment. The MTU is the maximum size of the payload of the frame of the particular network. Ethernet II by default has a max MTU of 1500 bytes. This MTU is the amount of encapsulated data. MTU of 1500 plus the 18 byte header equates to 1518 bytes. Anything greater than this may be considered a "Jumbo" frame.
+        * The maximum data bytes is determined by the MTU for the network segment. The MTU is the maximum size of the payload of the frame of the particular network. Ethernet II by default has a max MTU of 1500 bytes. This MTU is the amount of encapsulated data. MTU of 1500 plus the 18 byte header equates to 1518 bytes. Anything greater than this may be considered a "Jumbo" frame.
 
-This typically is the size of the IP packet but can be the size of other encapsulated protocols like ARP or IPv6.
+        * This typically is the size of the IP packet but can be the size of other encapsulated protocols like ARP or IPv6.
 
-The Frame header is not calculated in to this size. So the frame size could be 1518 bytes (or more) in total when the 18 byte header is added. It’s worth noting that the 1500 bytes is of total encapsulated information and not exclusively user data. This 1500 bytes includes the 20+ byte IPv4 header and 20+ byte TCP header. If VPN or tunneling is involved then the extra headers must also fit within this 1500 bytes.
+        * The Frame header is not calculated in to this size. So the frame size could be 1518 bytes (or more) in total when the 18 byte header is added. It’s worth noting that the 1500 bytes is of total encapsulated information and not exclusively user data. This 1500 bytes includes the 20+ byte IPv4 header and 20+ byte TCP header. If VPN or tunneling is involved then the extra headers must also fit within this 1500 bytes.
 
-MTU defaults <https://en.wikipedia.org/wiki/Maximum_transmission_unit>:
+        * MTU defaults <https://en.wikipedia.org/wiki/Maximum_transmission_unit>:
 
-1500 - Ethernet
+            * 1500 - Ethernet
 
-17914 - 16 MBPS Token Ring
+            * 17914 - 16 MBPS Token Ring
 
-4464 - 4 MBPS Token Ring
+            * 4464 - 4 MBPS Token Ring
 
-4352 - FDDI
+            * 4352 - FDDI
 
-2304 - IEEE 802.11 Wi-FI (WLAN)
+            * 2304 - IEEE 802.11 Wi-FI (WLAN)
 
-1280 - IPv6 path
+            * 1280 - IPv6 path
 
-1492 - IEEE 802.3/802.2
+            * 1492 - IEEE 802.3/802.2
 
-1480 - PPoE (WAN Miniport)
+            * 1480 - PPoE (WAN Miniport)
 
-576 - X.25
+            * 576 - X.25
 
-If there are any other headers included, such as IPSEC, IPv4 or TCP options, then this would mean that even less user data can be encapsulated.
+        * If there are any other headers included, such as IPSEC, IPv4 or TCP options, then this would mean that even less user data can be encapsulated.
 
-FCS/CRC (Frame Check Sequence / Cyclical Redundancy Check) (4 bytes)
+    * FCS/CRC (Frame Check Sequence / Cyclical Redundancy Check) (4 bytes)
 
-Mathematical formula calculated on the entire frame. This calculation is appended in the FCS field so that the receiver can determine if the contents of the frame were corrupted in transit. This is stripped off at the NIC and not visible by packet analyzer software.
+        * Mathematical formula calculated on the entire frame. This calculation is appended in the FCS field so that the receiver can determine if the contents of the frame were corrupted in transit. This is stripped off at the NIC and not visible by packet analyzer software.
 
 
 
@@ -1486,13 +1338,7 @@ https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml#ieee-80
 https://en.wikipedia.org/wiki/Maximum_transmission_unit
 
 
-
-Instructor Note
-Instructor Notes
-
-
-
-##### 1.3.7 Describe an 802.1Q virtual local area network (VLAN) frame and how its frames differ from a standard 802.3 frame ##### 
+### 1.3.7 Describe an 802.1Q virtual local area network (VLAN) frame and how its frames differ from a standard 802.3 frame 
 
 An 802.1Q Virtual Local Area Network (VLAN) frame is a type of Ethernet frame that includes additional information for VLAN tagging. This tagging allows network administrators to logically segment a single physical network into multiple virtual networks, known as VLANs, to improve network performance, security, and manageability.
 
@@ -1502,43 +1348,43 @@ Figure 17. 802.1Q VLAN Tagged Frame
 
 802.1Q is used to add a "tag" to identify to the receiving switch/router as to what VLAN the frame is being sent from. This tag is an additional 4 bytes of data that is appended between the Source MAC address and Ethertype field. This in essence increases the size of the frame header from its original 18 bytes to 22 bytes. The Ethertype field is "shoved over" from byte offset [12] to byte offset [16]. This tag is only applied across Trunk links. The switch/router is responsible to add this 4-byte tag when sending over any trunk links and to remove the tag when needing to send over an Access port. For example, prior to sending to a PC or printer.
 
-Structure:
+* Structure:
 
-MAC Header (12 byte field)
+    * MAC Header (12 byte field)
 
-Initial 6 bytes contain the Destination MAC address
+        * Initial 6 bytes contain the Destination MAC address
 
-Next 6 bytes contain the Source MAC Address
+        * Next 6 bytes contain the Source MAC Address
 
-VLAN Tag (4 byte field)
+    * VLAN Tag (4 byte field)
 
-Tag Protocol ID (2 byte field)
+        * Tag Protocol ID (2 byte field)
 Initial 2 bytes contain the new effective Ethertype field of 0x8100 indicating tagging
 
-Tag Control Information (2 byte field)
+        * Tag Control Information (2 byte field)
 
-Priority Code Point (3 bits)
+            * Priority Code Point (3 bits)
 This is used to add prioritization or QoS to VLANs
 
-Drop Eligible Indicator (1 bit)
+            * Drop Eligible Indicator (1 bit)
 This adds drop eligibility to VLAN traffic in case of congestion
 
-VLAN ID (12 bit field)
+        * VLAN ID (12 bit field)
 To specify the VLAN number. Can be 0x000 to 0xfff or 0* to 4095.
 
-1 to 1005 Normal range
+            * 1 to 1005 Normal range
 
-1003 to 1005 – reserved for Token Ring
+            * 1003 to 1005 – reserved for Token Ring
 
-1006 to 4094 – Extended Range
+            * 1006 to 4094 – Extended Range
 
-Ethertype (2 byte field)
+    * Ethertype (2 byte field)
 Used to indicate the next protocol encapsulated in the frame.
 
-Data / Payload (46-1500 byte field)
+    * Data / Payload (46-1500 byte field)
 Consists of the encapsulated upper layer headers and data payload which may be 46-1500 bytes
 
-FCS/CRC (Frame Check Sequence / Cyclical Redundancy Check) (4 byte field)
+    * FCS/CRC (Frame Check Sequence / Cyclical Redundancy Check) (4 byte field)
 A new calculation is conducted to accommodate the addition of the new tag information. This calculation is done by the switch or router that added the tag. This also will be stripped off by the receiving NIC and will not be viable by the network analyzer.
 
 
@@ -1556,148 +1402,113 @@ https://www.cloudshark.org/captures/001010a25ef6
 https://en.wikipedia.org/wiki/IEEE_802.1Q
 
 
-
-Instructor Note
-Instructor Notes
-
-
-
-####### 1.3.7.1 Networks without VLANs ####### 
+#### 1.3.7.1 Networks without VLANs  
 
 Networks without VLANs operate as a single broadcast domain, where all devices connected to the same physical network segment can communicate with each other without any logical segmentation.
 
-Single Broadcast Domain:
+* Single Broadcast Domain:
 
-In networks without VLANs, all devices connected to the same physical network segment receive broadcast traffic intended for the entire segment.
+    * In networks without VLANs, all devices connected to the same physical network segment receive broadcast traffic intended for the entire segment.
 
-Broadcast traffic includes protocols such as ARP (Address Resolution Protocol) and DHCP (Dynamic Host Configuration Protocol), as well as other network-wide announcements. Each physical interface on a router is assigned to a different network. Will need one physical interface per network required. Future planning is critical as additional added networks can be difficult and costly to install.
+    * Broadcast traffic includes protocols such as ARP (Address Resolution Protocol) and DHCP (Dynamic Host Configuration Protocol), as well as other network-wide announcements. Each physical interface on a router is assigned to a different network. Will need one physical interface per network required. Future planning is critical as additional added networks can be difficult and costly to install.
 
-All hosts on the switched LAN are part of the same network and only a router can segment networks.
+    * All hosts on the switched LAN are part of the same network and only a router can segment networks.
 
-In normal operation, when a switch receives a broadcast frame on one of its ports, it forwards the frame out all other ports except the port where the broadcast was received.
+    * In normal operation, when a switch receives a broadcast frame on one of its ports, it forwards the frame out all other ports except the port where the broadcast was received.
 
-On a switch with only 1 vlan configured (vlan 1 by default) all ports belong to same broadcast domain.
+    * On a switch with only 1 vlan configured (vlan 1 by default) all ports belong to same broadcast domain.
 
-Flat Network Structure:
+* Flat Network Structure:
 
-Networks without VLANs typically have a flat network structure, where all devices are part of the same logical network.
+    * Networks without VLANs typically have a flat network structure, where all devices are part of the same logical network.
 
-Devices within the network can communicate directly with each other without the need for routing between subnets or VLANs.
+    * Devices within the network can communicate directly with each other without the need for routing between subnets or VLANs.
 
-Limited Segmentation and Isolation:
+* Limited Segmentation and Isolation:
 
-Without VLANs, there is limited segmentation and isolation of network traffic.
+    * Without VLANs, there is limited segmentation and isolation of network traffic.
 
-Devices in different departments, groups, or security zones share the same broadcast domain and have unrestricted access to each other’s traffic, which can present security and performance challenges.
+    * Devices in different departments, groups, or security zones share the same broadcast domain and have unrestricted access to each other’s traffic, which can present security and performance challenges.
 
-Broadcast Storms and Traffic Congestion:
+* Broadcast Storms and Traffic Congestion:
 
-In networks without VLANs, broadcast storms can occur if a device generates a large amount of broadcast traffic, overwhelming the network and causing performance degradation.
+    * In networks without VLANs, broadcast storms can occur if a device generates a large amount of broadcast traffic, overwhelming the network and causing performance degradation.
 
-Similarly, network congestion can occur as all devices share the same network bandwidth, leading to potential bottlenecks.
-
-
-
-References:
+    * Similarly, network congestion can occur as all devices share the same network bandwidth, leading to potential bottlenecks.
 
 
-
-Instructor Note
-Instructor Notes
-
-
-
-####### 1.3.7.2 Networks with VLANs ####### 
+#### 1.3.7.2 Networks with VLANs  
 
 Networks with VLANs (Virtual Local Area Networks) offer greater flexibility, security, and efficiency compared to traditional networks without VLANs. VLANs allow network administrators to logically segment a single physical network into multiple virtual networks, each with its own broadcast domain.
 
-Logical Segmentation:
+* Logical Segmentation:
 
-VLANs allow network administrators to logically segment the network into multiple broadcast domains, regardless of the physical network topology. Devices within the same VLAN can communicate with each other as if they were on the same physical network segment, while traffic between VLANs typically requires routing.
+    * VLANs allow network administrators to logically segment the network into multiple broadcast domains, regardless of the physical network topology. Devices within the same VLAN can communicate with each other as if they were on the same physical network segment, while traffic between VLANs typically requires routing.
 
-When VLANs are implemented on a switch, the transmission of unicast, multicast, and broadcast traffic from a host in a particular VLAN are restricted to the devices that are in that VLAN only.
+    * When VLANs are implemented on a switch, the transmission of unicast, multicast, and broadcast traffic from a host in a particular VLAN are restricted to the devices that are in that VLAN only.
 
-Broadcast Isolation:
+* Broadcast Isolation:
 
-Each VLAN forms a separate broadcast domain, reducing the scope of broadcast traffic. Broadcast traffic generated within a VLAN is only forwarded to devices within that VLAN, improving network efficiency and reducing unnecessary traffic on other VLANs.
+    * Each VLAN forms a separate broadcast domain, reducing the scope of broadcast traffic. Broadcast traffic generated within a VLAN is only forwarded to devices within that VLAN, improving network efficiency and reducing unnecessary traffic on other VLANs.
 
-Enhanced Security:
+* Enhanced Security:
 
-VLANs provide enhanced security by segregating network traffic and controlling communication between different groups of devices. Access control lists (ACLs) and firewall policies can be applied at VLAN boundaries to restrict traffic flow between VLANs based on security policies.
+    * VLANs provide enhanced security by segregating network traffic and controlling communication between different groups of devices. Access control lists (ACLs) and firewall policies can be applied at VLAN boundaries to restrict traffic flow between VLANs based on security policies.
 
-Improved Performance:
+* Improved Performance:
 
-By dividing the network into smaller broadcast domains, VLANs can reduce broadcast traffic and network congestion, leading to improved performance and better overall network efficiency.
+    * By dividing the network into smaller broadcast domains, VLANs can reduce broadcast traffic and network congestion, leading to improved performance and better overall network efficiency.
 
-Flexibility:
+ *Flexibility:
 
-VLANs provide flexibility in network design and management, allowing administrators to easily add, remove, or modify VLAN configurations without physical reconfiguration of network infrastructure.
+    * VLANs provide flexibility in network design and management, allowing administrators to easily add, remove, or modify VLAN configurations without physical reconfiguration of network infrastructure.
 
-All the "tagging" processes are completely transparent to the "user" and is handled by the intermediary network devices.
+    * All the "tagging" processes are completely transparent to the "user" and is handled by the intermediary network devices.
 
-When the switch receives a frame on a port configured in access mode and assigned a VLAN, the switch will then determine what interface to send the frame out. If the outgoing interface happens to be a trunk port, the switch inserts the VLAN tag in the frame header, recalculates the Frame Check Sequence (FCS), and sends the tagged frame out of that trunk port. Inversely, when a switch receives a tagged frame from a trunk link and it determines that the outgoing interface is an access port, the switch will remove the vlan tag and the FCS is recalculated again. The Type field is also reverted back to its original value. The 4-byte tag is removed and the Type field reverts back to its original location at [12:2].
-
-
-
-References:
+    * When the switch receives a frame on a port configured in access mode and assigned a VLAN, the switch will then determine what interface to send the frame out. If the outgoing interface happens to be a trunk port, the switch inserts the VLAN tag in the frame header, recalculates the Frame Check Sequence (FCS), and sends the tagged frame out of that trunk port. Inversely, when a switch receives a tagged frame from a trunk link and it determines that the outgoing interface is an access port, the switch will remove the vlan tag and the FCS is recalculated again. The Type field is also reverted back to its original value. The 4-byte tag is removed and the Type field reverts back to its original location at [12:2].
 
 
-
-Instructor Note
-Instructor Notes
-
-
-
-####### 1.3.7.3 VLAN Types ####### 
+#### 1.3.7.3 VLAN Types 
 
 There are 5 main types of VLANs. Only 1 VLAN can be assigned to any switch port. The only exception to this is the voice VLAN. The voice VLAN can be assigned with a data VLAN.
 
 The VLAN Types are:
 
-Default - VLAN 1 is the default vlan. VLAN 1 will always be present on the switch and can not be deleted. All ports will be assigned to VLAN 1. When VLAN assignment is removed from a port it will automaticcally be assigned to VLAN 1.
+* Default - VLAN 1 is the default vlan. VLAN 1 will always be present on the switch and can not be deleted. All ports will be assigned to VLAN 1. When VLAN assignment is removed from a port it will automaticcally be assigned to VLAN 1.
 
-Data - VLANs assigned for user traffic.
+* Data - VLANs assigned for user traffic.
 
-Data VLANs are used to separate user data traffic based on different groups, departments, or functions.
+    * Data VLANs are used to separate user data traffic based on different groups, departments, or functions.
 
-Devices within the same data VLAN can communicate with each other as if they are on the same physical network.
+    * Devices within the same data VLAN can communicate with each other as if they are on the same physical network.
 
-Voice - VLAN assigned for use for voice traffic only. Typically uses CDP messages from VOIP phones to be asigned.
+* Voice - VLAN assigned for use for voice traffic only. Typically uses CDP messages from VOIP phones to be asigned.
 
-Voice VLANs are used to separate voice traffic from data traffic in networks that support Voice over IP (VoIP) systems.
+    * Voice VLANs are used to separate voice traffic from data traffic in networks that support Voice over IP (VoIP) systems.
 
-This VLAN is configured to carry voice traffic, ensuring quality of service (QoS) for voice communications.
+    * This VLAN is configured to carry voice traffic, ensuring quality of service (QoS) for voice communications.
 
-Management - A form of data VLAN used for switch/router remote management purposes.
+* Management - A form of data VLAN used for switch/router remote management purposes.
 
-A management VLAN is a VLAN used for managing networking devices such as switches, routers, and access points.
+    * A management VLAN is a VLAN used for managing networking devices such as switches, routers, and access points.
 
-This VLAN is often used for remote device management, configuration, and monitoring purposes.
+    * This VLAN is often used for remote device management, configuration, and monitoring purposes.
 
-It helps secure management traffic by segregating it from user data traffic.
+    * It helps secure management traffic by segregating it from user data traffic.
 
-Native - VLAN used for switch/router generated traffic.
+* Native - VLAN used for switch/router generated traffic.
 
-These are used for control traffic such as CDP, VTP, DTP, and STP. These do not normally have "tags" applied.
+    * These are used for control traffic such as CDP, VTP, DTP, and STP. These do not normally have "tags" applied.
 
-Native VLANs by default is VLAN 1 but is highly recommended to change.
+    * Native VLANs by default is VLAN 1 but is highly recommended to change.
 
-The native VLAN is used on trunk links to carry untagged frames.
+    * The native VLAN is used on trunk links to carry untagged frames.
 
-Frames from the native VLAN are not tagged when traversing trunk links, while frames from other VLANs are tagged.
-
-
-
-References:
+    * Frames from the native VLAN are not tagged when traversing trunk links, while frames from other VLANs are tagged.
 
 
 
-Instructor Note
-Instructor Notes
-
-
-
-####### 1.3.7.4 Describe an 802.1AD Double Tagging VLANs ####### 
+#### 1.3.7.4 Describe an 802.1AD Double Tagging VLANs 
 
 
 ![image](https://github.com/ruppertaj/WOBC/assets/93789685/45490b68-b92c-4067-80b1-2dbae3fe84cb)
@@ -1708,59 +1519,59 @@ IEEE 802.1ad is an Ethernet networking standard informally known as "Q-in-Q". Th
 
 This technique allowed the ability to insert more than one 4 byte tag into the frame. Each additional tag is inserted before the previous tag. The tags are then removed in reverse order. The first tag will be the typical 0x8100 Ethertype and include the user provided VLAN ID. Each additional tag will use 0x88A8 (standard) or 0x9100 (non-standard) Ethertype and include the provider’s VLAN ID.
 
-Standard VLAN Tagging (IEEE 802.1Q):
+* Standard VLAN Tagging (IEEE 802.1Q):
 
-In a standard VLAN tagging scenario, each Ethernet frame includes a 4-byte VLAN tag inserted between the source MAC address and the EtherType/Length field.
+    * In a standard VLAN tagging scenario, each Ethernet frame includes a 4-byte VLAN tag inserted between the source MAC address and the EtherType/Length field.
 
-Ethertype uses is 0x8100.
+    * Ethertype uses is 0x8100.
 
-This VLAN tag contains information such as the VLAN ID (VID) that identifies the VLAN to which the frame belongs.
+    * This VLAN tag contains information such as the VLAN ID (VID) that identifies the VLAN to which the frame belongs.
 
-IEEE 802.1Q supports up to 4096 VLANs (VLAN IDs 1-4094), allowing network administrators to segment a network into multiple virtual LANs.
+    * IEEE 802.1Q supports up to 4096 VLANs (VLAN IDs 1-4094), allowing network administrators to segment a network into multiple virtual LANs.
 
-QinQ VLAN Tagging:
+* QinQ VLAN Tagging:
 
-QinQ extends VLAN tagging by adding another layer of VLAN tags, effectively allowing VLAN tagging within VLAN tagging.
+    * QinQ extends VLAN tagging by adding another layer of VLAN tags, effectively allowing VLAN tagging within VLAN tagging.
 
-In a QinQ scenario, the original Ethernet frame is encapsulated within another VLAN tag, creating a "tagged outer frame" with its own VLAN ID.
+    * In a QinQ scenario, the original Ethernet frame is encapsulated within another VLAN tag, creating a "tagged outer frame" with its own VLAN ID.
 
-This outer VLAN tag provides a second level of VLAN identification, allowing for hierarchical VLAN structures.
+    * This outer VLAN tag provides a second level of VLAN identification, allowing for hierarchical VLAN structures.
 
-The original VLAN tag remains intact, providing the VLAN segmentation information within the inner frame.
+    * The original VLAN tag remains intact, providing the VLAN segmentation information within the inner frame.
 
-Outer VLAN tag uses the Ethertype of 0x88A8.
+    * Outer VLAN tag uses the Ethertype of 0x88A8.
 
-Usage and Benefits:
+* Usage and Benefits:
 
-QinQ VLAN tagging is commonly used in service provider networks, particularly in metro Ethernet deployments.
+    * QinQ VLAN tagging is commonly used in service provider networks, particularly in metro Ethernet deployments.
 
-It allows service providers to deliver multiple customer VLANs transparently over a single Ethernet link, preserving the VLAN segmentation of each customer.
+    * It allows service providers to deliver multiple customer VLANs transparently over a single Ethernet link, preserving the VLAN segmentation of each customer.
 
-By using QinQ, service providers can avoid VLAN ID conflicts between different customers' VLANs and simplify VLAN management.
+    * By using QinQ, service providers can avoid VLAN ID conflicts between different customers' VLANs and simplify VLAN management.
 
-QinQ also enables the creation of "service VLANs" or "provider VLANs" to carry traffic from multiple customer VLANs over a shared infrastructure while maintaining isolation between customers.
+    * QinQ also enables the creation of "service VLANs" or "provider VLANs" to carry traffic from multiple customer VLANs over a shared infrastructure while maintaining isolation between customers.
 
-Frame Format:
+* Frame Format:
 
-In QinQ VLAN tagging, the Ethernet frame contains two 802.1Q headers:
+    * In QinQ VLAN tagging, the Ethernet frame contains two 802.1Q headers:
 
-The outer VLAN tag (or "service tag") contains the service provider’s VLAN ID.
+    * The outer VLAN tag (or "service tag") contains the service provider’s VLAN ID.
 
-The inner VLAN tag (or "customer tag") contains the customer’s VLAN ID.
+    * The inner VLAN tag (or "customer tag") contains the customer’s VLAN ID.
 
-The outer VLAN tag precedes the inner VLAN tag, and the original Ethernet frame is encapsulated between them.
+    * The outer VLAN tag precedes the inner VLAN tag, and the original Ethernet frame is encapsulated between them.
 
-IEEE 802.1ad was created for the following reasons:
+* IEEE 802.1ad was created for the following reasons:
 
-802.1Q has a 12-bit VLAN ID field, which has a theoretical maximum of 4096 tags (212). With the growth of network this has become a limitation. A double-tagged frame however has two 12 byte VLAN ID fields. This can have a theoretical max of 4096×4096 or 16,777,216 VLAN IDs.
+    * 802.1Q has a 12-bit VLAN ID field, which has a theoretical maximum of 4096 tags (212). With the growth of network this has become a limitation. A double-tagged frame however has two 12 byte VLAN ID fields. This can have a theoretical max of 4096×4096 or 16,777,216 VLAN IDs.
 
-A tag stack creates a mechanism for some Internet Service Providers to encapsulate customer tagged 802.1Q traffic within another tag thus creating a Q-in-Q frame. The second (outer tag) is used to identify and segregate traffic from different customers; the inner tag is preserved from the original frame.
+    * A tag stack creates a mechanism for some Internet Service Providers to encapsulate customer tagged 802.1Q traffic within another tag thus creating a Q-in-Q frame. The second (outer tag) is used to identify and segregate traffic from different customers; the inner tag is preserved from the original frame.
 
-Using Q-in-Q provides a means of constructing Layer 2 tunnels, or even applying Quality of service (QoS) policies.
+    * Using Q-in-Q provides a means of constructing Layer 2 tunnels, or even applying Quality of service (QoS) policies.
 
-802.1ad is upward compatible with 802.1Q. Although 802.1ad is limited to two tags, there is no ceiling on the standard limiting a single frame to more than two tags, allowing for growth in the protocol. In practice Service Provider topologies often anticipate and utilize frames having more than two tags.
+    * 802.1ad is upward compatible with 802.1Q. Although 802.1ad is limited to two tags, there is no ceiling on the standard limiting a single frame to more than two tags, allowing for growth in the protocol. In practice Service Provider topologies often anticipate and utilize frames having more than two tags.
 
-It is easier for networking equipment makers to modify their existing equipment by creating multiple 802.1Q headers than to modify their equipment to implement some hypothetical new non-802.1Q extended VLAN ID field header.
+    * It is easier for networking equipment makers to modify their existing equipment by creating multiple 802.1Q headers than to modify their equipment to implement some hypothetical new non-802.1Q extended VLAN ID field header.
 
 
 
@@ -1775,24 +1586,19 @@ References:
 https://www.cloudshark.org/captures/8532dae7e770
 
 
+#### 1.3.7.5 Describe VLANS and Security vulnerabilities  
 
-Instructor Note
-Instructor Notes
+* VLAN hopping Attack
 
+    * VLAN hopping is an exploit method of attacking networked devices on separate virtual LAN (VLAN) without traversing a router or other Layer 3 device. The concept behind VLAN hopping attacks is for the attacker on one VLAN to gain access to traffic on other VLANs that would normally not be accessible. Keep in mind that VLAN hopping is typically a one-way attack. It will not be possible to get any response from the target device unless methods are setup on the target to respond with similar vlan hopping methods.
 
+    * There are three primary methods of VLAN hopping:
 
-####### 1.3.7.5 Describe VLANS and Security vulnerabilities ####### 
+        * Switch Spoofing
 
-VLAN hopping Attack
+            * In this attack, an attacking host imitates a trunking switch by crafting Dynamic Trunking Protocol (DTP) frames in order to form a trunk link with the switch. With a trunk link formed the attacker can then use tagging and trunking protocols such as ISL or 802.1q. Traffic for all VLANs is then accessible to the attacking host.
 
-VLAN hopping is an exploit method of attacking networked devices on separate virtual LAN (VLAN) without traversing a router or other Layer 3 device. The concept behind VLAN hopping attacks is for the attacker on one VLAN to gain access to traffic on other VLANs that would normally not be accessible. Keep in mind that VLAN hopping is typically a one-way attack. It will not be possible to get any response from the target device unless methods are setup on the target to respond with similar vlan hopping methods.
-
-There are three primary methods of VLAN hopping:
-
-Switch Spoofing
-
-In this attack, an attacking host imitates a trunking switch by crafting Dynamic Trunking Protocol (DTP) frames in order to form a trunk link with the switch. With a trunk link formed the attacker can then use tagging and trunking protocols such as ISL or 802.1q. Traffic for all VLANs is then accessible to the attacking host.
-
+```
 switch(config)# interface fastethernet 1/10
 switch(config-if)# switchport mode access
 switch(config-if)# switchport nonegotiate
@@ -1801,14 +1607,17 @@ switch(config)# iterface gigabit 0/1
 switch(config-if)# switchport trunk encapsulation dot1q
 switch(config-if)# switchport mode trunk
 switch(config-if)# switchport nonegotiate
-Tagging
+```
 
-This attack typically requires the attacker add the target 802.1Q tag manually to an Ethernet frame even though it is an access port. This process is normally done by the switch. The switch will receive the frame and forward it out the trunk port leading to the target without it needing to be routed. This method requires that the attacker and victim are separated by a trunk and success depends on the switch firmware being vulnerable.
+        * Tagging
 
-Double Tagging
+            * This attack typically requires the attacker add the target 802.1Q tag manually to an Ethernet frame even though it is an access port. This process is normally done by the switch. The switch will receive the frame and forward it out the trunk port leading to the target without it needing to be routed. This method requires that the attacker and victim are separated by a trunk and success depends on the switch firmware being vulnerable.
 
-This attack works if the attacker knows what the "native VLAN" that is used on your organization. Typically VLAN 1 is used. All VLANs will be "tagged" with its corresponding VLAN. The Native VLAN however is intended for local network communication and is not tagged. Thus anything tagged for the native VLAN will be stripped off. The attacker will insert 2 tags into their frames. The first tag will be for the Native VLAN and the second tag will be for whatever VLAN he is trying to access. Upon receipt the switch will then remove the Native VLAN tag and will leave the second VLAN tag in tact. This method also requires that the attacker and victim be separated by a trunk and a vulnerable switch.
+        * Double Tagging
 
+            * This attack works if the attacker knows what the "native VLAN" that is used on your organization. Typically VLAN 1 is used. All VLANs will be "tagged" with its corresponding VLAN. The Native VLAN however is intended for local network communication and is not tagged. Thus anything tagged for the native VLAN will be stripped off. The attacker will insert 2 tags into their frames. The first tag will be for the Native VLAN and the second tag will be for whatever VLAN he is trying to access. Upon receipt the switch will then remove the Native VLAN tag and will leave the second VLAN tag in tact. This method also requires that the attacker and victim be separated by a trunk and a vulnerable switch.
+
+```
 switch(config)# vlan dot1q tag native
 switch(config)# interface fastethernet 1/10
 switch(config-if)# switchport mode access
@@ -1819,12 +1628,13 @@ switch(config-if)# switchport trunk encapsulation dot1q
 switch(config-if)# switchport mode trunk
 switch(config-if)# switchport nonegotiate
 switch(config-if)# switchport trunk native vlan 999
-
+```
 
 DEMO VLAN Hopping
 
 Scapy Script to demonstrate VLAN Hopping
 
+```
 a=Ether()
 a.dst="ff:ff:ff:ff:ff:ff"
 a.src="01:02:03:aa:bb:cc"
@@ -1856,20 +1666,14 @@ d.show()
 e.show()
 
 sendp(a/b/c/d/e/f)
-
+```
 
 References:
 
 https://networklessons.com/cisco/ccnp-switch/vlan-hopping
 
 
-
-Instructor Note
-Instructor Notes
-
-
-
-##### 1.3.8 Describe the address resolution protocol (ARP) ##### 
+### 1.3.8 Describe the address resolution protocol (ARP) 
 
 The Address Resolution Protocol (ARP) is a networking protocol used to map an IP address to a MAC address within a local network segment. ARP operates at the Data Link Layer (Layer 2) of the OSI model and is essential for communication between devices on the same network.
 
@@ -1884,61 +1688,61 @@ Each device maintains an ARP table (also known as an ARP cache) that stores mapp
 
 
 
-Structure:
+* Structure:
 
-Hardware type (HTYPE) This field specifies the network link protocol type.
+    * Hardware type (HTYPE) This field specifies the network link protocol type.
 
-1 = Ethernet
+        * 1 = Ethernet
 
-6 = Token Ring
+        * 6 = Token Ring
 
-15 = Frame Relay
+        * 15 = Frame Relay
 
-Protocol type (PTYPE) This field specifies the internetwork protocol for which the ARP request is intended. The permitted PTYPE values share a numbering space with those for EtherType.
+    * Protocol type (PTYPE) This field specifies the internetwork protocol for which the ARP request is intended. The permitted PTYPE values share a numbering space with those for EtherType.
 
-0x0800 = IPv4
+        * 0x0800 = IPv4
 
-Hardware length (HLEN) Length (in octets) of a hardware address.
+    * Hardware length (HLEN) Length (in octets) of a hardware address.
 
-6 = Byte size of Ethernet MAC addresses.
+        * 6 = Byte size of Ethernet MAC addresses.
 
-Protocol length (PLEN) Length (in octets) of addresses used in the upper layer protocol. (The upper layer protocol specified in PTYPE.)
+    * Protocol length (PLEN) Length (in octets) of addresses used in the upper layer protocol. (The upper layer protocol specified in PTYPE.)
 
-4 = Byte size of IPv4 addresses.
+        * 4 = Byte size of IPv4 addresses.
 
-Operation Specifies the operation that the sender is performing:
+    * Operation Specifies the operation that the sender is performing:
 
-1 = ARP request
+        * 1 = ARP request
 
-2 = ARP reply
+        * 2 = ARP reply
 
-3 = RARP request
+        * 3 = RARP request
 
-4 = RARP reply
+        * 4 = RARP reply
 
-Sender hardware address (SHA) Media address of the sender. In an ARP request this field is used to indicate the address of the host sending the request. In an ARP reply this field is used to indicate the address of the host that the request was looking for. (Not necessarily address of the host replying as in the case of virtual media.) Switches do not pay attention to this field, particularly in learning MAC addresses. The ARP PDU is encapsulated in Ethernet frame, and that is why Layer 2 devices examine it.
+    * Sender hardware address (SHA) Media address of the sender. In an ARP request this field is used to indicate the address of the host sending the request. In an ARP reply this field is used to indicate the address of the host that the request was looking for. (Not necessarily address of the host replying as in the case of virtual media.) Switches do not pay attention to this field, particularly in learning MAC addresses. The ARP PDU is encapsulated in Ethernet frame, and that is why Layer 2 devices examine it.
 
-In a ARP request, this will be the requestor’s MAC address.
+        * In a ARP request, this will be the requestor’s MAC address.
 
-In a ARP reply, this will be the target’s MAC address.
+        * In a ARP reply, this will be the target’s MAC address.
 
-Sender protocol address (SPA) Internetwork address (usually IPv4 Address) of the sender.
+    * Sender protocol address (SPA) Internetwork address (usually IPv4 Address) of the sender.
 
-In a ARP request, this will be the requestor’s IP address.
+        * In a ARP request, this will be the requestor’s IP address.
 
-In a ARP reply, this will be the target’s IP address.
+        * In a ARP reply, this will be the target’s IP address.
 
-Target hardware address (THA) Media address of the intended receiver. In an ARP request this field is ignored. In an ARP reply this field is used to indicate the address of the host that originated the ARP request.
+    * Target hardware address (THA) Media address of the intended receiver. In an ARP request this field is ignored. In an ARP reply this field is used to indicate the address of the host that originated the ARP request.
 
-In a ARP request, this will be blank.
+        * In a ARP request, this will be blank.
 
-In a ARP reply, this will be the requestor’s MAC address.
+        * In a ARP reply, this will be the requestor’s MAC address.
 
-Target protocol address (TPA) Internetwork address (usually IPv4 Address) of the intended receiver.
+    * Target protocol address (TPA) Internetwork address (usually IPv4 Address) of the intended receiver.
 
-In a ARP request, this will be blank.
+        * In a ARP request, this will be blank.
 
-In a ARP reply, this will be requestor’s IP address.
+        * In a ARP reply, this will be requestor’s IP address.
 
 
 
@@ -1965,27 +1769,21 @@ https://www.iana.org/assignments/arp-parameters/arp-parameters.xhtml
 https://gitlab.com/wireshark/wireshark/-/wikis/AddressResolutionProtocol
 
 
+#### 1.3.8.1 ARP Types 
 
-Instructor Note
-Instructor Notes
+* ARP - A request and response in order to resolve the destination L2 (MAC) address when only the destination L3 (IPv4) address is known.
 
+    * ARP Request Operation code = 1
 
+    * ARP Reply Operation code = 2
 
-####### 1.3.8.1 ARP Types ####### 
-
-ARP - A request and response in order to resolve the destination L2 (MAC) address when only the destination L3 (IPv4) address is known.
-
-ARP Request Operation code = 1
-
-ARP Reply Operation code = 2
-
-ARP Request:
+    * ARP Request:
 
 When a device needs to communicate with another device on the same network segment but only knows the destination’s IP address, it broadcasts an ARP request message to the entire network.
 
 The ARP request contains the sender’s IP address and MAC address and the IP address of the target device.
 
-ARP Reply:
+    * ARP Reply:
 
 The device with the IP address specified in the ARP request responds with an ARP reply.
 
@@ -1993,27 +1791,27 @@ The ARP reply contains the target device’s MAC address.
 
 Once the sender receives the ARP reply, it can use the MAC address to address frames destined for the target device.
 
-RARP - A request and response in order to resolve the destination L3 (IPv4) address when only the destination L2 (MAC) is known. (This protocol has been deprecated since the widespread use of protocols like BOOTP and DHCP.)
+* RARP - A request and response in order to resolve the destination L3 (IPv4) address when only the destination L2 (MAC) is known. (This protocol has been deprecated since the widespread use of protocols like BOOTP and DHCP.)
 
-RARP Request Operation code = 3
+    * RARP Request Operation code = 3
 
-RARP Reply Operation code = 4
+    * RARP Reply Operation code = 4
 
-When a device boots up and has no configured IP address, it broadcasts a RARP request onto the local network.
+    * When a device boots up and has no configured IP address, it broadcasts a RARP request onto the local network.
 
-The RARP request contains the device’s MAC address.
+    * The RARP request contains the device’s MAC address.
 
-RARP servers on the network receive the broadcast request and check their tables for a corresponding IP address entry associated with the MAC address.
+    * RARP servers on the network receive the broadcast request and check their tables for a corresponding IP address entry associated with the MAC address.
 
-Gratuitous ARP - An ARP reply that was not requested.
+* Gratuitous ARP - An ARP reply that was not requested.
 
-ARP Reply Operation code = 2
+    * ARP Reply Operation code = 2
 
-A gratuitous ARP messages is an ARP messages sent by a device to announce its own IP-to-MAC address mapping to other devices on the network.
+    * A gratuitous ARP messages is an ARP messages sent by a device to announce its own IP-to-MAC address mapping to other devices on the network.
 
-Gratuitous ARP messages are commonly used during network initialization or to update ARP caches in other devices.
+    * Gratuitous ARP messages are commonly used during network initialization or to update ARP caches in other devices.
 
-These are commonly used for:
+    * These are commonly used for:
 
 Help in detecting IP conflicts
 
@@ -2023,21 +1821,21 @@ To inform switches of the MAC address of the client connected to its port
 
 Helps pre-load other systems ARP cache when the local systems IP interface comes up
 
-Maliciously used to:
+    * Maliciously used to:
 
-Poision a victim’s ARP cache
+Poison a victim’s ARP cache
 
-Proxy ARP - A device (router) answers the ARP queries for IP address that is on a different network.
+* Proxy ARP - A device (router) answers the ARP queries for IP address that is on a different network.
 
-The ARP proxy sees the ARP request and determines that the target Network address is not on the local network segment and is aware of how to reach the destination network.
+    * The ARP proxy sees the ARP request and determines that the target Network address is not on the local network segment and is aware of how to reach the destination network.
 
-The proxy will offer its own MAC address in response to the request.
+    * The proxy will offer its own MAC address in response to the request.
 
-Typically this device is the network gateway and is responsible to forward traffic for other networks.
+    * Typically this device is the network gateway and is responsible to forward traffic for other networks.
 
-Maliciously the ARP requests can be intercepted and a Proxy ARP sent as a response to poision the victim’s ARP Cache.
+    * Maliciously the ARP requests can be intercepted and a Proxy ARP sent as a response to poision the victim’s ARP Cache.
 
-ARP Cache - is a collection of Layer 2 to Layer 3 address mappings discovered utilizing the ARP request/response process. When a host needs to send a packet both the L2 and L3 addresses are needed. The host will look in this table to determine if it already knows both the L2 and L3 addresses. If the target is not in the table then a ARP request is initiated. The ARP cache can be populated statically but mostly its done dynamically. This cache can be exploited by attackers with the aim to poison the cache with incorrect information to either perform a DoS or MitM.
+* ARP Cache - is a collection of Layer 2 to Layer 3 address mappings discovered utilizing the ARP request/response process. When a host needs to send a packet both the L2 and L3 addresses are needed. The host will look in this table to determine if it already knows both the L2 and L3 addresses. If the target is not in the table then a ARP request is initiated. The ARP cache can be populated statically but mostly its done dynamically. This cache can be exploited by attackers with the aim to poison the cache with incorrect information to either perform a DoS or MitM.
 
 arp -a
 ip neighbor
