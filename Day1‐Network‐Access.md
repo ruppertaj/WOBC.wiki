@@ -1,63 +1,5 @@
-Cyber Common Technical Core - Networking Module
-
-
 # NETWORK ACCESS FG
-Cyber
 
-
-
-## Table of Contents
-1.0 Outcomes
-1.1 Discuss Networking Standards
-1.1.1 OSI Model
-1.1.2 Internet Standards Organizations
-1.2 Explain OSI Layer 1 data communications and technologies
-1.2.1 Explain and compare Binary, Decimal, Hexadecimal and Base64 formats
-1.2.1.1 Binary
-1.2.1.2 Decimal
-1.2.1.3 Hexadecimal
-1.2.1.4 Decimal to Hexadecimal Conversion
-1.2.1.5 Base64
-1.2.2 Describe LAN topologies and devices
-1.2.2.1 Topologies
-1.2.2.2 Devices
-1.2.2.3 Ethernet Timing
-1.3 Explain OSI Layer 2 protocols, headers and technologies
-1.3.1 Describe LAN technologies and their benefits and hindrances
-1.3.2 Data Link Sub-layers
-1.3.2 Explain why and how frames are interpreted by different devices
-1.3.2.1 Message Formatting Method and Terminology
-1.3.3 Identify how switches affect network traffic and the visibility of network traffic by other hosts
-1.3.3.1 CAM Table Overflow/Media Access Control (MAC) Attack
-1.3.4 Describe MAC addressing
-1.3.4.1 MAC Spoofing
-1.3.5 Analyze 802.3 frame headers
-1.3.6 Describe the contents of an Ethernet header and frame
-1.3.7 Describe an 802.1Q virtual local area network (VLAN) frame and how its frames differ from a standard 802.3 frame
-1.3.7.1 Networks without VLANs
-1.3.7.2 Networks with VLANs
-1.3.7.3 VLAN Types
-1.3.7.4 Describe an 802.1AD Double Tagging VLANs
-1.3.7.5 Describe VLANS and Security vulnerabilities
-1.3.8 Describe the address resolution protocol (ARP)
-1.3.8.1 ARP Types
-1.3.9 Explain man-in-the-middle (MitM) with ARP
-1.3.9.1 Demonstrate man-in-the-middle (MitM) with ARP
-1.3.10 Explain VTP with its vulnerabilities
-1.3.10.1 VTP Issue
-1.3.11 Explain DTP with its vulnerabilities
-1.3.11.1 DTP Attack (Switch Spoofing)
-1.3.12 Explain CDP, FDP and LLDP and the security vulnerabilities
-1.3.12.1 Cisco Discovery Protocol (CDP) Attack
-1.3.13 Explain STP with its vulnerabilities
-1.3.13.1 STP Bridge Protocol Data Units (BPDU)
-1.3.13.1 Spanning-Tree Attack
-1.3.14 Explain Port Security with its vulnerabilities
-1.3.15 Layer 2 Attack mitigation techniques
-
-
-#########################################################################################
-#########################################################################################
 
 # 1.0 Outcomes
 Explain OSI Layer 1 data communications and technologies
@@ -94,14 +36,6 @@ In the context of cybersecurity, Layer 1 and Layer 2 vulnerabilities can be expl
 
 By understanding the functions and protocols at Layer 1 and Layer 2, cybersecurity professionals can implement appropriate security controls and countermeasures to protect against these threats. This may include implementing physical security measures to safeguard network infrastructure, using encryption to secure data transmission over untrusted networks, and deploying network access controls to authenticate and authorize devices connecting to the network. Overall, a comprehensive understanding of Layer 1 and Layer 2 protocols is essential for building a robust cybersecurity posture and defending against a wide range of cyber threats.
 
-
-
-References:
-
-
-
-Instructor Note
-Instructor Notes
 
 ## 1.1 Discuss Networking Standards 
 
@@ -144,259 +78,258 @@ Instructor Notes
 
 ### 1.1.1 OSI Model 
 
-The Open Systems Interconnection (OSI) Model is a conceptual framework that standardizes the functions of a telecommunication or computing system into seven abstraction layers. It was developed by the International Organization for Standardization (ISO) to facilitate communication and interoperability between different systems and networks. Each layer in the OSI Model performs specific functions, and the model helps in understanding, designing, and discussing network architecture and protocols. Each layer operates independentantly of the other layers but services the other layers.
+* The Open Systems Interconnection (OSI) Model is a conceptual framework that standardizes the functions of a telecommunication or computing system into seven abstraction layers. It was developed by the International Organization for Standardization (ISO) to facilitate communication and interoperability between different systems and networks. Each layer in the OSI Model performs specific functions, and the model helps in understanding, designing, and discussing network architecture and protocols. Each layer operates independentantly of the other layers but services the other layers.
 
-Discuss the layers of the OSI model starting from the application and down. Explain how typical network traffic like web utilizes each of the 7 layers.
+* Discuss the layers of the OSI model starting from the application and down. Explain how typical network traffic like web utilizes each of the 7 layers.
 
 ![image](https://github.com/ruppertaj/WOBC/assets/93789685/ea704974-6203-4820-9ab6-234cf6121ebd)
 Figure 1. OSI_Model
 
 
-Application Layer: provides a network interface to the software applications that communicate over the network. It supports communication services directly to end-users or applications and provides network services such as file transfers, email, and remote login.
+1. Application Layer: provides a network interface to the software applications that communicate over the network. It supports communication services directly to end-users or applications and provides network services such as file transfers, email, and remote login.
 
-Protocols that operate at this layer:
+* Protocols that operate at this layer:
+    * Remote Login: SSH (Secure Shell) and Telnet
 
-Remote Login: SSH (Secure Shell) and Telnet
+    * Web: HTTP (Hypertext Transfer Protocol) and HTTPs
 
-Web: HTTP (Hypertext Transfer Protocol) and HTTPs
+    * File Transfer: FTP (File Transfer Protocol), SFTP (SSH FTP), and FTPS (FTP Secure)
 
-File Transfer: FTP (File Transfer Protocol), SFTP (SSH FTP), and FTPS (FTP Secure)
+    * Email: SMTP (Simple Mail Transfer Protocol), POP (Post Office Protocol), and IMAP (Internet Message Access Protocol)
 
-Email: SMTP (Simple Mail Transfer Protocol), POP (Post Office Protocol), and IMAP (Internet Message Access Protocol)
+2. Presentation Layer: deals with the syntax and semantics of the information exchanged between systems. It translates data between the application layer and the lower layers, ensuring that the data is in a readable format. Tasks include data compression, encryption, and character set conversions. There are no protocols that operate at this layer. This layer deal more with encoding and file formatting.
 
-Presentation Layer: deals with the syntax and semantics of the information exchanged between systems. It translates data between the application layer and the lower layers, ensuring that the data is in a readable format. Tasks include data compression, encryption, and character set conversions. There are no protocols that operate at this layer. This layer deal more with encoding and file formatting.
+* Character encodings:
 
-Character encodings:
+    * ASCII Encoding: American Standard Code for Information Interchange represents text characters using 7 or 8 bits, mapping each character to a numeric value.
 
-ASCII Encoding: American Standard Code for Information Interchange represents text characters using 7 or 8 bits, mapping each character to a numeric value.
+    * Unicode Encoding: A character encoding standard that encompasses most of the world’s writing systems, assigning unique numerical values to characters, emojis, and symbols.
 
-Unicode Encoding: A character encoding standard that encompasses most of the world’s writing systems, assigning unique numerical values to characters, emojis, and symbols.
+    * UTF-8 Encoding: A variable-width character encoding capable of encoding all Unicode characters using one to four bytes, commonly used in web pages and email.
 
-UTF-8 Encoding: A variable-width character encoding capable of encoding all Unicode characters using one to four bytes, commonly used in web pages and email.
+    * UTF-16 Encoding: A character encoding capable of encoding all Unicode characters using two or four bytes, often used in programming languages like Java and JavaScript.
 
-UTF-16 Encoding: A character encoding capable of encoding all Unicode characters using two or four bytes, often used in programming languages like Java and JavaScript.
+    * UTF-32 Encoding: A fixed-width encoding scheme that represents each Unicode code point with four bytes, ensuring straightforward indexing but resulting in larger file sizes compared to UTF-8 and UTF-16.
 
-UTF-32 Encoding: A fixed-width encoding scheme that represents each Unicode code point with four bytes, ensuring straightforward indexing but resulting in larger file sizes compared to UTF-8 and UTF-16.
+    * Base64 Encoding: Converts binary data into ASCII characters, useful for encoding binary data such as images or attachments in emails or transmitting binary data over text-based protocols.
 
-Base64 Encoding: Converts binary data into ASCII characters, useful for encoding binary data such as images or attachments in emails or transmitting binary data over text-based protocols.
+    * URL Encoding: Converts special characters into a format that can be transmitted over the Internet, replacing reserved characters with percent-encoded representations.
 
-URL Encoding: Converts special characters into a format that can be transmitted over the Internet, replacing reserved characters with percent-encoded representations.
+* File formats:
 
-File formats:
+    * Text-Based Formats:
 
-Text-Based Formats:
+        * Plain Text (.txt): Simplest format containing unformatted text without any styling or formatting.
 
-Plain Text (.txt): Simplest format containing unformatted text without any styling or formatting.
+        * Comma-Separated Values (.csv): Tabular format where data values are separated by commas, commonly used for storing and exchanging spreadsheet or database data.
 
-Comma-Separated Values (.csv): Tabular format where data values are separated by commas, commonly used for storing and exchanging spreadsheet or database data.
+        * Extensible Markup Language (.xml): Markup language for encoding structured data in a human-readable format, widely used in web services, configuration files, and data exchange.
 
-Extensible Markup Language (.xml): Markup language for encoding structured data in a human-readable format, widely used in web services, configuration files, and data exchange.
+        * JavaScript Object Notation (.json): Lightweight data interchange format commonly used for transmitting data between a server and a web application, as well as storing configuration data.
 
-JavaScript Object Notation (.json): Lightweight data interchange format commonly used for transmitting data between a server and a web application, as well as storing configuration data.
+    * Document Formats:
 
-Document Formats:
+        * Portable Document Format (.pdf): A format developed by Adobe that preserves document formatting and layout across different platforms, widely used for sharing and distributing documents.
 
-Portable Document Format (.pdf): A format developed by Adobe that preserves document formatting and layout across different platforms, widely used for sharing and distributing documents.
+        * Microsoft Word Document (.docx): Word processing format developed by Microsoft, used for creating and editing text-based documents with rich formatting, images, and other multimedia elements.
 
-Microsoft Word Document (.docx): Word processing format developed by Microsoft, used for creating and editing text-based documents with rich formatting, images, and other multimedia elements.
+        * Rich Text Format (.rtf): Cross-platform document format that supports text formatting, images, and other media, compatible with various word processors.
 
-Rich Text Format (.rtf): Cross-platform document format that supports text formatting, images, and other media, compatible with various word processors.
+    * Image Formats:
 
-Image Formats:
+        * Joint Photographic Experts Group (.jpg/.jpeg): Commonly used format for storing compressed digital images, suitable for photographs and complex images with many colors.
 
-Joint Photographic Experts Group (.jpg/.jpeg): Commonly used format for storing compressed digital images, suitable for photographs and complex images with many colors.
+        * Graphics Interchange Format (.gif): Format supporting animated images and short video clips, widely used for web animations and memes.
 
-Graphics Interchange Format (.gif): Format supporting animated images and short video clips, widely used for web animations and memes.
+        * Portable Network Graphics (.png): Lossless image format that supports transparency and compression, commonly used for web graphics and digital images.
 
-Portable Network Graphics (.png): Lossless image format that supports transparency and compression, commonly used for web graphics and digital images.
+    * Audio Formats:
 
-Audio Formats:
+        * MP3 (.mp3): Compressed audio format that reduces file size while preserving audio quality, widely used for storing and sharing music and audio files.
 
-MP3 (.mp3): Compressed audio format that reduces file size while preserving audio quality, widely used for storing and sharing music and audio files.
+        * Waveform Audio File Format (.wav): Uncompressed audio format that preserves original audio data without loss of quality, commonly used for professional audio editing and recording.
 
-Waveform Audio File Format (.wav): Uncompressed audio format that preserves original audio data without loss of quality, commonly used for professional audio editing and recording.
+        * Advanced Audio Coding (.aac): Format for encoding digital audio data, known for its high compression efficiency and widespread support in multimedia applications.
 
-Advanced Audio Coding (.aac): Format for encoding digital audio data, known for its high compression efficiency and widespread support in multimedia applications.
+    * Video Formats:
 
-Video Formats:
+        * Moving Picture Experts Group-4 (.mp4): Standard format for storing digital video and multimedia content, widely supported by video playback software and devices.
 
-Moving Picture Experts Group-4 (.mp4): Standard format for storing digital video and multimedia content, widely supported by video playback software and devices.
+        * Audio Video Interleave (.avi): Multimedia container format developed by Microsoft, capable of storing audio and video data in a single file, commonly used for video editing and playback.
 
-Audio Video Interleave (.avi): Multimedia container format developed by Microsoft, capable of storing audio and video data in a single file, commonly used for video editing and playback.
+        * Flash Video (.flv): Format developed by Adobe for streaming video content over the internet, commonly used for web-based video players and online streaming platforms.
 
-Flash Video (.flv): Format developed by Adobe for streaming video content over the internet, commonly used for web-based video players and online streaming platforms.
+* Compression:
 
-Compression:
+    * Lossless Compression:
 
-Lossless Compression:
+        * Lempel-Ziv (LZ) Compression: This family of algorithms, including LZ77 and LZ78, identifies repeated patterns in the data and replaces them with shorter codes, achieving compression without loss of information.
 
-Lempel-Ziv (LZ) Compression: This family of algorithms, including LZ77 and LZ78, identifies repeated patterns in the data and replaces them with shorter codes, achieving compression without loss of information.
+        * DEFLATE Compression: DEFLATE combines LZ77 with Huffman coding and is used in popular formats like ZIP, gzip, and PNG for lossless compression.
 
-DEFLATE Compression: DEFLATE combines LZ77 with Huffman coding and is used in popular formats like ZIP, gzip, and PNG for lossless compression.
+        * Run-Length Encoding (RLE): RLE replaces sequences of repeated data with a single value and a count, making it effective for compressing data with long runs of identical values.
 
-Run-Length Encoding (RLE): RLE replaces sequences of repeated data with a single value and a count, making it effective for compressing data with long runs of identical values.
+        * Burrows-Wheeler Transform (BWT): BWT rearranges the characters in the input data to facilitate compression. It’s often used in conjunction with other techniques like Move-to-Front (MTF) and Huffman coding.
 
-Burrows-Wheeler Transform (BWT): BWT rearranges the characters in the input data to facilitate compression. It’s often used in conjunction with other techniques like Move-to-Front (MTF) and Huffman coding.
+        * Huffman Coding: Huffman coding generates variable-length codes for characters based on their frequencies in the input data, achieving efficient compression without loss of information.
 
-Huffman Coding: Huffman coding generates variable-length codes for characters based on their frequencies in the input data, achieving efficient compression without loss of information.
+        * Arithmetic Coding: Arithmetic coding encodes a sequence of symbols into a single floating-point number within a specified range, offering high compression ratios for lossless data.
 
-Arithmetic Coding: Arithmetic coding encodes a sequence of symbols into a single floating-point number within a specified range, offering high compression ratios for lossless data.
+        * Bzip2 Compression: Bzip2 uses the Burrows-Wheeler Transform (BWT) and Huffman coding to achieve high compression ratios, particularly effective for compressing text files.
 
-Bzip2 Compression: Bzip2 uses the Burrows-Wheeler Transform (BWT) and Huffman coding to achieve high compression ratios, particularly effective for compressing text files.
+        * Delta Encoding: Delta encoding compresses data by encoding the differences between consecutive values in a sequence, suitable for compressing data with predictable patterns or incremental updates.
 
-Delta Encoding: Delta encoding compresses data by encoding the differences between consecutive values in a sequence, suitable for compressing data with predictable patterns or incremental updates.
+        * PPM (Prediction by Partial Matching): PPM predicts the next symbol in a sequence based on its context, achieving high compression ratios for text and structured data.
 
-PPM (Prediction by Partial Matching): PPM predicts the next symbol in a sequence based on its context, achieving high compression ratios for text and structured data.
+        * LZMA (Lempel-Ziv-Markov chain Algorithm): LZMA combines LZ77 with additional modeling techniques like Markov chains for high compression ratios, commonly used in formats like 7z and XZ.
 
-LZMA (Lempel-Ziv-Markov chain Algorithm): LZMA combines LZ77 with additional modeling techniques like Markov chains for high compression ratios, commonly used in formats like 7z and XZ.
+        * LZ77 and LZ78: These are foundational algorithms in the LZ family, used for identifying and encoding repeated patterns in data for compression.
 
-LZ77 and LZ78: These are foundational algorithms in the LZ family, used for identifying and encoding repeated patterns in data for compression.
+        * Shannon-Fano Coding: Similar to Huffman coding, Shannon-Fano coding generates prefix codes based on symbol probabilities to achieve lossless compression.
 
-Shannon-Fano Coding: Similar to Huffman coding, Shannon-Fano coding generates prefix codes based on symbol probabilities to achieve lossless compression.
+        * Gzip Compression: Gzip uses DEFLATE compression and is commonly used for compressing files on Unix-based systems.
 
-Gzip Compression: Gzip uses DEFLATE compression and is commonly used for compressing files on Unix-based systems.
+        * Zstandard (Zstd): Zstd is a modern compression algorithm that offers a good balance between compression speed and ratio, suitable for various types of data.
 
-Zstandard (Zstd): Zstd is a modern compression algorithm that offers a good balance between compression speed and ratio, suitable for various types of data.
+        * LZW (Lempel-Ziv-Welch) Compression: LZW is used in formats like GIF and compresses data by replacing repeating patterns with codes from a dictionary.
 
-LZW (Lempel-Ziv-Welch) Compression: LZW is used in formats like GIF and compresses data by replacing repeating patterns with codes from a dictionary.
+        * CAB (Cabinet File Format): CAB is a Microsoft-developed file archive format commonly used for software installation packages and system files, often employing the LZX compression algorithm.
 
-CAB (Cabinet File Format): CAB is a Microsoft-developed file archive format commonly used for software installation packages and system files, often employing the LZX compression algorithm.
+    * Lossy Compression:
 
-Lossy Compression:
+        * JPEG Compression: JPEG (Joint Photographic Experts Group) is widely used for compressing digital images. It achieves compression by discarding high-frequency information and optimizing color representation, resulting in smaller file sizes but some loss of image quality.
 
-JPEG Compression: JPEG (Joint Photographic Experts Group) is widely used for compressing digital images. It achieves compression by discarding high-frequency information and optimizing color representation, resulting in smaller file sizes but some loss of image quality.
+        * GIF Compression: Although GIF (Graphics Interchange Format) primarily supports lossless compression, it can also be used in a lossy mode by reducing the color palette or by discarding color information. This can result in smaller file sizes but may degrade image quality, particularly for complex images.
 
-GIF Compression: Although GIF (Graphics Interchange Format) primarily supports lossless compression, it can also be used in a lossy mode by reducing the color palette or by discarding color information. This can result in smaller file sizes but may degrade image quality, particularly for complex images.
+        * MPEG Compression: MPEG (Moving Picture Experts Group) is a suite of standards for compressing audio and video data. It typically uses lossy compression techniques such as motion compensation, discrete cosine transform (DCT), and quantization to achieve compression while maintaining perceptual quality.
 
-MPEG Compression: MPEG (Moving Picture Experts Group) is a suite of standards for compressing audio and video data. It typically uses lossy compression techniques such as motion compensation, discrete cosine transform (DCT), and quantization to achieve compression while maintaining perceptual quality.
+        * MP3 Compression: MP3 is a popular lossy compression algorithm for audio data. It achieves compression by removing parts of the audio signal that are less audible to humans, such as frequencies outside the normal hearing range and quiet sounds masked by louder ones.
 
-MP3 Compression: MP3 is a popular lossy compression algorithm for audio data. It achieves compression by removing parts of the audio signal that are less audible to humans, such as frequencies outside the normal hearing range and quiet sounds masked by louder ones.
+        * AAC (Advanced Audio Coding): AAC is a more advanced audio compression format compared to MP3. It offers better sound quality at lower bit rates and is commonly used for streaming audio and digital music distribution.
 
-AAC (Advanced Audio Coding): AAC is a more advanced audio compression format compared to MP3. It offers better sound quality at lower bit rates and is commonly used for streaming audio and digital music distribution.
+        * OGG Compression: OGG is a container format that typically uses lossy compression for audio data. It’s often associated with the Vorbis codec, which offers high-quality audio compression at lower bit rates compared to formats like MP3.
 
-OGG Compression: OGG is a container format that typically uses lossy compression for audio data. It’s often associated with the Vorbis codec, which offers high-quality audio compression at lower bit rates compared to formats like MP3.
+        * WebP Compression: WebP is an image format developed by Google that uses both lossy and lossless compression techniques. It’s designed to offer smaller file sizes and faster loading times for web images compared to formats like JPEG and PNG.
 
-WebP Compression: WebP is an image format developed by Google that uses both lossy and lossless compression techniques. It’s designed to offer smaller file sizes and faster loading times for web images compared to formats like JPEG and PNG.
+        * HEVC (High-Efficiency Video Coding): HEVC, also known as H.265, is a video compression standard that offers better compression efficiency compared to previous standards like H.264. It’s widely used for streaming video and digital television.
 
-HEVC (High-Efficiency Video Coding): HEVC, also known as H.265, is a video compression standard that offers better compression efficiency compared to previous standards like H.264. It’s widely used for streaming video and digital television.
+        * FLAC (Free Lossless Audio Codec): Although FLAC is primarily a lossless compression format, it can also be used in a lossy mode where certain non-essential audio data is discarded to achieve smaller file sizes while still retaining high audio quality.
 
-FLAC (Free Lossless Audio Codec): Although FLAC is primarily a lossless compression format, it can also be used in a lossy mode where certain non-essential audio data is discarded to achieve smaller file sizes while still retaining high audio quality.
+        * WAVPACK: WAVPACK is a hybrid audio compression format that offers both lossy and lossless compression modes. It’s capable of achieving high compression ratios while preserving audio quality through its lossy mode.
 
-WAVPACK: WAVPACK is a hybrid audio compression format that offers both lossy and lossless compression modes. It’s capable of achieving high compression ratios while preserving audio quality through its lossy mode.
+        * DCT (Discrete Cosine Transform) Compression: DCT is commonly used in lossy compression algorithms for images and video, such as JPEG and MPEG. It transforms spatial data into frequency domain coefficients, allowing for efficient compression while sacrificing some image or video quality.
 
-DCT (Discrete Cosine Transform) Compression: DCT is commonly used in lossy compression algorithms for images and video, such as JPEG and MPEG. It transforms spatial data into frequency domain coefficients, allowing for efficient compression while sacrificing some image or video quality.
+* Encryption:
 
-Encryption:
+    * TLS (Transport Layer Security):
 
-TLS (Transport Layer Security):
+        * TLS is primarily a transport layer protocol that provides secure communication over a network. However, cryptographic algorithms used in TLS (such as RSA, Diffie-Hellman, and AES) may be invoked at the presentation layer for encrypting data before presentation to the user.
 
-TLS is primarily a transport layer protocol that provides secure communication over a network. However, cryptographic algorithms used in TLS (such as RSA, Diffie-Hellman, and AES) may be invoked at the presentation layer for encrypting data before presentation to the user.
+        * In web browsers, TLS encryption ensures secure communication between the client and server, protecting sensitive data such as login credentials, payment information, and personal details during transmission.
 
-In web browsers, TLS encryption ensures secure communication between the client and server, protecting sensitive data such as login credentials, payment information, and personal details during transmission.
+    * SSL (Secure Sockets Layer):
 
-SSL (Secure Sockets Layer):
+        * SSL is the predecessor to TLS and operates similarly to TLS in providing secure communication over a network. Like TLS, SSL may involve cryptographic operations at the presentation layer to encrypt data before rendering.
 
-SSL is the predecessor to TLS and operates similarly to TLS in providing secure communication over a network. Like TLS, SSL may involve cryptographic operations at the presentation layer to encrypt data before rendering.
+        * Although SSL has been largely deprecated in favor of TLS, some legacy systems and applications may still use SSL for securing data.
 
-Although SSL has been largely deprecated in favor of TLS, some legacy systems and applications may still use SSL for securing data.
+    * PGP (Pretty Good Privacy):
 
-PGP (Pretty Good Privacy):
+        * PGP is an encryption program that provides cryptographic privacy and authentication for data communication. It can be used for encrypting and decrypting emails, files, and other forms of data.
 
-PGP is an encryption program that provides cryptographic privacy and authentication for data communication. It can be used for encrypting and decrypting emails, files, and other forms of data.
+        * While PGP is commonly associated with email encryption (which operates at the application layer), it may also involve cryptographic operations at the presentation layer for rendering encrypted messages in email clients.
 
-While PGP is commonly associated with email encryption (which operates at the application layer), it may also involve cryptographic operations at the presentation layer for rendering encrypted messages in email clients.
+    * S/MIME (Secure/Multipurpose Internet Mail Extensions):
 
-S/MIME (Secure/Multipurpose Internet Mail Extensions):
+        * S/MIME is a standard for secure email messaging that provides encryption and digital signature functionality. It enables users to send encrypted and digitally signed emails using cryptographic algorithms such as RSA and AES.
 
-S/MIME is a standard for secure email messaging that provides encryption and digital signature functionality. It enables users to send encrypted and digitally signed emails using cryptographic algorithms such as RSA and AES.
+        * S/MIME operations may involve cryptographic processing at the presentation layer for rendering encrypted email messages and verifying digital signatures.
 
-S/MIME operations may involve cryptographic processing at the presentation layer for rendering encrypted email messages and verifying digital signatures.
+    * OpenPGP (Open Pretty Good Privacy):
 
-OpenPGP (Open Pretty Good Privacy):
+        * OpenPGP is an open-source standard that builds upon PGP for secure communication. It defines formats for encrypted messages, digital signatures, and key management.
 
-OpenPGP is an open-source standard that builds upon PGP for secure communication. It defines formats for encrypted messages, digital signatures, and key management.
+        * OpenPGP implementations may involve cryptographic operations at the presentation layer for rendering encrypted messages and verifying digital signatures.
 
-OpenPGP implementations may involve cryptographic operations at the presentation layer for rendering encrypted messages and verifying digital signatures.
+    * End-to-End Encryption (E2EE):
 
-End-to-End Encryption (E2EE):
+        * E2EE is a method of secure communication that ensures only the communicating users can read the messages. Encryption and decryption occur exclusively at the endpoints, providing strong confidentiality guarantees.
 
-E2EE is a method of secure communication that ensures only the communicating users can read the messages. Encryption and decryption occur exclusively at the endpoints, providing strong confidentiality guarantees.
+        * While E2EE is typically implemented at the application layer, cryptographic techniques used for encryption and decryption may involve operations at the presentation layer for data rendering.
 
-While E2EE is typically implemented at the application layer, cryptographic techniques used for encryption and decryption may involve operations at the presentation layer for data rendering.
+3. Session Layer: establishes, manages, and terminates communication sessions between applications. It controls dialogues (full-duplex or half-duplex), maintains synchronization, and manages data exchange between applications. Sometimes the protocols that operate at this layer act as a "shim protocol" between various communicating devices.
 
-Session Layer: establishes, manages, and terminates communication sessions between applications. It controls dialogues (full-duplex or half-duplex), maintains synchronization, and manages data exchange between applications. Sometimes the protocols that operate at this layer act as a "shim protocol" between various communicating devices.
+* Protocols that operate at this layer:
 
-Protocols that operate at this layer:
+    * NetBIOS (Network Basic Input/Output System)
 
-NetBIOS (Network Basic Input/Output System)
+    * RPC (Remote Procedure Call)
 
-RPC (Remote Procedure Call)
+    * PPTP (Point-to-Point Tunneling Protocol)
 
-PPTP (Point-to-Point Tunneling Protocol)
+    * SMB (Server Message Block) can operate like a "shim protocol" between various communicating devices.
 
-SMB (Server Message Block) can operate like a "shim protocol" between various communicating devices.
+    * SOCKS (Socket Secure)
 
-SOCKS (Socket Secure)
+4. Transport Layer: ensures end-to-end communication, providing error detection, error correction, and flow control. It breaks down larger messages into smaller segments, sends them across the network, and reassembles them at the destination.
 
-Transport Layer: ensures end-to-end communication, providing error detection, error correction, and flow control. It breaks down larger messages into smaller segments, sends them across the network, and reassembles them at the destination.
+* Protocols that operate at this layer:
 
-Protocols that operate at this layer:
+    * Transmission Control Protocol (TCP): TCP is a connection-oriented protocol that provides reliable and ordered delivery of data packets. It establishes a virtual connection between the sender and receiver, manages packet acknowledgment, retransmission, and flow control to ensure data integrity and delivery. TCP is widely used for applications that require error-free data transmission, such as web browsing, email, and file transfer.
 
-Transmission Control Protocol (TCP): TCP is a connection-oriented protocol that provides reliable and ordered delivery of data packets. It establishes a virtual connection between the sender and receiver, manages packet acknowledgment, retransmission, and flow control to ensure data integrity and delivery. TCP is widely used for applications that require error-free data transmission, such as web browsing, email, and file transfer.
+    * User Datagram Protocol (UDP): UDP is a connectionless protocol that provides fast, but unreliable, delivery of data packets. Unlike TCP, UDP does not establish a connection or guarantee packet delivery, making it faster but less reliable. It is commonly used for real-time communication applications like video streaming, online gaming, and Voice over IP (VoIP), where occasional packet loss is acceptable.
 
-User Datagram Protocol (UDP): UDP is a connectionless protocol that provides fast, but unreliable, delivery of data packets. Unlike TCP, UDP does not establish a connection or guarantee packet delivery, making it faster but less reliable. It is commonly used for real-time communication applications like video streaming, online gaming, and Voice over IP (VoIP), where occasional packet loss is acceptable.
+5. Network Layer: is responsible for logical addressing, routing, and forwarding. It enables devices to communicate across different networks by determining the best path for data to travel from the source to the destination. IP (Internet Protocol) and IPv6 operates at this layer.
 
-Network Layer: is responsible for logical addressing, routing, and forwarding. It enables devices to communicate across different networks by determining the best path for data to travel from the source to the destination. IP (Internet Protocol) and IPv6 operates at this layer.
+* Protocols that operate at this layer:
 
-Protocols that operate at this layer:
+    * Internet Protocol version 4 (IPv4): IPv4 is the most widely used version of the Internet Protocol. It uses 32-bit addresses, allowing for approximately 4.3 billion unique addresses. However, due to the exhaustion of available IPv4 addresses, IPv6 has been developed as its successor.
 
-Internet Protocol version 4 (IPv4): IPv4 is the most widely used version of the Internet Protocol. It uses 32-bit addresses, allowing for approximately 4.3 billion unique addresses. However, due to the exhaustion of available IPv4 addresses, IPv6 has been developed as its successor.
+    * Internet Protocol version 6 (IPv6): IPv6 is designed to address the limitations of IPv4 by using a 128-bit address space, providing a vastly larger number of possible addresses. It offers improved security, better support for mobile devices, and more efficient routing compared to IPv4.
 
-Internet Protocol version 6 (IPv6): IPv6 is designed to address the limitations of IPv4 by using a 128-bit address space, providing a vastly larger number of possible addresses. It offers improved security, better support for mobile devices, and more efficient routing compared to IPv4.
+    * Internet Control Message Protocol (ICMP): ICMP is used for network diagnostics and error reporting. It allows routers and hosts to communicate error messages, such as "destination unreachable" or "time exceeded," back to the source host.
 
-Internet Control Message Protocol (ICMP): ICMP is used for network diagnostics and error reporting. It allows routers and hosts to communicate error messages, such as "destination unreachable" or "time exceeded," back to the source host.
+    * Internet Group Management Protocol (IGMP): IGMP is used by IPv4 systems to manage multicast group membership. It enables hosts to inform routers about their desire to receive multicast traffic for specific multicast groups.
 
-Internet Group Management Protocol (IGMP): IGMP is used by IPv4 systems to manage multicast group membership. It enables hosts to inform routers about their desire to receive multicast traffic for specific multicast groups.
+    * Neighbor Discovery Protocol (NDP): NDP is used in IPv6 networks for address resolution, router discovery, and neighbor detection. It replaces Address Resolution Protocol (ARP) in IPv4 networks.
 
-Neighbor Discovery Protocol (NDP): NDP is used in IPv6 networks for address resolution, router discovery, and neighbor detection. It replaces Address Resolution Protocol (ARP) in IPv4 networks.
+    * Open Shortest Path First (OSPF): OSPF is an interior gateway routing protocol used within autonomous systems. It employs the shortest path first (SPF) algorithm to calculate the best route between routers, considering factors such as link cost and network congestion.
 
-Open Shortest Path First (OSPF): OSPF is an interior gateway routing protocol used within autonomous systems. It employs the shortest path first (SPF) algorithm to calculate the best route between routers, considering factors such as link cost and network congestion.
+    * Routing Information Protocol (RIP): RIP is another interior gateway routing protocol used within autonomous systems. It uses the distance-vector routing algorithm and is simpler to configure compared to OSPF, although it may be less efficient in larger networks.
 
-Routing Information Protocol (RIP): RIP is another interior gateway routing protocol used within autonomous systems. It uses the distance-vector routing algorithm and is simpler to configure compared to OSPF, although it may be less efficient in larger networks.
+6. Data-Link Layer: is responsible for creating a reliable link between two directly connected nodes. It handles issues such as framing, addressing, and error detection. It also manages access to the physical medium and controls how data is placed on the medium.
 
-Data-Link Layer: is responsible for creating a reliable link between two directly connected nodes. It handles issues such as framing, addressing, and error detection. It also manages access to the physical medium and controls how data is placed on the medium.
+* Protocols that operate at this layer:
 
-Protocols that operate at this layer:
+    * Ethernet: Ethernet is the most widely used data link layer protocol. It defines standards for the physical and data link layers, including how data is framed for transmission over Ethernet networks and how devices on the same network share the communication medium. Ethernet uses MAC (Media Access Control) addresses to identify devices on the network.
 
-Ethernet: Ethernet is the most widely used data link layer protocol. It defines standards for the physical and data link layers, including how data is framed for transmission over Ethernet networks and how devices on the same network share the communication medium. Ethernet uses MAC (Media Access Control) addresses to identify devices on the network.
+    * IEEE 802.11 (Wi-Fi): The IEEE 802.11 standard governs wireless local area network (WLAN) technologies, commonly known as Wi-Fi. It defines how wireless devices communicate with each other over radio frequencies, including protocols for data framing, channel access, and security.
 
-IEEE 802.11 (Wi-Fi): The IEEE 802.11 standard governs wireless local area network (WLAN) technologies, commonly known as Wi-Fi. It defines how wireless devices communicate with each other over radio frequencies, including protocols for data framing, channel access, and security.
+    * Ethernet VLAN Tagging (IEEE 802.1Q): IEEE 802.1Q is a protocol used to implement virtual LANs (VLANs) on Ethernet networks. It adds a VLAN tag to Ethernet frames, allowing devices to distinguish between different VLANs and route traffic accordingly.
 
-Ethernet VLAN Tagging (IEEE 802.1Q): IEEE 802.1Q is a protocol used to implement virtual LANs (VLANs) on Ethernet networks. It adds a VLAN tag to Ethernet frames, allowing devices to distinguish between different VLANs and route traffic accordingly.
+    * Address Resolution Protocol (ARP): ARP is used to map IP addresses to MAC addresses on a local network. When a device needs to communicate with another device on the same network, it sends an ARP request to discover the MAC address associated with the IP address.
 
-Address Resolution Protocol (ARP): ARP is used to map IP addresses to MAC addresses on a local network. When a device needs to communicate with another device on the same network, it sends an ARP request to discover the MAC address associated with the IP address.
+    * Reverse Address Resolution Protocol (RARP): RARP performs the opposite function of ARP. It maps MAC addresses to IP addresses, typically used by diskless workstations to obtain their IP addresses from a server based on their MAC addresses.
 
-Reverse Address Resolution Protocol (RARP): RARP performs the opposite function of ARP. It maps MAC addresses to IP addresses, typically used by diskless workstations to obtain their IP addresses from a server based on their MAC addresses.
+    * Link Layer Discovery Protocol (LLDP): LLDP is a vendor-neutral protocol used to discover information about neighboring devices on a network. It allows network devices to exchange information about their identity, capabilities, and status.
 
-Link Layer Discovery Protocol (LLDP): LLDP is a vendor-neutral protocol used to discover information about neighboring devices on a network. It allows network devices to exchange information about their identity, capabilities, and status.
+    * Cisco Discovery Protocol (CDP): Similar to LLDP, CDP is a proprietary protocol developed by Cisco. It enables Cisco devices to discover and share information about neighboring Cisco devices on a network, including device type, IP address, and software version.
 
-Cisco Discovery Protocol (CDP): Similar to LLDP, CDP is a proprietary protocol developed by Cisco. It enables Cisco devices to discover and share information about neighboring Cisco devices on a network, including device type, IP address, and software version.
+7. Physical Layer: deals with the physical connection between devices. It defines the hardware elements, such as cables, connectors, and the transmission medium (e.g., copper wires, fiber optics). It is concerned with the raw transmission of bits over a physical medium. The protocols define the electrical, mechanical, and functional specifications for transmitting raw bit streams over physical mediums.
 
-Physical Layer: deals with the physical connection between devices. It defines the hardware elements, such as cables, connectors, and the transmission medium (e.g., copper wires, fiber optics). It is concerned with the raw transmission of bits over a physical medium. The protocols define the electrical, mechanical, and functional specifications for transmitting raw bit streams over physical mediums.
+* Protocols that operate at this layer:
 
-Protocols that operate at this layer:
+    * Ethernet Physical Layer Standards (IEEE 802.3): IEEE 802.3 standards define the physical and electrical characteristics of Ethernet networks. They specify parameters such as cable types (e.g., twisted pair, fiber optic), signaling methods (e.g., Manchester encoding, 4B5B encoding), and data transmission rates (e.g., 10 Mbps, 100 Mbps, 1 Gbps, 10 Gbps).
 
-Ethernet Physical Layer Standards (IEEE 802.3): IEEE 802.3 standards define the physical and electrical characteristics of Ethernet networks. They specify parameters such as cable types (e.g., twisted pair, fiber optic), signaling methods (e.g., Manchester encoding, 4B5B encoding), and data transmission rates (e.g., 10 Mbps, 100 Mbps, 1 Gbps, 10 Gbps).
+    * IEEE 802.11 (Wi-Fi): Wi-Fi is a family of wireless networking standards for local area networks (LANs). It defines physical layer specifications for radio frequency transmission over the air, including modulation techniques, channel widths, and data rates used in Wi-Fi networks.
 
-IEEE 802.11 (Wi-Fi): Wi-Fi is a family of wireless networking standards for local area networks (LANs). It defines physical layer specifications for radio frequency transmission over the air, including modulation techniques, channel widths, and data rates used in Wi-Fi networks.
-
-Bluetooth: Bluetooth is a wireless technology standard for short-range communication between devices. It defines physical layer specifications for radio frequency transmission, including frequency bands, modulation techniques, and power levels used in Bluetooth devices.
+    * Bluetooth: Bluetooth is a wireless technology standard for short-range communication between devices. It defines physical layer specifications for radio frequency transmission, including frequency bands, modulation techniques, and power levels used in Bluetooth devices.
 
 
 
 Importance of the OSI Model
 
-The OSI model describes networking functions as a set of layered, modular components, each responsible for particular functions. The model is theoretical in nature as certain networking protocols don’t always fall nicely within a specific layer. It merely provides a framework for breaking down complex networking components in a way that can be more easily understood. Without the model’s structure to help frame the conversation related to protocol interaction and other functions, discussion of networking topics would be nearly impossible.
+* The OSI model describes networking functions as a set of layered, modular components, each responsible for particular functions. The model is theoretical in nature as certain networking protocols don’t always fall nicely within a specific layer. It merely provides a framework for breaking down complex networking components in a way that can be more easily understood. Without the model’s structure to help frame the conversation related to protocol interaction and other functions, discussion of networking topics would be nearly impossible.
 
 
 
@@ -427,59 +360,59 @@ Instructor Notes
 
 
 
-##### 1.1.2 Internet Standards Organizations ##### 
+### 1.1.2 Internet Standards Organizations
 
 Other than the OSI or TCP/IP models, it’s also important to understand some other organizations that have been developing Internet and Networking Standards.
 
-Internet Engineering Task Force (IETF): The IETF is a large open international community of network designers, operators, vendors, and researchers who are concerned with the evolution and operation of the Internet. It focuses on the development of protocols and standards, with working groups dedicated to specific areas such as routing, security, and web technologies.
+* Internet Engineering Task Force (IETF): The IETF is a large open international community of network designers, operators, vendors, and researchers who are concerned with the evolution and operation of the Internet. It focuses on the development of protocols and standards, with working groups dedicated to specific areas such as routing, security, and web technologies.
 
-Main focus: repository of Request for Comment (RFC) which is a series of documents published by the Internet Engineering Task Force (IETF) and other organizations involved in the development of Internet standards and protocols. RFCs serve as the primary means for documenting specifications, protocols, procedures, and other technical aspects of the Internet.
+    * Main focus: repository of Request for Comment (RFC) which is a series of documents published by the Internet Engineering Task Force (IETF) and other organizations involved in the development of Internet standards and protocols. RFCs serve as the primary means for documenting specifications, protocols, procedures, and other technical aspects of the Internet.
 
-Internet Assigned Numbers Authority (IANA): IANA is responsible for the global coordination of the DNS root, IP addressing, internet numbers, and other Internet protocol resources. While not primarily a standards development organization, IANA’s role in managing critical Internet resources is vital to the functioning of the Internet.
+* Internet Assigned Numbers Authority (IANA): IANA is responsible for the global coordination of the DNS root, IP addressing, internet numbers, and other Internet protocol resources. While not primarily a standards development organization, IANA’s role in managing critical Internet resources is vital to the functioning of the Internet.
 
-Main Focus:
+    * Main Focus:
 
-Allocation of IPv4 and IPv6 addresses
+        * Allocation of IPv4 and IPv6 addresses
 
-Management of Well Know port assignments
+        * Management of Well Know port assignments
 
-Multicast address assignment
+        * Multicast address assignment
 
-Protocol number assignment
+        * Protocol number assignment
 
-Assigns MAC OUI to organizations
+        * Assigns MAC OUI to organizations
 
-Manages assignments of Autonomous System (AS) to organizations
+        * Manages assignments of Autonomous System (AS) to organizations
 
-Maintains all the DNS root servers
+        * Maintains all the DNS root servers
 
-Regional Internet Registries (RIRs): RIRs, such as ARIN, RIPE NCC, and APNIC, are responsible for the allocation and registration of Internet number resources, including IP addresses. While their primary role is resource allocation, they also contribute to the development and promotion of Internet standards related to addressing and routing.
+    * Regional Internet Registries (RIRs): RIRs, such as ARIN, RIPE NCC, and APNIC, are responsible for the allocation and registration of Internet number resources, including IP addresses. While their primary role is resource allocation, they also contribute to the development and promotion of Internet standards related to addressing and routing.
 
-American Registry for Internet Numbers (ARIN): ARIN serves the United States, Canada, and parts of the Caribbean region. It allocates and manages IP addresses (both IPv4 and IPv6), autonomous system numbers (ASNs), and related resources within its service region.
+        * American Registry for Internet Numbers (ARIN): ARIN serves the United States, Canada, and parts of the Caribbean region. It allocates and manages IP addresses (both IPv4 and IPv6), autonomous system numbers (ASNs), and related resources within its service region.
 
-Réseaux IP Européens Network Coordination Centre (RIPE NCC): RIPE NCC serves Europe, the Middle East, and parts of Central Asia. It allocates and manages IP addresses (IPv4 and IPv6), ASNs, and related resources for its service region.
+        * Réseaux IP Européens Network Coordination Centre (RIPE NCC): RIPE NCC serves Europe, the Middle East, and parts of Central Asia. It allocates and manages IP addresses (IPv4 and IPv6), ASNs, and related resources for its service region.
 
-Asia-Pacific Network Information Centre (APNIC): APNIC serves the Asia-Pacific region, including East Asia, Southeast Asia, South Asia, and Oceania. It allocates and manages IP addresses (IPv4 and IPv6), ASNs, and related resources within its service region.
+        * Asia-Pacific Network Information Centre (APNIC): APNIC serves the Asia-Pacific region, including East Asia, Southeast Asia, South Asia, and Oceania. It allocates and manages IP addresses (IPv4 and IPv6), ASNs, and related resources within its service region.
 
-Latin America and Caribbean Network Information Centre (LACNIC): LACNIC serves Latin America and the Caribbean region. It allocates and manages IP addresses (IPv4 and IPv6), ASNs, and related resources within its service region.
+        * Latin America and Caribbean Network Information Centre (LACNIC): LACNIC serves Latin America and the Caribbean region. It allocates and manages IP addresses (IPv4 and IPv6), ASNs, and related resources within its service region.
 
-African Network Information Centre (AFRINIC): AFRINIC serves the African continent. It allocates and manages IP addresses (IPv4 and IPv6), ASNs, and related resources within its service region.
+        * African Network Information Centre (AFRINIC): AFRINIC serves the African continent. It allocates and manages IP addresses (IPv4 and IPv6), ASNs, and related resources within its service region.
 
-Institute of Electrical and Electronics Engineers (IEEE): While the IEEE is a broader organization covering various fields of technology, it plays a significant role in developing standards for networking and communication technologies. The IEEE 802 working groups, for example, have developed standards for LANs and wireless networks.
+    * Institute of Electrical and Electronics Engineers (IEEE): While the IEEE is a broader organization covering various fields of technology, it plays a significant role in developing standards for networking and communication technologies. The IEEE 802 working groups, for example, have developed standards for LANs and wireless networks.
 
-Some of the standards they deal with:
+        * Some of the standards they deal with:
 
-IEEE 802.11: Wireless LAN standards, commonly known as Wi-Fi, specifying protocols for wireless communication between devices.
+            * IEEE 802.11: Wireless LAN standards, commonly known as Wi-Fi, specifying protocols for wireless communication between devices.
 
-IEEE 802.3: Ethernet standards, defining specifications for wired local area network (LAN) communication.
+            * IEEE 802.3: Ethernet standards, defining specifications for wired local area network (LAN) communication.
 
-IEEE 802.1Q: Virtual LAN (VLAN) standards, providing protocols for creating and managing virtual LANs within Ethernet networks.
+            * IEEE 802.1Q: Virtual LAN (VLAN) standards, providing protocols for creating and managing virtual LANs within Ethernet networks.
 
-IEEE 802.16: Broadband Wireless Access (BWA) standards, often referred to as WiMAX, for wireless metropolitan area networks (MANs).
+            * IEEE 802.16: Broadband Wireless Access (BWA) standards, often referred to as WiMAX, for wireless metropolitan area networks (MANs).
 
-IEEE 802.1X: Port-based network access control standards, used for authenticating and authorizing devices connecting to a LAN or WLAN.
+            * IEEE 802.1X: Port-based network access control standards, used for authenticating and authorizing devices connecting to a LAN or WLAN.
 
-IEEE 802.1ad: Provider Bridging (PB) standards, also known as "Q-in-Q," for implementing virtual LAN (VLAN) stacking in Ethernet networks.
+            * IEEE 802.1ad: Provider Bridging (PB) standards, also known as "Q-in-Q," for implementing virtual LAN (VLAN) stacking in Ethernet networks.
 
 
 
