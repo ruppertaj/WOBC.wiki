@@ -236,6 +236,25 @@ TCP is a connection oriented protocol and therefore is divided into one of 3 pha
     - `SYN-ACK` - Server responds to the client by turning on the ACK flag and adding 1 to client’s SEQ number and placing the value in the ACK field. The server will turn on the SYN flag and insert its own SEQ number in the SEQ number field. The server can additionally specify other communication parameters such as its Window scale factor, Maximum Segment Size (MSS), and Selective Acknoledgement (SACK).
 
     - `ACK` - Client will then set the ACK flag add 1 to the server’s SEQ number and place in the ACK field and send to server. The SEQ number will be the next number in sequence from the starting. The SYN flag however will not be turned on. This completes the handshake and both sides are now in the ESTABLISHED state and all data transfer is bi-directional.
+      
+    - Sequence number can start at any number, and is determined by the sending device. 
+```
+C       SYN          S
+ ------------------>
+ syn #100, ack #0
+
+      SYN/ACK   
+ <-----------------
+  syn #400, ack #101
+
+         ACK
+  ----------------->
+  syn #101, ack #401
+
+     Established
+ <----------------->
+```
+
 
 2. Data Transfer
 
@@ -263,7 +282,7 @@ TCP is a connection oriented protocol and therefore is divided into one of 3 pha
 
       - `ACK` - Original initiator then sets the ACK flag and ACKs the receiver’s SEQ number +1 in the ACK field. SEQ number will be the next incrementing SEQ number.
 
-
+   - Can also close the connection by S sending RST flag, or C send CLOSE/FIN and S does a passive close.
 
 References:
 
@@ -281,126 +300,19 @@ This section will cover the two main headers, TCP and UDP. A greater understandi
 TCP Header
 
 ```
-Byte Number	Field Name	Bit Range	Length	Description
-0-1
-
-Source Port
-
-0-15
-
-16 bits
-
-Specifies the port that localhost is listening on for traffic during this communication.
-
-2-3
-
-Destination Port
-
-16-31
-
-16 bits
-
-Specifies the port on the receiving(destination) host that it is listening on for this communication.
-
-4-7
-
-Sequence Number
-
-32-63
-
-32 bits
-
-If SYN flag set: this is the initial(starting) sequence number; If SYN flag is not set: this is the sequence number of the current segment that has incremented from the starting sequence number.
-
-8-11
-
-Acknowledgement Number (if ACK is set)
-
-64-95
-
-32 bits
-
-If ACK flag is set, it specifies the next sequence number the sender is expecting. Sender’s Sequence Number +1.
-
-12
-
-Data Offset
-
-96-99
-
-High 4 bits
-
-The size of TCP header in 32-bit WORDS. Minimum=5, Max=15. Used if there are TCP options.
-
-12
-
-Reserved
-
-100-102
-
-Low 3 bits
-
-Reserved for future use and should be set to zero.
-
-12
-
-NS
-
-103
-
-Low 1 bit
-
-Optional addition to the L3 ECN. Reference [RFC 3540](https://tools.ietf.org/html/rfc3540).
-
-13
-
-Flags
-
-104-111
-
-8 bits
-
-Control bits: CWR, ECE, URG, ACK, PSH, RST, SYN, FIN
-
-14-15
-
-Window Size
-
-112-127
-
-16 bits
-
-Size (in bytes) that this host is able to receive. This can be different on each end and can change during the course of the connection. Reference Wikipedia ([Flow Control](https://en.wikipedia.org/wiki/Transmission_Control_Protocol#Flow_control)) ([Window Scaling](https://en.wikipedia.org/wiki/Transmission_Control_Protocol#Window_scaling))
-
-16-17
-
-Checksum
-
-128-143
-
-16 bits
-
-Calculation done using the TCP header, Payload, and the Pseudo-Header (Source IP, Destination IP, and Protocol number (0x06))
-
-18-19
-
-Urgent Pointer (if URG is set)
-
-144-159
-
-16 bits
-
-If URG is set then this is an offset (range) from the sequence number indicating the last urgent data byte.
-
-20-59
-
-Options
-
-variable
-
-0-320 bits and divisible by 32
-
-Variable options. Reference [www.networksorcery.com](http://www.networksorcery.com/enp/protocol/tcp.htm#Options) for examples.
+Byte Number	Field Name	              Bit Range    Length	   Description
+0-1             Source Port                   0-15         16 bits         Specifies the port that localhost is listening on for traffic during this communication.
+2-3            Destination Port               16-31        16 bits         Specifies the port on the receiving(destination) host that it is listening on for this communication.
+4-7            Sequence Number                32-63        32 bits         If SYN flag set: this is the initial(starting) sequence number; If SYN flag is not set: this is the sequence number of the current segment that has incremented from the starting sequence number.
+8-11           Ack Number (if ACK is set)     64-95        32 bits         If ACK flag is set, it specifies the next sequence number the sender is expecting. Sender’s Sequence Number +1.
+12            Data Offset                     96-99        High 4 bits     The size of TCP header in 32-bit WORDS. Minimum=5, Max=15. Used if there are TCP options.
+12            Reserved                        100-102      Low 3 bits      Reserved for future use and should be set to zero.
+12            NS                              103          Low 1 bit       Optional addition to the L3 ECN. Reference [RFC 3540](https://tools.ietf.org/html/rfc3540).
+13            Flags                           104-111      8 bits          Control bits: CWR, ECE, URG, ACK, PSH, RST, SYN, FIN
+14-15         Window Size                     112-127      16 bits         Size (in bytes) that this host is able to receive. This can be different on each end and can change during the course of the connection. Reference Wikipedia ([Flow Control](https://en.wikipedia.org/wiki/Transmission_Control_Protocol#Flow_control)) ([Window Scaling](https://en.wikipedia.org/wiki/Transmission_Control_Protocol#Window_scaling))
+16-17         Checksum                        128-143      16 bits         Calculation done using the TCP header, Payload, and the Pseudo-Header (Source IP, Destination IP, and Protocol number (0x06))
+18-19         Urgent Pointer (if URG is set)  144-159      16 bits         If URG is set then this is an offset (range) from the sequence number indicating the last urgent data byte.
+20-59         Options                         variable     0-320 bits & /by 32  Variable options. Reference [www.networksorcery.com](http://www.networksorcery.com/enp/protocol/tcp.htm#Options) for examples.
 ```
 
 
@@ -473,13 +385,13 @@ TCP Header 2
 
   - `02` is the TCP flags field. Currently the SYN flag is set.
 
-    - `80` is the Congestion window reduced (CWR) flag.
+    - `80` is the Congestion window reduced (CWR) flag. ** Not used **
 
-    - `40` is the ECN-Echo flag.
+    - `40` is the ECN-Echo (ECE) flag. ** Not used ** 
 
-    - `20` is the Urgent pointer flag. If set then system should check Urgent pointer field.
+    - `20` is the Urgent pointer flag. If set then system should check Urgent pointer field. ** Rarely used ** 
 
-    - `10` is the Acknowledgment flag. Used to inform sender of recieved data.
+    - `10` is the Acknowledgment flag. Used to inform sender of received data.
 
     - `08` is the Push flag. Used to inform recipient that data is in payload.
 
@@ -489,17 +401,18 @@ TCP Header 2
 
     - `01` is the Finish flag. Used to inform other end that connection is being terminated.
 
-  - `72 10` is the window size field. Currently set to 29200.
+  - `72 10` is the window size field. Currently set to 29200. Size can be different for each device based on what it can buffer. Once negotiated, it will not change during transaction.
 
   - `a2 b5` is the checksum field.
 
-  - `00 00` is the urgent pointer field. Should only be set if URG flag is on. This is not commonly used in modern networking. Currently set to 0.
+  - `00 00` is the urgent pointer field. Should only be set if URG flag is on. This is not commonly used in modern networking. Currently set to 0. 
 
 - TCP Options:
 
   - `02 04　05 b4` is the Maximum segment size (MSS) option field. Used to determine the MSS for the communicaiton. Kind = 2. Length = 4. MSS = 1460
+    - Different from MTU (layer 2 packed size); will decrease if using tunneling or VPNs
 
-  - `04 02` is the Selective Acknoledgement (SACK) permitted option. Used to determine if SACK is permitted or not. Kind - 4. Length = 2.
+  - `04 02` is the Selective Acknowledgement (SACK) permitted option. Used to determine if SACK is permitted or not. Kind - 4. Length = 2.
 
   - `08 0a 0a 99 44 36 00 00 00 00` is the timestamps option. Used to measure TCP roundtrip time (RTT). Kind = 8. Length = 10. Timestamp = 177816630. Timestamp echo reply = 0.
 
@@ -848,7 +761,7 @@ Layer 5 of the OSI (Open Systems Interconnection) model is the Session Layer. Th
 - Session Layer — The main purpose of this layer is to maintain the state of your ongoing connections. This state is not used in a connection-less protocol. Functions for managing sessions, including session synchronization, checkpointing, and recovery in the event of communication failures. These functions ensure that communication sessions remain synchronized and consistent between devices.
 
   - This layer provides the capabilities to open, close and manage sessions between the application layer processes. The communication at this layer consist of requests and responses that occur between the local and remote applications. Session-layer makes use of remote procedure calls (RPCs), Net-Beui, SOCKS, SMB, WINS, named-pipes, PPTP and other protocols.
-
+    - Use `netstat` or `ss` to view open sessions
 
 ### 3.2.1 Understand Virtual Private Networks (VPN)
 Virtual Private Networks (VPN) allows connections through a network that is not accessible to everyone else. This "private" connection makes is look like a direct connection, when in fact it is not. VPNs work by encapsulating an IP packet into another IP packet for traversal across a (generally) public network. The outer IP packet headers used for the traversal is then removed and the original packet headers are then used for further routing decisions.
@@ -1301,7 +1214,7 @@ smbclient -L <IP Address>
 
   - SAMBA
 
-    - [(Samba Wiki)](https://en.wikipedia.org/wiki/Samba_(software))
+    - [Samba Wiki](https://en.wikipedia.org/wiki/Samba_(software))
 
     - Developed to offer file and print services for Windows clients on Unix-based systems, including Linux and other Unix variants.
 
@@ -1507,7 +1420,7 @@ https://en.wikipedia.org/wiki/Network_File_System
 
 - APIs play a crucial role in enabling diverse software systems, services, or platforms to seamlessly interact and share data. They establish a standardized approach for developers to access and leverage the functionality and resources of a specific software system or service, eliminating the need to delve into the intricate details of its internal implementation.
 
-
+ - Overall framework that uses RPC to do the "thing"
 
 Some examples of APIs are:
 
