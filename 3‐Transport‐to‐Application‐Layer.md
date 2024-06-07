@@ -1679,7 +1679,9 @@ Telnet (TCP 23)
 
 Developed in 1969, Telnet is a protocol used for remotely accessing and managing network devices, servers, and computers over a TCP/IP network. It allows a user to establish a terminal session on a remote host, providing command-line access to the remote system as if the user were physically present at the console. It has fallen out of favor with the development of packet sniffers being able to capture the usernames and passwords of systems. Newer (more secure) protocols like SSH are preferred.
 
-
+- Starts with TCP handshake before converting to Telnet protocol
+- Cleartext
+- telnet <ip> <port>
 
 ![image](https://github.com/ruppertaj/WOBC/assets/93789685/6878a26a-046b-4e34-8c66-c094e566018d)
 telnet
@@ -1731,24 +1733,10 @@ Usage and features:
 SSH was initially created to replace insecure rsh suite of Unix programs; the syntax and user interface is identical. These services included the following:
 
 ```
-rsh Suite	SSH replacement	Description
-rsh
-
-ssh
-
-Provides a channel for running a shell on a remote computer
-
-rlogin
-
-slogin
-
-Provides remote login capability
-
-rcp
-
-scp
-
-Login programs such as telnet, remote login (rlogin), and rsh (remote shell). Though the initial use was logging into and running remote terminal sessions, capabilities were expanded to replace FTP (file transfer protocol) and RCP (remote copy protocol) with SFTP and SCP respectively.
+rsh Suite	SSH replacement	      Description
+rsh             ssh                   Provides a channel for running a shell on a remote computer
+rlogin          slogin                Provides remote login capability
+rcp             scp                   Login programs such as telnet, remote login (rlogin), and rsh (remote shell). Though the initial use was logging into and running remote terminal sessions, capabilities were expanded to replace FTP (file transfer protocol) and RCP (remote copy protocol) with SFTP and SCP respectively.
 ```
 
 
@@ -1941,6 +1929,7 @@ There are several methods used by SSH for authentication, the following are the 
 
 - Password Authentication:
 This is performed with help from the host operating system, which maintains the user and password association. The password must be transmitted to the remote server during authentication. This is the traditional way SSH works in most situations.
+  - Can be brute-forced
 
 - Cryptographic Key Authentication:
 This is performed using the "ssh-keygen" command to generate a public and private key pair. The public key must be installed on the SSH server, while the private key remains on the host machine. It is extremely important to create a passphrase when prompted during the key generation process. If this is not performed and the key is stolen, credentials are compromised and anyone can perform actions on behalf of the owner of the key.
@@ -2144,6 +2133,7 @@ Should you try to connect to a known server and you get prompted with a warning 
 1. The server’s public key changed due to a system reload.
 
 2. Someone is impersonating the server using their IP and does not have the same public key to verify their identity.
+- Use `ssh-keygen -f "/home/student/.ssh/known_hosts" -R "172.16.82.106"` to remove
 
 ```
 ssh student@172.16.82.106
@@ -2209,6 +2199,7 @@ cat ~/.ssh/known_hosts
     - Changes made to the sshd_config file usually require restarting the SSH server for the new settings to take effect.
 
       - `sudo systemctl restart ssh`
+      - `cat /etc/ssh/sshd_config | grep port`
 
 ```
 cat /etc/ssh/ssh_config
@@ -2433,8 +2424,8 @@ ssh-keygen -t rsa -b 4096 -C "Student"
 - Set Passphrase (Optional): You can choose to set a passphrase for the private key to add an extra layer of security. If you set a passphrase, you’ll need to enter it every time you use the private key.
 
 ```
-cat ~/.ssh/id_rsa
-cat ~/.ssh/id_rsa.pub
+cat ~/.ssh/id_rsa       #private
+cat ~/.ssh/id_rsa.pub   #public
 ```
 
 
@@ -2950,9 +2941,14 @@ Example 1. Active FTP Diagram Walk-through
 
 4. The FTP client sends an ACK back to the server’s data port 20 from the client’s ephemeral high data port. This also leads to issues when using ftp through an SSH tunnel which will be discussed later.
 
-
+- Wireshark does not innately follow the cmd and data flows
+  - ftp for cmd
+  - ftp-data for data
 
 - FTP Active Issues
+  - NAT & Firewall traversal issues
+  - Complications with tunneling through SSH
+  - Passive FTP
 
 ```
 **Important**
@@ -3031,7 +3027,7 @@ https://www.cloudshark.org/captures/07ebe14c792b
 ### 3.4.7 Analyze Simple Mail Transfer Protocol (SMTP)
 SMTP (TCP 25)
 
-Simple Mail Transfer Protocol (SMTP) is an internet standard used for sending electronic mail. SMTP is not encrypted and will require other methods to secure the data.
+Simple Mail Transfer Protocol (SMTP) is an internet standard used for **sending** electronic mail. SMTP is not encrypted and will require other methods to secure the data.
 
 ![image](https://github.com/ruppertaj/WOBC/assets/93789685/acb37eed-4b0b-4ace-8884-70a01fcdfad8)
 smtp
@@ -3054,7 +3050,7 @@ https://www.cloudshark.org/captures/923901f326f8
 ### 3.4.8 Analyze  Post Office Protocol (POP)
 POP (TCP 110)
 
-Post Office Protocol (POP) is an older internet standard used to retrieve electronic mail from a server. Most implementations of POP will delete the server stored mail once the client downloads them. This meant that the client can only read the email from the system that was used to download them. The latest version is POP3.
+Post Office Protocol (POP) is an older internet standard used to **retrieve** electronic mail from a server. Most implementations of POP will **delete the server stored mail once the client downloads them**. This meant that the client can only read the email from the system that was used to download them. The latest version is POP3.
 
 ![image](https://github.com/ruppertaj/WOBC/assets/93789685/a2c7edf6-3d8b-46b8-bc0b-e383a67cdb0e)
 pop
@@ -3074,7 +3070,7 @@ https://asecuritysite.com/log/pop3.zip
 ### 3.4.9 Analyze Internet Message Access Protocol (IMAP)
 IMAP (TCP 143)
 
-Similar to POP in that it is used to download electronic mail from a server. It differs from POP in that it typically synchronizes with the server so that the client can download the mail but have it still stored on the server. This allowed clients to retrieve their emails from multiple systems. The current implementation is IMAP4.
+Similar to POP in that it is used to **download** electronic mail from a server. It differs from POP in that it typically **synchronizes** with the server so that the client can download the mail but have it still stored on the server. This allowed clients to retrieve their emails from multiple systems. The current implementation is IMAP4.
 
 ![image](https://github.com/ruppertaj/WOBC/assets/93789685/04b66ff6-852f-4f70-bfe7-22d7a9e92801)
 imap
