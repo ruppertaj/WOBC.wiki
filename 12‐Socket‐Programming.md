@@ -706,7 +706,7 @@ OSError: [Errno 98] Address already in use
 
 - Reference from the [socket.recv](https://docs.python.org/3/library/socket.html#socket.socket.recv) python page.
 
-  - Receive data from the socket. The return value is a bytes object representing the data received. The maximum amount of data to be received at once is specified by buffsize. See the Unix manual page [recv(2)](https://manpages.debian.org/buster/manpages-dev/recv.2.en.html) for the meaning of the optional argument flags; it defaults to zero.
+  - Receive data from the socket. The return value is a bytes object representing the data received. The maximum amount of data to be received at once is specified by bufsize. See the Unix manual page [recv(2)](https://manpages.debian.org/buster/manpages-dev/recv.2.en.html) for the meaning of the optional argument flags; it defaults to zero.
 
     - `conn.recv(1024)` where `conn` is the variable to specify the local socket and `1024` is the amount of memory (in bytes) assigned to receive the data.
 
