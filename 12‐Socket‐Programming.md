@@ -183,11 +183,13 @@ How can raw sockets be used?
 thistuple = ("apple", "banana", "cherry")
 print(thistuple)
 ```
+
       - [Set](https://docs.python.org/3/library/stdtypes.html#set) is a collection which is unordered and unindexed. No duplicate members.
 ```
 thisset = {"apple", "banana", "cherry"}
 print(thisset)
 ```
+
       - [Dictionary](https://docs.python.org/3/library/stdtypes.html#dict) is a collection which is unordered, changeable, and indexed. No duplicate members.
 ```
 thisdict = {
@@ -197,6 +199,7 @@ thisdict = {
 }
 print(thisdict)
 ```
+
     - [Data Types](https://docs.python.org/3/library/stdtypes.html) - describes what the format required by the data such as "string" or "integer" or "float" etc.
 
       - Numeric Type:
@@ -215,6 +218,7 @@ Single quotes: 'allows embedded "double" quotes'
 Double quotes: "allows embedded 'single' quotes".
 Triple quoted: '''Three single quotes''', """Three double quotes"""
 ```
+
         - string methods:
 ```
 str.capitalize()
@@ -222,6 +226,7 @@ str.casefold()
 str.center(width[, fillchar])
 str.count(sub[, start[, end]])
 ```
+
       - Sequence Type:
 
         - [list](https://docs.python.org/3/library/stdtypes.html#list) - Lists are mutable sequences, typically used to store collections of homogeneous items (where the precise degree of similarity will vary by application).
@@ -234,11 +239,13 @@ print(List2[1])     # Students
 print(List2[2])     # AIT
 print(List2[3])     # BOLC
 ```
+
         - [tuple](https://docs.python.org/3/library/stdtypes.html#tuples) - Tuples are immutable (cannot change) sequences, typically used to store collections of heterogeneous data (such as the 2-tuples produced by the enumerate() built-in). Tuples are also used for cases where an immutable sequence of homogeneous data is needed (such as allowing storage in a set or dict instance).
 ```
 thistuple = ("10.10.0.40", 4444)
 print(thistuple)
 ```
+
         - [range](https://docs.python.org/3/library/stdtypes.html#ranges) - represents an immutable sequence of numbers and is commonly used for looping a specific number of times in for loops.
 
       - Mapping Type:
