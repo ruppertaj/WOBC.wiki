@@ -1,13 +1,11 @@
 # 6.0 Outcomes
 - Describe Network Traffic Sniffing
-
   - Explain the capture Libraries
   - Describe the use of sniffing tools and methods
   - Check on Learning
 
 - Perform real-time network traffic sniffing
   - Explain TCPDUMP primitives
-
   - Define the function of a Berkley packet filter (BPF)
   - Compare primitives and BPFs
   - Construct a BPF
@@ -31,7 +29,7 @@ Traffic sniffing can be used interchangeably with terms like Packet sniffers or 
 
 
 ### 6.1.1 Explain the capture Libraries
-Packets sent and received from a computer system are not able to be analyzed independently outside the operating system. Libpcap was developed as part of TCPDUMP in 1999 by Network Research Group at Lawrence Berkeley Laboratory for use with UNIX and Linux-based systems. This libpcap library allowed users to capture packets that run over a network directly from their NICs. This innovation enabled developers to create applications to decode, display and log intercepted packets. Libpcap was soon made modular allow other packet capture programs to use it.
+Packets sent and received from a computer system are not able to be analyzed independently outside the operating system. Libpcap was developed as part of TCPDUMP in 1999 by Network Research Group at Lawrence Berkeley Laboratory for use with UNIX and Linux-based systems. This Libpcap library allowed users to capture packets that run over a network directly from their NICs. This innovation enabled developers to create applications to decode, display and log intercepted packets. Libpcap was soon made modular allow other packet capture programs to use it.
 
 Packet Capture Libraries:
 
@@ -471,40 +469,40 @@ TCPDUMP Cheat Sheet from Packetlife.net https://packetlife.net/media/library/12/
 
 
 #### 6.2.1.2 Basic TCPDump options
-- -A Prints the frame payload in ASCII.
+- `-A` Prints the frame payload in ASCII.
 ```
 tcpdump -A
 ```
-- -D Print the list of the network interfaces available on the system and on which TCPDump can capture packets. For each network interface, a number and an interface name, followed by a text description of the interface, is printed. This can be used to identify which interfaces are available for traffic capture.
+- `-D` Print the list of the network interfaces available on the system and on which TCPDump can capture packets. For each network interface, a number and an interface name, followed by a text description of the interface, is printed. This can be used to identify which interfaces are available for traffic capture.
 ```
 tcpdump -D
 ```
-- -i Normally, eth0 will be selected by default if you do not specify an interface. However, if a different interface is needed, it must be specified.
+- `-i` Normally, eth0 will be selected by default if you do not specify an interface. However, if a different interface is needed, it must be specified.
 
 tcpdump -i eth0
--e Prints Data-Link Headers. Default is to print the encapsulated protocol only.
+- `-e` Prints Data-Link Headers. Default is to print the encapsulated protocol only.
 ```
 tcpdump -e
 ```
-- -X displays packet data in HEX and ASCII.
--XX displays the packet data in HEX and ASCII to include the Ethernet portion.
+- `-X` displays packet data in HEX and ASCII.
+- **`-XX` displays the packet data in HEX and ASCII to include the Ethernet portion.**
 ```
 tcpdump -i eth0 -X
 tcpdump -i eth0 -XX
 ```
-- -w writes the capture to an output file
+- `-w` writes the capture to an output file
 ```
 tcpdump -w something.pcap
 ```
-- -r reads from the pcap
+- `-r` reads from the pcap
 ```
 tcpdump -r something.pcap
 ```
-- -v gives more verbose output with details on the time to live, IPID, total length, options, and flags. Additionally, it enables integrity checking.
+- `-v` gives more verbose output with details on the time to live, IPID, total length, options, and flags. Additionally, it enables integrity checking.
 ```
 tcpdump -vv
 ```
-- -n Does not covert protocol and addresses to names
+- `-n` Does not covert protocol and addresses to names
 ```
 tcpdump -n
 ```
@@ -514,6 +512,9 @@ Tcpdump for specific protocol traffic.
 tcpdump port 80 -vn
 ```
 
+```
+sudo tcpdump -rn /home/activity_resources/pcaps/BPFCheck.pcap 'ip[6] == 0xoaob' | wc -l
+```
 
 #### 6.2.1.3 Logical Operators
 TCPDump can be used for live traffic capture, that much is apparent. Introducing filters with simple logic operators greatly enhances TCPDump’s capabilities. The truth table below represents all possible true-false relationships. Since both && and || each has two operands, there are four possible combinations of conditions for the given variables A or B.
@@ -529,78 +530,29 @@ TCPDump can be used for live traffic capture, that much is apparent. Introducing
 
 ```
 Table 1. Logical Operators AND (&&) and OR (||)
-Operand 1	Operand 2	Operand 1 AND Operand 2	Operand 1 OR Operand 2
-TRUE
-
-TRUE
-
-TRUE
-
-TRUE
-
-TRUE
-
-FALSE
-
-FALSE
-
-TRUE
-
-FALSE
-
-TRUE
-
-FALSE
-
-TRUE
-
-FALSE
-
-FALSE
-
-FALSE
-
-FALSE
+Operand 1	Operand 2	Operand 1 AND Operand 2	    Operand 1 OR Operand 2
+TRUE            TRUE            TRUE                        TRUE
+TRUE            FALSE           FALSE                       TRUE
+FALSE           TRUE            FALSE                       TRUE
+FALSE           FALSE           FALSE                       FALSE
 ```
 
 ```
 Table 2. Logical Operator NOT (!)
-Operand	Result
-FALSE
-
-TRUE
-
-TRUE
-
-FALSE
+Operand	        Result
+FALSE           TRUE
+TRUE            FALSE
 ```
 
 ```
 Table 3. Relational Operators
-Operator	Meaning
-<
-
-less than
-
-< =
-
-less than or equal to
-
->
-
-greater than
-
->=
-
-greater than or equal to
-
-==
-
-equal to
-
-!=
-
-not equal to
+Operator	       Meaning
+<                      less than
+<=                     less than or equal to
+>                      greater than
+>=                     greater than or equal to
+==                     equal to
+!=                     not equal to
 ```
 
 
@@ -1281,8 +1233,11 @@ G = optional: Logical Operator (&& ||) to bridge expressions
 ```
 
 Example:
-tcpdump 'ether[12:2] = 0x0800 && (tcp[2:2] != 22 || tcp[2:2] != 23)'
-
+```
+tcpdump -rn 'ether[12:2] = 0x0800 && (tcp[2:2] != 22 && tcp[2:2] != 23)'  # IPv4 traffic that is not SSH or Telnet
+sudo tcpdump 'ether[6:4]=0xfa163ef0 && ether[10:2]=0xcafc'  # Source MAC = 0xfa153ef0cafc or FA:15:3E:F0:CA:FC
+sudo tcpdump 'tcp[13]=0x11'  # any TCP traffic with only ACK and FIN flags
+```
 This expression with look for any IPv4 traffic that is not SSH or Telnet.
 
 1. First it will look at ether[12:2] which is typically the ethertype field. The expression tells the system to check if this field contains 0x0800.
@@ -1290,7 +1245,16 @@ This expression with look for any IPv4 traffic that is not SSH or Telnet.
 2. Conjoins the first expression with the &&.
 
 3. Using the () and || operators we can build two or more expressions to look for. In this case it checks the TCP destination field (tcp[2:2]) does not contain 22 or 23.
+```
+Most Exclusive  # Must only have ACK and FIN, 6.2.4.3.1
+tcp[13] = 0x11
+tcp[13] & 0xff = 0x11
+tcp[13] & 255 = 17
 
+Least Exclusive   # 6.2.4.3.2
+tcp[13] & 0x11 = 0x11  # Must have any combination that includes ACK and FIN
+tcp[13] & 0x11 != 0  # Must have any combination that includes ACK or FIN
+```
 
 #### 6.2.4.3 Bitwise Masking
 When using Berkeley Packet Filters, we have the ability to specify capture filters with greater precision by using bit-wise masking. This enables us to specify filters down to the bit-level. After we specify the byte(s) to be examined, we would then need to apply a mask to specify which bits are significant (1) and which bits are insignificant (0).
