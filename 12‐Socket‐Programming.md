@@ -179,28 +179,29 @@ How can raw sockets be used?
       - [List](https://docs.python.org/3/library/stdtypes.html#lists) data structure in Python that is a mutable, or changeable, ordered sequence of elements. Each element or value that is inside of a list is called an item. Just as strings are defined as characters between quotes, lists are defined by having values between square brackets [ ] . thislist = ["apple", "banana", "cherry"] print(thislist) print(thislist[1]) print(thislist[-1])
 
       - [Tuple](https://docs.python.org/3/library/stdtypes.html#tuples) immutable sequence of Python objects. Tuples are sequences, just like lists. The differences between tuples and lists are, the tuples cannot be changed unlike lists and tuples use parentheses, whereas lists use square brackets. Creating a tuple is as simple as putting different comma-separated values and having the values between ( ).
-```
-thistuple = ("apple", "banana", "cherry")
-print(thistuple)
-```
+
+        ```
+        thistuple = ("apple", "banana", "cherry")
+        print(thistuple)
+        ```
 
       - [Set](https://docs.python.org/3/library/stdtypes.html#set) is a collection which is unordered and unindexed. No duplicate members.
 
-```
-thisset = {"apple", "banana", "cherry"}
-print(thisset)
-```
+        ```
+        thisset = {"apple", "banana", "cherry"}
+        print(thisset)
+        ```
 
       - [Dictionary](https://docs.python.org/3/library/stdtypes.html#dict) is a collection which is unordered, changeable, and indexed. No duplicate members.
 
-```
-thisdict = {
-  "brand": "Ford",
-  "model": "Mustang",
-  "year": 1964
-}
-print(thisdict)
-```
+        ```
+        thisdict = {
+          "brand": "Ford",
+          "model": "Mustang",
+          "year": 1964
+        }
+        print(thisdict)
+        ```
 
     - [Data Types](https://docs.python.org/3/library/stdtypes.html) - describes what the format required by the data such as "string" or "integer" or "float" etc.
 
