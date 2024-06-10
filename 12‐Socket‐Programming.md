@@ -453,6 +453,7 @@ backlog, an integer representing the number of pending connections that can be q
 ### 12.5.1 TCP Stream Client
 Here is an example of creating an IPv4 Stream socket. Note that proto field is unnecessary since it keeps the default value of zero.
 ```
+#! /usr/bin/python3
 import socket
 
 # This can also be accomplished by using s = socket.socket() due to AF_INET and SOCK_STREAM being defaults
@@ -1059,7 +1060,7 @@ We will now bring the discussion to IPv4 raw sockets. As previously stated, raw 
 
 ### 12.7.1 IP RAW Client
 [IPv4 RAW CODE](https://git.cybbh.space/net/public/-/raw/master/modules/networking/activities/resources/ipraw.adoc)
-
+**For class questions, scenario will tell you what to enter for everything, if not, then 0**
 In order to properly set up a raw socket and set the packet structure out, we should consult the RFC for the header we are going to be looking at.
 
 - RFCs, or Requests for Comments, contain technical and organizational documents about the Internet, including specifications and policy documents. RFCs cover many aspects of computer networking, including protocols, procedures, and concepts.
