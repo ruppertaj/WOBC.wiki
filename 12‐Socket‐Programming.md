@@ -217,41 +217,41 @@ How can raw sockets be used?
 
         - [strings (str)](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str) - Textual data in Python is handled with str objects, or strings. Strings are immutable sequences of Unicode code points. String literals are written in a variety of ways:
 
-```
-Single quotes: 'allows embedded "double" quotes'
-Double quotes: "allows embedded 'single' quotes".
-Triple quoted: '''Three single quotes''', """Three double quotes"""
-```
+        ```
+        Single quotes: 'allows embedded "double" quotes'
+        Double quotes: "allows embedded 'single' quotes".
+        Triple quoted: '''Three single quotes''', """Three double quotes"""
+        ```
 
         - string methods:
 
-```
-str.capitalize()
-str.casefold()
-str.center(width[, fillchar])
-str.count(sub[, start[, end]])
-```
+        ```
+        str.capitalize()
+        str.casefold()
+        str.center(width[, fillchar])
+        str.count(sub[, start[, end]])
+        ```
 
       - Sequence Type:
 
         - [list](https://docs.python.org/3/library/stdtypes.html#list) - Lists are mutable sequences, typically used to store collections of homogeneous items (where the precise degree of similarity will vary by application).
 
-```
-List1 = [10, 20, 30]
-print(List)
-List2 = ["CCTC", "Students", "AIT", "BOLC"]
-print(List2[0])     # CCTC
-print(List2[1])     # Students
-print(List2[2])     # AIT
-print(List2[3])     # BOLC
-```
+        ```
+        List1 = [10, 20, 30]
+        print(List)
+        List2 = ["CCTC", "Students", "AIT", "BOLC"]
+        print(List2[0])     # CCTC
+        print(List2[1])     # Students
+        print(List2[2])     # AIT
+        print(List2[3])     # BOLC
+        ```
 
         - [tuple](https://docs.python.org/3/library/stdtypes.html#tuples) - Tuples are immutable (cannot change) sequences, typically used to store collections of heterogeneous data (such as the 2-tuples produced by the enumerate() built-in). Tuples are also used for cases where an immutable sequence of homogeneous data is needed (such as allowing storage in a set or dict instance).
 
-```
-thistuple = ("10.10.0.40", 4444)
-print(thistuple)
-```
+        ```
+        thistuple = ("10.10.0.40", 4444)
+        print(thistuple)
+        ```
 
         - [range](https://docs.python.org/3/library/stdtypes.html#ranges) - represents an immutable sequence of numbers and is commonly used for looping a specific number of times in for loops.
 
