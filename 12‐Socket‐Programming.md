@@ -1,12 +1,8 @@
 # 12.0 Outcomes
 - Understand socket types for network functions
-
 - Differentiate user space/kernel space sockets
-
 - Understand socket creation behavior based on privilege level
-
 - Implement Network Programming with Python3
-
 - Perform packet creation applying RFC implementation
 
 
