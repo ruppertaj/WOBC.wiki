@@ -1,55 +1,54 @@
 7.0 Outcomes
-Describe Methods Used for Passive External Discovery
+- Describe Methods Used for Passive External Discovery
 
-Dig, Whois and Other Tools
+  - Dig, Whois and Other Tools
 
-Dig
+    - Dig
 
-Whois
+    - Whois
 
-Zone Transfer
+    - Zone Transfer
 
-Netcraft
+  - Netcraft
 
-Collect Historical Content
+  - Collect Historical Content
 
-Google Searches
+  - Google Searches
 
-SHODAN
+  - SHODAN
 
-Passive OS Fingerprinting (p0f)
+  - Passive OS Fingerprinting (p0f)
 
-Describe Methods Used for Active External Discovery
+- Describe Methods Used for Active External Discovery
 
-Network Scanning and Banner Grabbing
+  - Network Scanning and Banner Grabbing
+    - PING
 
-PING
+    - NMAP
 
-NMAP
+    - Netcat
 
-Netcat
+    - Curl and Wget
 
-Curl and Wget
+    - /dev/tcp
 
-/dev/tcp
+- Describe Methods Used for Passive Internal Network Reconnaissance
 
-Describe Methods Used for Passive Internal Network Reconnaissance
+  - Packet Sniffers
 
-Packet Sniffers
+  - Native Host Tools
 
-Native Host Tools
+- Describe Methods Used for Active Internal Network Reconnaissance
 
-Describe Methods Used for Active Internal Network Reconnaissance
+  - ARP Requests
 
-ARP Requests
+- Perform Network Forensics
 
-Perform Network Forensics
-
-Map a Network Through Correlation of Relevant Network Artifacts Gathered Through Reconaissance and Analysis
-
+  - Map a Network Through Correlation of Relevant Network Artifacts Gathered Through Reconaissance and Analysis
 
 
-7.0.1 Section Introduction
+
+### 7.0.1 Section Introduction
 As a defender it is important to know what systems, OS’s, and services are on the network along with normal communication patterns.
 
 As an attacker, discovery of systems and services is crucial to formulating a plan of attack. An attacker spends 90 percent of their time performing reconnaissance and 10 percent of their time performing an actual attack.
@@ -60,60 +59,60 @@ There are four general approaches to Network Reconnaissance; Active External, Ac
 
 Active:
 
-Active reconnaissance refers to the proactive and deliberate exploration of a target network or system to gather information.
+- Active reconnaissance refers to the proactive and deliberate exploration of a target network or system to gather information.
 
-Active scanning is the process of transmitting packets to a remote host and analyzing corresponding replies to locate and identify devices.
+- Active scanning is the process of transmitting packets to a remote host and analyzing corresponding replies to locate and identify devices.
 
-Port Scanning: This involves scanning the target system for open ports and services. Tools like Nmap are commonly used for this purpose. Knowing which ports are open can provide insight into the services running on the system and potential vulnerabilities.
+  - Port Scanning: This involves scanning the target system for open ports and services. Tools like Nmap are commonly used for this purpose. Knowing which ports are open can provide insight into the services running on the system and potential vulnerabilities.
 
-Network Scanning: This involves scanning the target network for devices and their characteristics. Tools like NetScanTools or Angry IP Scanner can be used to identify hosts, their IP addresses, and other network information.
+  - Network Scanning: This involves scanning the target network for devices and their characteristics. Tools like NetScanTools or Angry IP Scanner can be used to identify hosts, their IP addresses, and other network information.
 
-Vulnerability Scanning: This involves scanning for known vulnerabilities in the target system or network. Tools like Nessus or OpenVAS can automatically scan for vulnerabilities in systems and provide reports on potential weaknesses.
+  - Vulnerability Scanning: This involves scanning for known vulnerabilities in the target system or network. Tools like Nessus or OpenVAS can automatically scan for vulnerabilities in systems and provide reports on potential weaknesses.
 
-DNS Enumeration: This involves gathering information about the domain name system (DNS) of the target organization. Tools like nslookup or dig can be used to query DNS servers for information such as hostnames, IP addresses, and mail exchange (MX) records.
+  - DNS Enumeration: This involves gathering information about the domain name system (DNS) of the target organization. Tools like nslookup or dig can be used to query DNS servers for information such as hostnames, IP addresses, and mail exchange (MX) records.
 
-Web Application Scanning: This involves scanning web applications for vulnerabilities such as SQL injection, cross-site scripting (XSS), or directory traversal. Tools like Burp Suite or OWASP ZAP can be used to scan web applications for security flaws.
+  - Web Application Scanning: This involves scanning web applications for vulnerabilities such as SQL injection, cross-site scripting (XSS), or directory traversal. Tools like Burp Suite or OWASP ZAP can be used to scan web applications for security flaws.
 
-Social Engineering: While not strictly a technical method, social engineering involves manipulating individuals within the target organization to divulge sensitive information. This can include techniques such as phishing, pretexting, or impersonation.
+  - Social Engineering: While not strictly a technical method, social engineering involves manipulating individuals within the target organization to divulge sensitive information. This can include techniques such as phishing, pretexting, or impersonation.
 
 Passive:
 
-Passive reconnaissance involves gathering information about a target system, network, or organization without directly interacting with it.
+- Passive reconnaissance involves gathering information about a target system, network, or organization without directly interacting with it.
 
-On the offensive side, the client listens for beacons and other traffic sent periodically by a target. On the defensive side, passive scanning can be done using an IDS, it watches the network and look for irregular traffic or other indicators of compromise. A passive scan generally takes more time, since the client must listen and wait for traffic versus actively probing
+- On the offensive side, the client listens for beacons and other traffic sent periodically by a target. On the defensive side, passive scanning can be done using an IDS, it watches the network and look for irregular traffic or other indicators of compromise. A passive scan generally takes more time, since the client must listen and wait for traffic versus actively probing
 
-Open Source Intelligence (OSINT): This involves collecting information from publicly available sources such as websites, social media profiles, public records, news articles, and online forums. OSINT tools and techniques can be used to gather information about an organization’s employees, infrastructure, technologies used, and potential vulnerabilities.
+  - Open Source Intelligence (OSINT): This involves collecting information from publicly available sources such as websites, social media profiles, public records, news articles, and online forums. OSINT tools and techniques can be used to gather information about an organization’s employees, infrastructure, technologies used, and potential vulnerabilities.
 
-Network Traffic Analysis: Passive network traffic analysis involves monitoring network traffic passively to gather information about the target network. This can include analyzing network packets, monitoring DNS traffic, and observing patterns of communication to identify hosts, services, and potential vulnerabilities.
+  - Network Traffic Analysis: Passive network traffic analysis involves monitoring network traffic passively to gather information about the target network. This can include analyzing network packets, monitoring DNS traffic, and observing patterns of communication to identify hosts, services, and potential vulnerabilities.
 
-Domain Name System (DNS) Analysis: DNS reconnaissance involves gathering information about domain names, IP addresses, and other DNS records associated with the target organization. This can include querying DNS servers for information, performing zone transfers, and analyzing DNS cache data to gather intelligence about the target’s infrastructure.
+  - Domain Name System (DNS) Analysis: DNS reconnaissance involves gathering information about domain names, IP addresses, and other DNS records associated with the target organization. This can include querying DNS servers for information, performing zone transfers, and analyzing DNS cache data to gather intelligence about the target’s infrastructure.
 
-WHOIS Lookup: WHOIS is a protocol used to query databases of registered domain names and IP addresses. WHOIS lookup tools can be used to gather information about domain ownership, registration dates, contact information, and other details that may be useful for reconnaissance purposes.
+  - WHOIS Lookup: WHOIS is a protocol used to query databases of registered domain names and IP addresses. WHOIS lookup tools can be used to gather information about domain ownership, registration dates, contact information, and other details that may be useful for reconnaissance purposes.
 
-Passive DNS Analysis: Passive DNS analysis involves collecting and analyzing historical DNS data to identify patterns of domain ownership, domain associations, and changes in DNS records over time. Passive DNS databases can be queried to gather intelligence about domain names, IP addresses, and hostnames associated with the target organization.
+  - Passive DNS Analysis: Passive DNS analysis involves collecting and analyzing historical DNS data to identify patterns of domain ownership, domain associations, and changes in DNS records over time. Passive DNS databases can be queried to gather intelligence about domain names, IP addresses, and hostnames associated with the target organization.
 
-Google Dorking: Google Dorking (also known as Google hacking) involves using advanced search techniques and operators to uncover sensitive information, files, or vulnerabilities exposed on the internet. By crafting specific search queries, attackers can discover publicly accessible documents, directories, login pages, and other resources that may contain valuable information about the target.
+  - Google Dorking: Google Dorking (also known as Google hacking) involves using advanced search techniques and operators to uncover sensitive information, files, or vulnerabilities exposed on the internet. By crafting specific search queries, attackers can discover publicly accessible documents, directories, login pages, and other resources that may contain valuable information about the target.
 
 Internal:
 
-Internal reconnaissance, also known as internal scanning or internal network reconnaissance, involves gathering information about a target network from within the network itself.
+- Internal reconnaissance, also known as internal scanning or internal network reconnaissance, involves gathering information about a target network from within the network itself.
 
-This phase typically occurs after an attacker has gained some level of access to the internal network, either through social engineering, phishing, malware, or exploiting vulnerabilities in external-facing systems.
+- This phase typically occurs after an attacker has gained some level of access to the internal network, either through social engineering, phishing, malware, or exploiting vulnerabilities in external-facing systems.
 
-Internal reconnaissance is crucial for attackers seeking to escalate privileges, move laterally within the network, and identify high-value targets.
+- Internal reconnaissance is crucial for attackers seeking to escalate privileges, move laterally within the network, and identify high-value targets.
 
-It’s also an essential step in red teaming exercises and security assessments conducted by organizations to evaluate the security posture of their internal networks.
+- It’s also an essential step in red teaming exercises and security assessments conducted by organizations to evaluate the security posture of their internal networks.
 
 External:
 
-External reconnaissance, also known as external scanning or external network reconnaissance, involves gathering information about a target network from outside the network perimeter.
+- External reconnaissance, also known as external scanning or external network reconnaissance, involves gathering information about a target network from outside the network perimeter.
 
-This phase is typically the first step in a cyber attack or security assessment and is aimed at identifying potential entry points, vulnerabilities, and attack surfaces.
+- This phase is typically the first step in a cyber attack or security assessment and is aimed at identifying potential entry points, vulnerabilities, and attack surfaces.
 
-External reconnaissance is crucial for attackers seeking to gain initial access to a target network and for organizations conducting security assessments to identify and mitigate external threats.
+- External reconnaissance is crucial for attackers seeking to gain initial access to a target network and for organizations conducting security assessments to identify and mitigate external threats.
 
 
-
+```
 External
 
 Internal
@@ -144,79 +143,69 @@ Active
 * Ping Scans
 * Port Scans
 * Network Scanning
+```
+- Passive recon - is when you gather information about a target without directly interacting with the target. In networking it means to gather information about a target without sending packets to the target. Target is not likely to generate logs or artifacts to inform them they are being targeted.
 
-Passive recon - is when you gather information about a target without directly interacting with the target. In networking it means to gather information about a target without sending packets to the target. Target is not likely to generate logs or artifacts to inform them they are being targeted.
+  - Open source intelligence (OSINT) to gather:
 
-Open source intelligence (OSINT) to gather:
+    - IP addresses
 
-IP addresses
+    - domain names
 
-domain names
+    - email addresses
 
-email addresses
+    - names
 
-names
+    - hostnames
 
-hostnames
+    - dns records
 
-dns records
+    - software running (to associate with CVE)
 
-software running (to associate with CVE)
+  - Using tools like:
 
-Using tools like:
+    - Google Hacking (search engines)
 
-Google Hacking (search engines)
+    - Netcraft
 
-Netcraft
+    - Shodan
 
-Shodan
+    - Social Media
 
-Social Media
+    - DNS
 
-DNS
+- Active recon - is when you interact directly with a computer system in order to gather system specific information about the target. In networking it means to gather information about a target by sending packets to the target in order to solicit information. Target with potentially generate logs and create artifacts. The main drawback of active reconnaissance compared to passive reconnaissance is that direct interaction with the host has a chance of triggering the systems IDS/IPS and alerting people to your activity.
 
-Active recon - is when you interact directly with a computer system in order to gather system specific information about the target. In networking it means to gather information about a target by sending packets to the target in order to solicit information. Target with potentially generate logs and create artifacts. The main drawback of active reconnaissance compared to passive reconnaissance is that direct interaction with the host has a chance of triggering the systems IDS/IPS and alerting people to your activity.
+  - Used to find out information such as:
 
-Used to find out information such as:
+    - open/closed ports
 
-open/closed ports
+    - OS of a machine
 
-OS of a machine
+    - services running
 
-services running
+    - banner grabbing
 
-banner grabbing
+    - discovering new hosts
 
-discovering new hosts
+    - find vulnerable applications on a host
 
-find vulnerable applications on a host
+  - Using tools like:
 
-Using tools like:
+    - Nmap
 
-Nmap
+    - Ping
 
-Ping
+    - Traceroute
 
-Traceroute
+    - Netcat
 
-Netcat
+    - Nessus
 
-Nessus
-
-Nikito
-
-
-
-References:
+    - Nikito
 
 
-
-Instructor Note
-Instructor Notes.
-
-
-
-7.0.2 Network Footprinting, Scanning, Enumeration, and Vulnerability Assessment
+### 7.0.2 Network Footprinting, Scanning, Enumeration, and Vulnerability Assessment
 Network footprinting, scanning, enumeration, and Vulnerability Assessment are essential steps in the reconnaissance phase of a cybersecurity assessment or attack. Each step involves gathering information about a target network to understand its structure, devices, services, and potential vulnerabilities.
 
 
@@ -228,154 +217,118 @@ References:
 [Security Sift Passive Resonnaissance](https://www.securitysift.com/passive-reconnaissance/)
 
 
-
-Instructor Note
-Instructor Notes.
-
-
-
-7.0.2.1 Network Footprinting
+#### 7.0.2.1 Network Footprinting
 Network footprinting involves gathering information about a target network’s infrastructure, organization, and digital footprint. This information helps attackers or security professionals understand the scope and layout of the network.
 
 This is the process of collecting information related to our target
 
-Network - information related to the target network
+- Network - information related to the target network
 
-DNS Domain Name
+  - DNS Domain Name
 
-DNS Sub-domains
+  - DNS Sub-domains
 
-IP address blocks
+  - IP address blocks
 
-Firewall/IDS/IPS discovery
+  - Firewall/IDS/IPS discovery
 
-External/Internal Websites
+  - External/Internal Websites
 
-TCP/UDP services
+  - TCP/UDP services
 
-VPN endpoints
+  - VPN endpoints
 
-Network Protocols
+  - Network Protocols
 
-Systems - information related to the target system(s)
+- Systems - information related to the target system(s)
 
-Hostname
+  - Hostname
 
-IP/MAC address
+  - IP/MAC address
 
-User accounts
+  - User accounts
 
-Group accounts
+  - Group accounts
 
-System Banners
+  - System Banners
 
-Routing Tables
+  - Routing Tables
 
-ARP Cache
+  - ARP Cache
 
-SNMP data
+  - SNMP data
 
-Organization - information related to the target organization
+- Organization - information related to the target organization
 
-Employees
+  - Employees
 
-Email addresses
+  - Email addresses
 
-Phone Numbers
+  - Phone Numbers
 
-Organization website
+  - Organization website
 
-Security Policies
+  - Security Policies
 
-Org Charts
-
-
-
-References:
+  - Org Charts
 
 
-
-Instructor Note
-Instructor Notes.
-
-
-
-7.0.2.2 Network Scanning
+#### 7.0.2.2 Network Scanning
 Scanning involves actively probing the target network to identify live hosts, open ports, and services running on those ports. This phase aims to discover potential entry points and vulnerabilities.
 
-Port Scanning - open TCP/UDP ports and services
+- Port Scanning - open TCP/UDP ports and services
 
-Network Scanning - Ip addresses, Operating systems, Network topology and Network devices
+- Network Scanning - Ip addresses, Operating systems, Network topology and Network devices
 
-Vulnerability Scanning - scanning/detecting known vulnerabilities or weaknesses.
-
-
-
-References:
+- Vulnerability Scanning - scanning/detecting known vulnerabilities or weaknesses.
 
 
-
-Instructor Note
-Instructor Notes.
-
-
-
-7.0.2.3 Network Enumeration
+#### 7.0.2.3 Network Enumeration
 Enumeration involves extracting more detailed information about the target network, such as user accounts, shares, applications, and configurations. This phase aims to gather as much information as possible to plan further attacks or security measures.
 
-Types of information enumerated
+- Types of information enumerated
 
-Network Resource and shares
+  - Network Resource and shares
 
-Users and Groups
+  - Users and Groups
 
-Routing tables
+  - Routing tables
 
-Auditing and Service settings
+  - Auditing and Service settings
 
-Machine names
+  - Machine names
 
-Applications and banners
+  - Applications and banners
 
-SNMP and DNS details
+  - SNMP and DNS details
 
-Other common services and ports
-
-
-
-References:
+  - Other common services and ports
 
 
-
-Instructor Note
-Instructor Notes.
-
-
-
-7.0.2.4 Vulnerability Assessment
+#### 7.0.2.4 Vulnerability Assessment
 Vulnerability assessment is a systematic process of identifying, quantifying, and prioritizing security vulnerabilities in a system, network, or application. It’s a critical component of cybersecurity risk management and helps organizations understand their exposure to potential threats.
 
 Process of indetifying vulnerabilities on a system, network or communication channels. Some of the top vulnerabilities to look for are:
 
-Injection - SQL, NoSQL, OS or LDAP.
+- Injection - SQL, NoSQL, OS or LDAP.
 
-Broken Authentication - improperly configured authentication and session management.
+- Broken Authentication - improperly configured authentication and session management.
 
-Sensitive Data Exposure - Many webistes have sensitive data stored with little or no security
+- Sensitive Data Exposure - Many webistes have sensitive data stored with little or no security
 
-XML External Entities - old or poorly configured XML processors
+- XML External Entities - old or poorly configured XML processors
 
-Broken Access Control - not using least permissions policy for user accounts
+- Broken Access Control - not using least permissions policy for user accounts
 
-Security Misconfiguration - using default or poorly configured security configurations
+- Security Misconfiguration - using default or poorly configured security configurations
 
-Cross-Site Scripting - XSS flaws or no data input validation
+- Cross-Site Scripting - XSS flaws or no data input validation
 
-Insecure Deserialization - misconfiguration allowing remote code execution
+- Insecure Deserialization - misconfiguration allowing remote code execution
 
-Using Components with Known Vulnerabilities - using software/hardware with known vulnerabilities
+- Using Components with Known Vulnerabilities - using software/hardware with known vulnerabilities
 
-Insufficient Logging and Monitoring - insufficient logging/monitoring or not being able to parse through the logs
+- Insufficient Logging and Monitoring - insufficient logging/monitoring or not being able to parse through the logs
 
 
 
@@ -384,13 +337,7 @@ References:
 https://owasp.org/www-project-top-ten/
 
 
-
-Instructor Note
-Instructor Notes.
-
-
-
-7.1 Describe Methods Used for Passive External Discovery
+## 7.1 Describe Methods Used for Passive External Discovery
 Passive host and service discovery is much less straight forward and requires more time than active discovery methods, but it carries less risk of discovery by administrators and Network System Monitoring "NSM" (IPS/IDS). Passive approaches require knowledge of particular systems, their nuances, and how they generate network traffic. In general, the passive reconnaissance approach can be categorized as attempted gathering of information about a target network or host without direct interaction.
 
 Network owners must understand what information can be gleaned from their network traffic and have a full understanding of their network footprint. Information can be gathered from a target passively by eavesdropping on a target using tools such as Wireshark, tcpdump, and tshark.
@@ -404,26 +351,20 @@ References:
 https://www.securitysift.com/passive-reconnaissance
 
 
-
-Instructor Note
-Ask the students for examples of items of interest when performing passive reconnaissance
-
-
-
-7.1.1 Passive Recon Activities
+### 7.1.1 Passive Recon Activities
 Passive reconnaissance, commonly known as "passive recon" or "passive information gathering," entails the collection of information about a target without direct engagement with its systems. The objective is to quietly acquire data without triggering any alerts from the target. Open source intelligence (OSIT) gathering is most commonly used in this phase. This phase is crucial in cybersecurity assessments, ethical hacking, and penetration testing processes.
 
-OSINT sources can be divided up into six different categories of information flow:
+- OSINT sources can be divided up into six different categories of information flow:
 
-Media:, print newspapers, magazines, radio, and television from across and between countries.
+  - Media:, print newspapers, magazines, radio, and television from across and between countries.
 
-Internet, online publications, blogs, discussion groups, citizen media (i.e. – cell phone videos, and user created content), YouTube, and other social media websites (i.e. – Facebook, Twitter, Instagram, etc.). This source also outpaces a variety of other sources due to its timeliness and ease of access.
+  - Internet, online publications, blogs, discussion groups, citizen media (i.e. – cell phone videos, and user created content), YouTube, and other social media websites (i.e. – Facebook, Twitter, Instagram, etc.). This source also outpaces a variety of other sources due to its timeliness and ease of access.
 
-Public Government Data, public government reports, budgets, hearings, telephone directories, press conferences, websites, and speeches. Although this source comes from an official source they are publicly accessible and may be used openly and freely. Professional and Academic Publications, information acquired from journals, conferences, symposia, academic papers, dissertations, and theses.
+  - Public Government Data, public government reports, budgets, hearings, telephone directories, press conferences, websites, and speeches. Although this source comes from an official source they are publicly accessible and may be used openly and freely. Professional and Academic Publications, information acquired from journals, conferences, symposia, academic papers, dissertations, and theses.
 
-Commercial Data, commercial imagery, financial and industrial assessments, and databases.
+  - Commercial Data, commercial imagery, financial and industrial assessments, and databases.
 
-Grey literature, technical reports, preprints, patents, working papers, business documents, unpublished works, and newsletters.
+  - Grey literature, technical reports, preprints, patents, working papers, business documents, unpublished works, and newsletters.
 
 
 
@@ -436,13 +377,7 @@ https://osintframework.com/
 https://www.securitysift.com/passive-reconnaissance/
 
 
-
-Instructor Note
-Instructor Notes.
-
-
-
-7.1.1.1 IP Addresses and Sub-domains
+#### 7.1.1.1 IP Addresses and Sub-domains
 Usually one of the first steps in passive reconnaissance, it’s important to identify the net ranges and sub-domains associated with your target(s) as this will help scope the remainder of your activities.
 
 Use passive tools to collect the target’s owned IP address blocks
