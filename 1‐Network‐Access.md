@@ -1,26 +1,23 @@
 # 1.0 Outcomes
-Explain OSI Layer 1 data communications and technologies
-
-* Explain and compare binary, decimal, hexadecimal and base64 formats
-* Describe LAN topologies and devices
-
-Explain OSI Layer 2 protocols, headers and technologies
-
-* Describe LAN technologies and their benefits and hindrances
-* Explain why and how frames are interpreted by different devices
-* Identify how switches affect network traffic and the visibility of network traffic by other hosts
-* Describe MAC addressing
-* Analyze 802.3 frame headers
-* Describe the contents of an Ethernet header and frame
-* Describe an 802.1Q virtual local area network (VLAN) frame and how its frames differ from a standard 802.3 frame
-* Describe the address resolution protocol (ARP)
-* Explain man-in-the-middle (MitM) with ARP
-* Explain VTP with its vulnerabilities
-* Explain DTP with its vulnerabilities
-* Explain CDP, FDP and LLDP and the security vulnerabilities
-* Explain STP with its vulnerabilities
-* Explain Port Security with its vulnerabilities
-* Describe VLANS and Security vulnerabilities
+- Explain OSI Layer 1 data communications and technologies
+  - Explain and compare binary, decimal, hexadecimal and base64 formats
+  - Describe LAN topologies and devices
+- Explain OSI Layer 2 protocols, headers and technologies
+  - Describe LAN technologies and their benefits and hindrances
+  - Explain why and how frames are interpreted by different devices
+  - Identify how switches affect network traffic and the visibility of network traffic by other hosts
+  - Describe MAC addressing
+  - Analyze 802.3 frame headers
+  - Describe the contents of an Ethernet header and frame
+  - Describe an 802.1Q virtual local area network (VLAN) frame and how its frames differ from a standard 802.3 frame
+  - Describe the address resolution protocol (ARP)
+  - Explain man-in-the-middle (MitM) with ARP
+  - Explain VTP with its vulnerabilities
+  - Explain DTP with its vulnerabilities
+  - Explain CDP, FDP and LLDP and the security vulnerabilities
+  - Explain STP with its vulnerabilities
+  - Explain Port Security with its vulnerabilities
+  - Describe VLANS and Security vulnerabilities
 
 
 Outcome: This section of facilitation serves as a cornerstone for reinforcing network fundamentals among students while offering instructors the chance to gauge the requisite level of network-based knowledge necessary for success in subsequent modules. It acts as an informal yet essential component, focusing on crucial aspects such as mathematical operations in networking, standard terminology, comprehension of OSI and TCP/IP models, familiarity with network protocols, proficiency in header construction, and understanding basic routing and switching behaviors and protocols. By solidifying these foundational concepts, students can build a robust understanding of network fundamentals, paving the way for deeper exploration and mastery of advanced topics in subsequent modules.
