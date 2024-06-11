@@ -1948,7 +1948,7 @@ Linux: netstat (depreciated)
 Linux: ss
 ```
 
-Example options useful for both netstat and ss: -a = Displays all active connections and ports. -n = No determination of protocol names. Shows 22 not SSH. -t = Display only TCP connections. -u = Display only UDP connections. -p = Shows which processes are using which sockets. -l = Displays only listening sockets. -r = Display routing information. -e = Display extended socket information. -h = Display help message with usage information. -s = Display summary statistics. -o = Show timer information (TCP).
+Example options useful for both netstat and ss: `-a` = Displays all active connections and ports. `-n` = No determination of protocol names. Shows 22 not SSH. `-t` = Display only TCP connections. `-u` = Display only UDP connections. `-p` = Shows which processes are using which sockets. `-l` = Displays only listening sockets. `-r` = Display routing information. `-e` = Display extended socket information. `-h` = Display help message with usage information. `-s` = Display summary statistics. `-o` = Show timer information (TCP).
 ```
 student@internet-host-student-01:~$ ss -antlp
 State       Recv-Q Send-Q                 Local Address:Port                                Peer Address:Port
@@ -2018,7 +2018,7 @@ https://www.ibm.com/docs/en/rational-synergy/7.2.1?topic=server-services-file
 
 ---
 #### 7.3.2.6 Operating System Information
-Linux
+**Linux**
 
 To determine Linux operating system information from the command line, you can use various commands depending on the specific information you need:
 
@@ -2051,7 +2051,7 @@ lsblk: Lists block devices (disk drives).
 ```
 
 ---
-Windows
+**Windows**
 
 To determine Windows operating system information from the command line:
 
@@ -2215,7 +2215,7 @@ F S UID        PID  PPID  C PRI  NI ADDR SZ WCHAN  STIME TTY          TIME CMD
 ```
 
 ---
-top - The top program provides a dynamic real-time view of a running system.
+`top` - The top program provides a dynamic real-time view of a running system.
 
 
 ```
@@ -2321,16 +2321,15 @@ default via 10.10.0.62 dev eth0
 10.10.0.32/27 dev eth0 proto kernel scope link src 10.10.0.40
 ```
 
-route - routing table entry.
+`route` - routing table entry.
 ```
 student@internet-host-student-01:~$ netstat -r
 Kernel IP routing table
 Destination     Gateway         Genmask         Flags   MSS Window  irtt Iface
 default         10.10.0.62      0.0.0.0         UG        0 0          0 eth0
 10.10.0.32      0.0.0.0         255.255.255.224 U         0 0          0 eth0
--r (--route) - Display the kernel routing tables.
 ```
-
+`-r (--route)` - Display the kernel routing tables.
 
 References:  
 [ip Man page](https://manpages.debian.org/buster/iproute2/ip.8.en.html)  
@@ -2429,24 +2428,24 @@ exec 3<>/dev/tcp/tgt_ip/tgt_port; echo -e "" >&3; cat <&3
   - `cat <&3`: Reads the response from the server on file descriptor 3 and displays it on the console.
 - To conduct a portscan using /dev/tcp.
   - One-liner:
-```
-for p in {1..1023}; do(echo >/dev/tcp/172.16.82.106/$p) >/dev/null 2>&1 && echo "$p open"; done
-```
+  ```
+  for p in {1..1023}; do(echo >/dev/tcp/172.16.82.106/$p) >/dev/null 2>&1 && echo "$p open"; done
+  ```
 
   - Script:
-```
-#!/bin/bash
-echo "Enter the IP address you want to do a full port scan on."
-read address
-rm $address.txt
-for p in {1..65535};
-do
-      timeout 1 bash -c "echo >/dev/tcp/$address/$p" >/dev/null 2>&1  &&
-      echo "$p open" >> $address.txt ||
-      echo "$p is closed"
-done
-cat $address.txt
-```
+  ```
+  #!/bin/bash
+  echo "Enter the IP address you want to do a full port scan on."
+  read address
+  rm $address.txt
+  for p in {1..65535};
+  do
+        timeout 1 bash -c "echo >/dev/tcp/$address/$p" >/dev/null 2>&1  &&
+        echo "$p open" >> $address.txt ||
+        echo "$p is closed"
+  done
+  cat $address.txt
+  ```
 
     - This script prompts the user to provide a single IP address to run a full port scan on.
     - It removes any previous output files ran by the script with the same IP address.
@@ -2462,10 +2461,9 @@ References:
 ## 7.5 Perform Network Forensics
 ---
 ### 7.5.1 Map a Network
-Map a network through correlation of relevant network artifacts gathered through Reconnaissance and analysis
+**Map a network through correlation of relevant network artifacts gathered through Reconnaissance and analysis**
 
 Mapping a network refers to the process of discovering and documenting the devices, resources, and topology of a computer network. This includes identifying all devices connected to the network, such as computers, servers, routers, switches, printers, and other networked devices, as well as understanding the relationships between these devices and how they communicate with each other.
-
 - Networks can be very small (1 or 2 systems) to very large (1000+). Visualizing the network can be very challenging.
 - Creating a physical map of the network is very valuable to Network Defenders for troubleshooting but this information can be a huge vulnerability if this information falls into the wrong hands.
 - Understanding how to create a Network map is invaluable.
