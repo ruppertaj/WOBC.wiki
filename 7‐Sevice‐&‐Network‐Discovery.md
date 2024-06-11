@@ -744,13 +744,11 @@ zonetransfer
 Instructor Note
 Lead the students through a zone transfer using the following syntax:
 
-This zone transfer includes tons of information, the website will guide you along and you may format questions based on what you see.+
+This zone transfer includes tons of information, the website will guide you along and you may format questions based on what you see.
 
 *What sub-domains have been found?*  
 
-
 *What mail servers are being used?*  
-
 
 *Can you determine location with the LOC file?*  
 
