@@ -1,52 +1,28 @@
 # 2.0 Outcomes
-* Explain OSI Layer 3 protocols, headers and technologies
-
-* Describe IP networking
-
-    * Explain IPv4 Addressing
-
-        * Describe Classful IPv4 addressing and subnetting
-
-        * Analyze IPv4 packet header
-
-        * Identify IPv4 address types and scopes
-
-        * Explain Fragmentation with its vulnerability
-
-        * Explain OS Fingerprinting with TTL
-
-        * Explain IPv4 Auto Configuration with vulnerability
-
-        * Analyze ICMPv4 protocol and header structure
-
-    * Explain IPv6 Addressing
-
-        * Describe IPv6 addressing and subnetting
-
-        * Analyze IPv6 packet header
-
-        * Describe key differences between IPv4 and IPv6
-
-        * Explain IPv6 address representation
-
-        * Identify IPv6 address types and scopes
-
-        * Explain IPv6 Auto Configuration with vulnerability
-
-        * Analyze ICMPv6 protocol and header structure
-
-        * Explain Neighbor discovery protocol (NDP)
-
-    * Analyze internetworking routing
-
-        * Discuss Routing Tables
-
-        * Dynamic Routing Protocols operation and vulnerabilities
-
-        * Compare Static routing vs. dynamic routing
-
-        * Understand First Hop Redundancy Protocols and their vulnerabilities
-
+- Explain OSI Layer 3 protocols, headers and technologies
+- Describe IP networking
+  - Explain IPv4 Addressing
+    - Describe Classful IPv4 addressing and subnetting
+    - Analyze IPv4 packet header
+    - Identify IPv4 address types and scopes
+    - Explain Fragmentation with its vulnerability
+    - Explain OS Fingerprinting with TTL
+    - Explain IPv4 Auto Configuration with vulnerability
+    - Analyze ICMPv4 protocol and header structure
+  - Explain IPv6 Addressing
+    - Describe IPv6 addressing and subnetting
+    - Analyze IPv6 packet header
+    - Describe key differences between IPv4 and IPv6
+    - Explain IPv6 address representation
+    - Identify IPv6 address types and scopes
+    - Explain IPv6 Auto Configuration with vulnerability
+    - Analyze ICMPv6 protocol and header structure
+    - Explain Neighbor discovery protocol (NDP)
+  - Analyze internetworking routing
+    - Discuss Routing Tables
+    - Dynamic Routing Protocols operation and vulnerabilities
+    - Compare Static routing vs. dynamic routing
+    - Understand First Hop Redundancy Protocols and their vulnerabilities
 
 
 The functions and protocols at Layer 3 (Network layer) of the OSI model are critically important in cybersecurity due to their role in facilitating end-to-end communication and routing of data across interconnected networks. At Layer 3, protocols such as IP (Internet Protocol) govern the logical addressing and routing of packets between different network segments or subnets. Understanding Layer 3 protocols is crucial for managing network traffic, enforcing access controls, and protecting against various cyber threats.
@@ -59,134 +35,78 @@ Furthermore, Layer 3 protocols enable the implementation of security measures su
 
 In summary, the functions and protocols at Layer 3 of the OSI model are essential for establishing logical communication paths, enforcing access controls, and implementing security measures in modern networks. By understanding and leveraging Layer 3 protocols effectively, cybersecurity professionals can design robust network architectures, mitigate cyber threats, and safeguard critical assets and information.
 
-
+---
 ## 2.1 Describe IP Networking
-
-Network Layer
+**Network Layer**
 
 Internetworking was developed because Local Area Networks (LAN) needed the ability to communicate with one another. ARPANet was the first network created to address this need in the 1960’s, this has evolved into the Internet Protocol (IP). The network layer of the OSI model is where this layer of internetworking is discussed and its parameters are defined. The protocol data unit at this layer is considered a packet and is the last structure generated before the data is encapsulated into a frame at the data-link layer. There are two different versions of IP, version 4 and version 6. The network layer is an extremely important layer in the OSI model that facilitates network to network communications and provides the following:
+- Addressing Schemes for Network (Logical Addressing)
+  - Each device on the network has a logical addresses associated with it. This address is independent of the hardware device and must be unique in an internetwork.
+- Routing
+  - The moving of data across a series of interconnected networks is the job of devices and software that exist at this layer. The network layer must handle incoming packets from various sources, determine their final destination, and send them to the appropriate interface and forwarding devices to be processed and routed once again.
+- Encapsulation
+  - Encapsulation of messages received from higher layers must be performed to be passed on to the data-link layer.
+- IP Fragmentation and Reassembly
+  - Due to constraints on bandwidth and other limiting factors, the network layer must be able to fragment packets that are too large and re-assemble the data in order at the destination device.
+- Error Handling and Diagnostics
+  - The network layer uses special helper protocols like ICMP and ARP that allow logically connected devices to exchange information about the status of the network or devices themselves.
 
-* Addressing Schemes for Network (Logical Addressing)
-
-    * Each device on the network has a logical addresses associated with it. This address is independent of the hardware device and must be unique in an internetwork.
-
-* Routing
-
-    * The moving of data across a series of interconnected networks is the job of devices and software that exist at this layer. The network layer must handle incoming packets from various sources, determine their final destination, and send them to the appropriate interface and forwarding devices to be processed and routed once again.
-
-* Encapsulation
-
-    * Encapsulation of messages received from higher layers must be performed to be passed on to the data-link layer.
-
-* IP Fragmentation and Reassembly
-
-    * Due to constraints on bandwidth and other limiting factors, the network layer must be able to fragment packets that are too large and re-assemble the data in order at the destination device.
-
-* Error Handling and Diagnostics
-
-    * The network layer uses special helper protocols like ICMP and ARP that allow logically connected devices to exchange information about the status of the network or devices themselves.
-
-
-
-Internet Protocol Versions
+**Internet Protocol Versions**
 
 The network layer deals in two version of IP and ICMP, version 4 and version 6.
+- IPv4
+  - Was the first working network layer protocol which has dominated the networking world since 1970s. At the time it was believed that 4.3 billion addresses would never be reached. In 1992 we started seeing the shortages take place and had to start developing methods of extending IPv4 until a permanent solution could be found. This is where and why subnetting, private ip addressing, and Network Address Translation protocol where developed and implemented.
+  - The most significant issue with IPv4 is the exhaustion of available IPv4 addresses. The limited address space (32 bits) results in the depletion of available IPv4 addresses, making it challenging to assign unique addresses to new devices joining the network.
+  - To assist in managing the eventual depletion of IPv4 address:
+    - Subnetting and Address Allocation:
+      - Efficiently allocate IPv4 address space through subnetting and address aggregation.
+      - Use Variable Length Subnet Masking (VLSM) and Classless Inter-Domain Routing (CIDR) to allocate IP addresses based on the actual requirements of each subnet, avoiding wastage of address space.
+    - RFC 1918 Private addresses:
+      - RFC 1918 defines three blocks of IPv4 address space reserved for private use:
+        - 10.0.0.0/8 (10.0.0.0 - 10.255.255.255)
+        - 172.16.0.0/12 (172.16.0.0 - 172.31.255.255)
+        - 192.168.0.0/16 (192.168.0.0 - 192.168.255.255)
+      - These address ranges are designated for use within private networks and are not globally routable on the public Internet.
+    - Network Address Translation (NAT):
+      - Implement NAT to conserve IPv4 addresses by allowing multiple devices within a private network to share a single public IP address.
+      - NAT translates private IP addresses to a single public IP address when communicating with devices outside the private network, reducing the number of globally routable IPv4 addresses required.
+- IPv6
+  - In 2011 IPv6 was released to use world wide. IPv6 was released to eventually replace IPv4 because of IPv4’s lack of address space. Along with IPv6’s release the packet design was simplified from the IPv4 15 sections header IPv6 holds only 8 section with less wasted fields.
+  - Transitioning to IPv6 is the most effective long-term solution to address IPv4 exhaustion. IPv6 offers a significantly larger address space, allowing for an almost infinite number of unique IP addresses.
+  - Organizations are encouraged to plan and implement IPv6 deployment strategies to gradually transition their networks and services to IPv6.
 
-* IPv4
-
-    * Was the first working network layer protocol which has dominated the networking world since 1970s. At the time it was believed that 4.3 billion addresses would never be reached. In 1992 we started seeing the shortages take place and had to start developing methods of extending IPv4 until a permanent solution could be found. This is where and why subnetting, private ip addressing, and Network Address Translation protocol where developed and implemented.
-
-    * The most significant issue with IPv4 is the exhaustion of available IPv4 addresses. The limited address space (32 bits) results in the depletion of available IPv4 addresses, making it challenging to assign unique addresses to new devices joining the network.
-
-    * To assist in managing the eventual depletion of IPv4 address:
-
-        * Subnetting and Address Allocation:
-
-Efficiently allocate IPv4 address space through subnetting and address aggregation.
-
-Use Variable Length Subnet Masking (VLSM) and Classless Inter-Domain Routing (CIDR) to allocate IP addresses based on the actual requirements of each subnet, avoiding wastage of address space.
-
-        * RFC 1918 Private addresses:
-
-            * RFC 1918 defines three blocks of IPv4 address space reserved for private use:
-
-                * 10.0.0.0/8 (10.0.0.0 - 10.255.255.255)
-
-                * 172.16.0.0/12 (172.16.0.0 - 172.31.255.255)
-
-                * 192.168.0.0/16 (192.168.0.0 - 192.168.255.255)
-
-            * These address ranges are designated for use within private networks and are not globally routable on the public Internet.
-
-        * Network Address Translation (NAT):
-
-            * Implement NAT to conserve IPv4 addresses by allowing multiple devices within a private network to share a single public IP address.
-
-            * NAT translates private IP addresses to a single public IP address when communicating with devices outside the private network, reducing the number of globally routable IPv4 addresses required.
-
-* IPv6
-
-    * In 2011 IPv6 was released to use world wide. IPv6 was released to eventually replace IPv4 because of IPv4’s lack of address space. Along with IPv6’s release the packet design was simplified from the IPv4 15 sections header IPv6 holds only 8 section with less wasted fields.
-
-    * Transitioning to IPv6 is the most effective long-term solution to address IPv4 exhaustion. IPv6 offers a significantly larger address space, allowing for an almost infinite number of unique IP addresses.
-
-    * Organizations are encouraged to plan and implement IPv6 deployment strategies to gradually transition their networks and services to IPv6.
+References:  
+https://en.wikipedia.org/wiki/ARPANET  
+https://en.wikipedia.org/wiki/Internet_Protocol_version_4  
+https://en.wikipedia.org/wiki/IPv6  
 
 
-
-References:
-
-https://en.wikipedia.org/wiki/ARPANET
-
-https://en.wikipedia.org/wiki/Internet_Protocol_version_4
-
-https://en.wikipedia.org/wiki/IPv6
-
-
+---
 ### 2.1.1 Explain IPv4 Addressing
-* IPv4 (Internet Protocol version 4) is the fourth version of the Internet Protocol and is widely used to identify and locate devices on a network. IPv4 addresses are 32 bits in length and are typically represented in dotted-decimal notation, where each of the four octets is separated by a period.
+- IPv4 (Internet Protocol version 4) is the fourth version of the Internet Protocol and is widely used to identify and locate devices on a network. IPv4 addresses are 32 bits in length and are typically represented in dotted-decimal notation, where each of the four octets is separated by a period.
+- 32-Bit Address: IPv4 addresses are 32 bits long, allowing for a total of 232 unique addresses. However, due to the rapid growth of the internet, the IPv4 address space became exhausted, leading to the development and adoption of IPv6.
+- Dotted-Decimal Notation: IPv4 addresses are commonly represented in dotted-decimal notation, where each of the four octets is expressed as a decimal number. For example, the address 192.168.0.1 is divided into four octets: 192, 168, 0, and 1.
+- Address Classes: IPv4 originally defined address classes A, B, C, D, and E, each with a different range of available addresses. However, classful addressing has largely been replaced by Classless Inter-Domain Routing (CIDR), which allows for more flexible allocation of address blocks.
+- IPv4 Address Types: There are several types of IPv4 addresses, including:
+  - Unicast: Identifies a single network interface.
+  - Broadcast: Sent to all devices on a network segment.
+  - Multicast: Sent to a specific group of devices.
+  - Anycast: Identifies the nearest of a group of devices.
+- Private and Public Addresses:
+  - Private IPv4 addresses are reserved for use within private networks and are not routable on the public internet.
+  - Common private address ranges include:
+    - 10.0.0.0 to 10.255.255.255
+    - 172.16.0.0 to 172.31.255.255
+    - 192.168.0.0 to 192.168.255.255
+  - Public IPv4 addresses are globally unique and routable on the internet.
+    - Public address are any IP address that is not already reserved.
 
-* 32-Bit Address: IPv4 addresses are 32 bits long, allowing for a total of 232 unique addresses. However, due to the rapid growth of the internet, the IPv4 address space became exhausted, leading to the development and adoption of IPv6.
-
-* Dotted-Decimal Notation: IPv4 addresses are commonly represented in dotted-decimal notation, where each of the four octets is expressed as a decimal number. For example, the address 192.168.0.1 is divided into four octets: 192, 168, 0, and 1.
-
-* Address Classes: IPv4 originally defined address classes A, B, C, D, and E, each with a different range of available addresses. However, classful addressing has largely been replaced by Classless Inter-Domain Routing (CIDR), which allows for more flexible allocation of address blocks.
-
-* IPv4 Address Types: There are several types of IPv4 addresses, including:
-
-    * Unicast: Identifies a single network interface.
-
-    * Broadcast: Sent to all devices on a network segment.
-
-    * Multicast: Sent to a specific group of devices.
-
-    * Anycast: Identifies the nearest of a group of devices.
-
-* Private and Public Addresses:
-
-    * Private IPv4 addresses are reserved for use within private networks and are not routable on the public internet.
-
-    * Common private address ranges include:
-
-        * 10.0.0.0 to 10.255.255.255
-
-        * 172.16.0.0 to 172.31.255.255
-
-        * 192.168.0.0 to 192.168.255.255
-
-    * Public IPv4 addresses are globally unique and routable on the internet.
-
-        * Public address are any IP address that is not already reserved.
-
-
-
-References:
-
-https://en.wikipedia.org/wiki/Classful_network
-
+References:  
+https://en.wikipedia.org/wiki/Classful_network  
 https://ipinfo.io/ips
 
 
+---
 #### 2.1.1.1 Describe Classful IPv4 addressing and subnetting
 * Classful IPv4 addressing and subnetting refer to the original addressing scheme defined in the early days of the Internet, where IP addresses were divided into predefined classes. Classful addressing has largely been replaced by Classless Inter-Domain Routing (CIDR), which offers more flexibility in address allocation. However, understanding classful addressing is fundamental to grasping the evolution of IP addressing.
 
