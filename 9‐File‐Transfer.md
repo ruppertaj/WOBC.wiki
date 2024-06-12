@@ -1,102 +1,51 @@
-9.0 Outcome
+# 9.0 Outcome
 During this section students will recognize the downfalls of common data transfer techniques through cooperative hands on demonstrations and group discussion. Students will recall concepts from earlier sections and construct methods of secure transfer while performing analysis of the differences. Students will apply their newly acquired skills during several different activities. Evaluation will be performed on the student’s ability to research and modify techniques applicable to particular situations.
 
-Describe standard methods of transferring files
-
-Conduct file transfers with FTP
-
-Compare Active vs Passive FTP
-
-Conduct file transfers with SCP
-
-Conduct file transfers through an SSH Tunnel
-
-Conduct uncommon methods of file transfers
-
-Conduct file transfers with netcat
-
-Conduct file transfers with netcat relays
-
-Conduct file transfers with /dev/tcp
-
-Understand packing and encoding
-
-Perform HEX encoding and decoding
-
-Perform BASE64 encoding and decoding
-
-Conduct file transfers with BASE64
+- Describe standard methods of transferring files
+  - Conduct file transfers with FTP
+  - Compare Active vs Passive FTP
+  - Conduct file transfers with SCP
+  - Conduct file transfers through an SSH Tunnel
+- Conduct uncommon methods of file transfers
+  - Conduct file transfers with netcat
+  - Conduct file transfers with netcat relays
+  - Conduct file transfers with /dev/tcp
+- Understand packing and encoding
+  - Perform HEX encoding and decoding
+  - Perform BASE64 encoding and decoding
+  - Conduct file transfers with BASE64
 
 
-
-References:
-
-
-
-Instructor Note:
-Instructor Notes
-
-
-
-9.1 Describe standard methods of transferring files
+---
+## 9.1 Describe standard methods of transferring files
 As a defender or an attacker it is extremely important to understand multiple methods of data transfer. File transfer is the focus of the discussion for this portion of the section.
 
-
-
-References:
-
-
-
-Instructor Note:
-Instructor Notes
-
-
-
-9.1.1 TFTP
+---
+### 9.1.1 TFTP
 Trivial File Transfer Protocol is a simple protocol for file transfer. It’s extremely small, unsecure, and very simple communication. Developed in the 1970s and commonly used to transfer files between network devices; especially those that lack sufficient memory or disk space. This protocol is still used today in some consumer and commercial routers.
 
-published in [RFC 1350 Rev2](https://tools.ietf.org/html/rfc1350)
-
-uses UDP port 69
-
-Unsecure - no authentication or encryption
-
-no terminal communication or directory services
-
-useful for booting disk-less nodes in LAN’s supporting technologies such as BOOTP for example. (BOOTP assigns the client IP address and tells where to find the TFP server, TFTP serves up the boot image to the client)
+- published in [RFC 1350 Rev2](https://tools.ietf.org/html/rfc1350)
+- uses UDP port 69
+- Unsecure - no authentication or encryption
+- no terminal communication or directory services
+- useful for booting disk-less nodes in LAN’s supporting technologies such as BOOTP for example. (BOOTP assigns the client IP address and tells where to find the TFP server, TFTP serves up the boot image to the client)
 
 
-
-References:
-
-
-
-Instructor Note:
-Instructor Notes
-
-
-
-9.1.2 FTP
+---
+### 9.1.2 FTP
 File Transfer Protocol is a standard network protocol that is used for file transfer using the client-server architecture model.
 
-originally published in RFC 114 in 1971, it was last revised in 1985 with the publication of [RFC 959](https://tools.ietf.org/html/rfc959)
-
-uses TCP port 21 for control and port 20 for data connections
-
-unsecure - passes authentication (username and password) and all communication in clear text
-
-can be configured for Anonymous login
-
-has directory services and terminal communication
-
-FTP has two modes of operation:
-
-Active
-
-Passive
+- originally published in RFC 114 in 1971, it was last revised in 1985 with the publication of [RFC 959](https://tools.ietf.org/html/rfc959)
+- uses TCP port 21 for control and port 20 for data connections
+- unsecure - passes authentication (username and password) and all communication in clear text
+- can be configured for Anonymous login
+- has directory services and terminal communication
+- FTP has two modes of operation:
+  - Active
+  - Passive
 
 
-
+```
 User Command
 
 System Command
@@ -156,17 +105,11 @@ mkdir
 MKD
 
 Creates a new directory on the remote FTP server.
-
-References:
-
+```
 
 
-Instructor Note:
-Instructor Notes
-
-
-
-9.1.2.1 Active
+---
+#### 9.1.2.1 Active
 In active FTP, the FTP client initiates the control but the server initiates the data connections. After establishing the control connection (typically on port 21), the client sends a PORT command over the control connection to the server, specifying which port it will listen on for incoming data connections. The server then initiates a data connection to the client’s specified port to transfer files.
 
 A client initiates a connection with a server on port 21 from the client’s ephemeral high port. The three way handshake is completed and the client listens on its ephemeral high port + 1, the client sends the port N+1 command to the server on port 21 (control port). Ex: if the command to the server is from ephemeral port 1026, it would listen on port 1027. Once that is done, the server initiates a connection to the client’s ephemeral high (1027) from the server’s data port (20) and the data is transferred.
@@ -175,41 +118,30 @@ Its important to note that for Active FTP to work, both client and server must b
 
 [ftp active pcap](https://www.cloudshark.org/captures/abdc8742488f)
 
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/a57293fa-b61b-4995-9ee3-49792757bf3f)  
 Example 1: Active FTP
-ftp_active
-
-Active FTP Diagram Walkthrough
-
-The client’s command port contacts the server’s command port and sends a command for the client’s ephemeral high port + 1
-
-The FTP server responds to the client with an ACK to the client’s command port
-
-The FTP server initiates initiates a connection from its data port 21 to the client’s specified data port (ephemeral high + 1)
-
-The FTP client sends an ACK back to the server’s data port 20 from the client’s ephemeral high data port. This also leads to issues when using ftp through an SSH tunnel which will be discussed later.
 
 
+**Active FTP Diagram Walkthrough**
+
+1. The client’s command port contacts the server’s command port and sends a command for the client’s ephemeral high port + 1
+2. The FTP server responds to the client with an ACK to the client’s command port
+3. The FTP server initiates initiates a connection from its data port 21 to the client’s specified data port (ephemeral high + 1)
+4. The FTP client sends an ACK back to the server’s data port 20 from the client’s ephemeral high data port. This also leads to issues when using ftp through an SSH tunnel which will be discussed later.
 
 Problem posed by Active FTP:
-
-Active FTP can encounter issues with firewalls and NAT (Network Address Translation) devices because the server initiates the data connection back to the client. Firewalls may block incoming connections, causing problems with data transfer.
-
-In active FTP, the client must have a range of ports available for incoming data connections. The client’s firewall must also allow traffic on these ports.
+- Active FTP can encounter issues with firewalls and NAT (Network Address Translation) devices because the server initiates the data connection back to the client. Firewalls may block incoming connections, causing problems with data transfer.
+- In active FTP, the client must have a range of ports available for incoming data connections. The client’s firewall must also allow traffic on these ports.
 
 
 
-Using ftp to connect to a remote host
+- Using ftp to connect to a remote host
+  - From bob-host we use ftp 10.0.0.104 to connect to james-host by it’s ip 10.0.0.104.
+  - We authenticate with either anonymous, james, or any other account on the system.
+    - Using anonymous we will be able to see the contents of the ftp-root folder.
+    - Using james we will be able to see any files in james’s home drive.
 
-From bob-host we use ftp 10.0.0.104 to connect to james-host by it’s ip 10.0.0.104.
-
-We authenticate with either anonymous, james, or any other account on the system.
-
-Using anonymous we will be able to see the contents of the ftp-root folder.
-
-Using james we will be able to see any files in james’s home drive.
-
-
-
+```
 bob@bob-host:~$ ftp 10.0.0.104
 Connected to 10.0.0.104.
 220 ProFTPD Server (Debian) [::ffff:10.0.0.104]
@@ -234,8 +166,9 @@ ftp> ls
 -rw-r--r--   1 ftp      ftp           170 Aug 30  2021 welcome.msg
 226 Transfer complete
 ftp>
+```
 
-
+```
 bob@bob-host:~$ ftp 10.0.0.104
 Connected to 10.0.0.104.
 220 ProFTPD Server (Debian) [::ffff:10.0.0.104]
@@ -250,38 +183,26 @@ ftp> ls
 150 Opening ASCII mode data connection for file list
 226 Transfer complete
 ftp>
+```
 
-
-References:
-
+References:  
 https://www.jscape.com/blog/bid/80512/active-v-s-passive-ftp-simplified
 
 
-
-Instructor Note:
-Instructor Notes
-
-
-
-9.1.2.2 Passive
+---
+#### 9.1.2.2 Passive
 In passive FTP, the client initiates both control and data connections. After establishing the control connection, the client sends a passive (PASV) command to the server. The server responds with an IP address and port number, which the client then uses to establish a data connection to the server for file transfer.
 
 Passive FTP sidesteps the issue of Active mode by reversing the conversation. The client initiates both the command and data connections. As long as the client can reach the server communication can occur.
 
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/f4daa57f-1df8-4cb5-a852-14260100e88a)  
 Example 2: Passive FTP
-ftp_passive
 
-Passive FTP Diagram Walkthrough
-
-The client’s command port (1029) contacts the server’s command port (20) and sends the PASV command.
-
-The FTP server responds to the client with an ACK to the client’s ephemeral high command port (1029) letting the client know the server’s listening data port (2020).
-
-The FTP client initiates the data connection from its ephemeral high port (1030) to the FTP server’s listening data port (2020)
-
-The FTP server sends an ACK back to the client’s ephemeral high data port (1030)
-
-
+**Passive FTP Diagram Walkthrough**
+1. The client’s command port (1029) contacts the server’s command port (20) and sends the PASV command.
+2. The FTP server responds to the client with an ACK to the client’s ephemeral high command port (1029) letting the client know the server’s listening data port (2020).
+3. The FTP client initiates the data connection from its ephemeral high port (1030) to the FTP server’s listening data port (2020)
+4. The FTP server sends an ACK back to the client’s ephemeral high data port (1030)
 
 Security Concerns with Passive FTP:
 
@@ -289,24 +210,15 @@ While Passive mode resolves issues with the use of stateful firewalls on the cli
 
 Keep in mind that without the added security of SSL, both Active and Passive FTP are insecure.
 
+- Using wget to pull files from a remote host.
+  - From blue-internet-host we connect to bob-host to create a Dynamic tunnel so we can use the proxychains tool.
+  - From blue-internet-host we use proxychains wget -r ftp://10.0.0.104/ to connect to james-host at 10.0.0.104 via our proxy bob-host.
+  - Here you can see the wget automatically uses anonymous to log in.
+  - You will also see that wget automatically switches to passive mode.
+  - If using the -r recursive download option, then all files will be downloaded and placed into a folder.
+  - Since we ran this from the blue-internet-host, the files will be downloaded to the blue-internet-host.
 
-
-Using wget to pull files from a remote host.
-
-From blue-internet-host we connect to bob-host to create a Dynamic tunnel so we can use the proxychains tool.
-
-From blue-internet-host we use proxychains wget -r ftp://10.0.0.104/ to connect to james-host at 10.0.0.104 via our proxy bob-host.
-
-Here you can see the wget automatically uses anonymous to log in.
-
-You will also see that wget automatically switches to passive mode.
-
-If using the -r recursive download option, then all files will be downloaded and placed into a folder.
-
-Since we ran this from the blue-internet-host, the files will be downloaded to the blue-internet-host.
-
-
-
+```
 student@blue-internet-host:~$ proxychains wget -r ftp://10.0.0.104
 ProxyChains-3.1 (http://proxychains.sf.net)
 --2024-05-03 15:09:01--  ftp://10.0.0.104/
@@ -361,28 +273,19 @@ FINISHED --2024-05-03 15:09:01--
 Total wall clock time: 0.03s
 Downloaded: 3 files, 8.4K in 0s (23.5 MB/s)
 student@blue-internet-host-student-25:~$
+```
 
+- Using ftp to pull files from a remote host.
+  - From blue-internet-host we connect to bob-host to create a Dynamic tunnel so we can use the proxychains tool.
+  - From blue-internet-host we use proxychains ftp 10.0.0.104 to connect to james-host at 10.0.0.104 via our proxy bob-host.
+  - We authenticate with either anonymous, james, or any other account on the system.
+    - Using anonymous we will be able to see the contents of the ftp-root folder.
+    - Using james we will be able to see any files in james’s home drive.
+  - Since we are connecting to james-host through bob-host as our proxy, james-host will not be able to connect back to our blue-internet-host to establish a data channel.
+  - We will use the passive command to manually switch to passive mode.
+  - This will enable the blue-internet-host to create any data channels to download files using the get command.
 
-Using ftp to pull files from a remote host.
-
-From blue-internet-host we connect to bob-host to create a Dynamic tunnel so we can use the proxychains tool.
-
-From blue-internet-host we use proxychains ftp 10.0.0.104 to connect to james-host at 10.0.0.104 via our proxy bob-host.
-
-We authenticate with either anonymous, james, or any other account on the system.
-
-Using anonymous we will be able to see the contents of the ftp-root folder.
-
-Using james we will be able to see any files in james’s home drive.
-
-Since we are connecting to james-host through bob-host as our proxy, james-host will not be able to connect back to our blue-internet-host to establish a data channel.
-
-We will use the passive command to manually switch to passive mode.
-
-This will enable the blue-internet-host to create any data channels to download files using the get command.
-
-
-
+```
 student@blue-internet-host:~$ proxychains ftp 10.0.0.104
 ProxyChains-3.1 (http://proxychains.sf.net)
 |S-chain|-<>-127.0.0.1:9050-<><>-10.0.0.104:21-<><>-OK
@@ -412,8 +315,9 @@ ftp> ls
 -rw-r--r--   1 ftp      ftp           170 Aug 30  2021 welcome.msg
 226 Transfer complete
 ftp>
+```
 
-
+```
 student@blue-internet-host:~$ proxychains ftp 10.0.0.104
 ProxyChains-3.1 (http://proxychains.sf.net)
 |S-chain|-<>-127.0.0.1:9050-<><>-10.0.0.104:21-<><>-OK
@@ -436,301 +340,225 @@ ftp> ls
 150 Opening ASCII mode data connection for file list
 226 Transfer complete
 ftp>
+```
+
+References:  
+https://securitywing.com/active-vs-passive-ftp-mode/  
+https://sansorg.egnyte.com/dl/jjxasNrrBp/?  
 
 
-References:
-
-https://securitywing.com/active-vs-passive-ftp-mode/
-
-https://sansorg.egnyte.com/dl/jjxasNrrBp/?
-
-
-
-Instructor Note:
-Instructor Notes
-
-
-
-9.1.3 FTPS
+---
+### 9.1.3 FTPS
 File Transfer Protocol Secure is an extension of the FTP protocol and adds support for TLS and formerly, SSL protocols.
+- Identified in [RFC 2228](https://datatracker.ietf.org/doc/html/rfc2228) published in October 1997 and specified in [RFC 4217](https://datatracker.ietf.org/doc/html/rfc4217) published in October 2005.
+- should NOT be confused with traditional FTP tunneled over SSH or SFTP, a completely separate protocol.
+- uses SSL/TLS for encryption
+- FTPS supports various authentication methods, including username/password authentication and client certificates. This allows clients and servers to verify each other’s identities before establishing a secure connection.
+- Has interactive terminal access
+- Still requires multiple open ports for multiple connections
+- Operating Modes:
+  - Explicit FTPS: In this mode, the client connects to the server’s control port (usually port 21) initially, and then negotiates the use of TLS/SSL encryption before proceeding with file transfers.
+    - In explicit mode, the client connects to the server’s control port (usually port 21) initially, just like in traditional FTP.
+    - The client then issues a command (usually the AUTH command) to request a secure connection using TLS/SSL encryption.
+    - After receiving the client’s request, the server negotiates the use of TLS/SSL encryption for the control channel.
+    - Once the secure control connection is established, the client and server can negotiate the use of TLS/SSL encryption for the data channel as needed.
+    - Explicit FTPS provides more flexibility and control over the secure connection setup, allowing clients and servers to negotiate encryption parameters and authentication methods.
+    - However, explicit mode requires additional steps to initiate the secure connection, which may require more configuration and management compared to implicit mode.
+  - Implicit FTPS: Implicit mode assumes encryption at all times and uses TCP port 990 for control and TCP port 989 for data with encryption happening on both channels.
+    - In implicit mode, the entire session is encrypted from the outset.
+    - The client connects to a dedicated secure port on the server (usually port 990) without explicitly negotiating the use of TLS/SSL encryption.
+    - The server expects the client to initiate the connection using TLS/SSL immediately upon connecting to the secure port.
+    - All communication between the client and server, including both control and data channels, is encrypted by default.
+    - Implicit FTPS is considered easier to configure and use because the secure connection is established automatically when the client connects to the designated secure port.
+    - However, implicit mode is less common than explicit mode and may not be supported by all FTPS servers.
 
-Identified in [RFC 2228](https://datatracker.ietf.org/doc/html/rfc2228) published in October 1997 and specified in [RFC 4217](https://datatracker.ietf.org/doc/html/rfc4217) published in October 2005.
-
-should NOT be confused with traditional FTP tunneled over SSH or SFTP, a completely separate protocol.
-
-uses SSL/TLS for encryption
-
-FTPS supports various authentication methods, including username/password authentication and client certificates. This allows clients and servers to verify each other’s identities before establishing a secure connection.
-
-Has interactive terminal access
-
-Still requires multiple open ports for multiple connections
-
-Operating Modes:
-
-Explicit FTPS: In this mode, the client connects to the server’s control port (usually port 21) initially, and then negotiates the use of TLS/SSL encryption before proceeding with file transfers.
-
-In explicit mode, the client connects to the server’s control port (usually port 21) initially, just like in traditional FTP.
-
-The client then issues a command (usually the AUTH command) to request a secure connection using TLS/SSL encryption.
-
-After receiving the client’s request, the server negotiates the use of TLS/SSL encryption for the control channel.
-
-Once the secure control connection is established, the client and server can negotiate the use of TLS/SSL encryption for the data channel as needed.
-
-Explicit FTPS provides more flexibility and control over the secure connection setup, allowing clients and servers to negotiate encryption parameters and authentication methods.
-
-However, explicit mode requires additional steps to initiate the secure connection, which may require more configuration and management compared to implicit mode.
-
-Implicit FTPS: Implicit mode assumes encryption at all times and uses TCP port 990 for control and TCP port 989 for data with encryption happening on both channels.
-
-In implicit mode, the entire session is encrypted from the outset.
-
-The client connects to a dedicated secure port on the server (usually port 990) without explicitly negotiating the use of TLS/SSL encryption.
-
-The server expects the client to initiate the connection using TLS/SSL immediately upon connecting to the secure port.
-
-All communication between the client and server, including both control and data channels, is encrypted by default.
-
-Implicit FTPS is considered easier to configure and use because the secure connection is established automatically when the client connects to the designated secure port.
-
-However, implicit mode is less common than explicit mode and may not be supported by all FTPS servers.
+References:  
+https://en.wikipedia.org/wiki/FTPS  
+https://www.goanywhere.com/blog/2016/11/23/sftp-vs-ftps-the-key-differences  
 
 
-
-References:
-
-https://en.wikipedia.org/wiki/FTPS
-
-https://www.goanywhere.com/blog/2016/11/23/sftp-vs-ftps-the-key-differences
-
-
-
-Instructor Note:
-Instructor Notes
-
-
-
-9.1.4 SFTP
+---
+### 9.1.4 SFTP
 SSH File Transfer Protocol is a network protocol that provides file access, transfer, and management over any reliable data stream. Created by the IETF as an extension of SSH v2.0. It is its own unique protocol and is NOT an extension of FTP. Its advantage over SCP is that it has a higher range of features, such as resuming interrupted transfers, directory listings, and remote file removal. SCP is simpler and faster however.
-
-published in [RFC 4251](https://datatracker.ietf.org/doc/html/rfc4251), [RFC 4253](https://datatracker.ietf.org/doc/html/rfc4253), and [RFC 4254](https://datatracker.ietf.org/doc/html/rfc4254)
-
-should NOT be confused with traditional FTP tunneled over SSH.
-
-also should NOT be confused with Simple File Transfer Protocol
-
-uses TCP port 22
-
-secure - uses symmetric and assymetric encryption
-
-authentication through username/password or via SSH key
-
-has interactive terminal access
+- published in [RFC 4251](https://datatracker.ietf.org/doc/html/rfc4251), [RFC 4253](https://datatracker.ietf.org/doc/html/rfc4253), and [RFC 4254](https://datatracker.ietf.org/doc/html/rfc4254)
+- should NOT be confused with traditional FTP tunneled over SSH.
+- also should NOT be confused with Simple File Transfer Protocol
+- uses TCP port 22
+- secure - uses symmetric and assymetric encryption
+- authentication through username/password or via SSH key
+- has interactive terminal access
 
 
-
-FTP over SSH
+**FTP over SSH**
 
 FTP over SSH is not SFTP; it is simply tunneling a normal FTP session over an SSH connection.
 
-The issue is that the only channel to be encrypted in SSH is the initial control channel, the data channel is an entirely new network connection established by the server which does not afford any confidentiality or integrity for the data. This will be explored in the SSH activities later and will become more apparent after the SSH discussion. For now, secure alternatives such as SCP and SSH File Transfer Protocol will be emphasized.
+> The issue is that the only channel to be encrypted in SSH is the initial control channel, the data channel is an entirely new network connection established by the server which does not afford any confidentiality or integrity for the data. This will be explored in the SSH activities later and will become more apparent after the SSH discussion. For now, secure alternatives such as SCP and SSH File Transfer Protocol will be emphasized.
 
 This can still be accomplished in the method described here:
 
 https://nurdletech.com/linux-notes/ftp/ssh.html
 
 
-
-References:
-
-
-
-Instructor Note:
-Instructor Notes
-
-
-
-9.1.5 SCP
+---
+### 9.1.5 SCP
 Secure Copy Protocol uses the same authentication and encryption mechanisms as SSH and therefore offers confidentiality, integrity, and authenticity. It allows the transfer of files from a local to remote host, a remote to local host, or from two remote hosts using your host as an intermediary.
-
-TCP Transport (TCP port 22)
-
-Uses symmetric and asymmetric encryption
-
-Authentication through sign in (username and password) or with SSH key
-
-Non-Interactive
+- TCP Transport (TCP port 22)
+- Uses symmetric and asymmetric encryption
+- Authentication through sign in (username and password) or with SSH key
+- Non-Interactive
 
 
-
-References:
-
-
-
-Instructor Note:
-Instructor Notes
-
-
-
-9.1.5.1 Benefits of SCP
+---
+#### 9.1.5.1 Benefits of SCP
 SCP (Secure Copy Protocol) stands out for its robust security features, utilizing SSH for encryption, authentication, and data integrity verification during file transfers, ensuring that sensitive data remains protected from unauthorized access and tampering. Its platform independence, ease of use, and efficiency make it a popular choice for securely transferring files between systems, while its compatibility with various SSH implementations and automatability further enhance its versatility for a wide range of use cases, from system administration tasks to automated backup solutions.
 
-It’s encrypted.
-
-It only uses a single port.
-
-Authenticity is provided as well through the fingerprint.
-
-Upon first login to a new device, the user will be prompted to verify the fingerprint information.
-
-Additionally, if the fingerprint information changes, the user will be provided an error and be instructed to removed the old fingerprint information only if the changes were indeed intentional.
-
-this can be helpful to identify traffic redirection or man-in-the-middle attempts.
+- It’s encrypted.
+- It only uses a single port.
+- Authenticity is provided as well through the fingerprint.
+  - Upon first login to a new device, the user will be prompted to verify the fingerprint information.
+  - Additionally, if the fingerprint information changes, the user will be provided an error and be instructed to removed the old fingerprint information only if the changes were indeed intentional.
+  - this can be helpful to identify traffic redirection or man-in-the-middle attempts.
 
 
 
 Use the following switches in conjunction with the syntax below to display more information:
-
--v - verbose mode
--p - provides estimated time and connection speed
--P - port – Specifies the port to connect to on the remote host. Note that this option is written with a capital ‘P’.
--C - enable compression
--l - limit bandwidth (counted in bits, ex: 100KB/s (100*8), specify the parameter as 800)
--r - recursively copy an entire directory
--3 - copies between two remote hosts are transferred through the localhost.  Without this option the data is copied directly between the two remote hosts.  Note that this option disables the progress meter.
-
-
-References:
+```
+`-v` - verbose mode
+`-p` - provides estimated time and connection speed
+`-P` - port – Specifies the port to connect to on the remote host. Note that this option is written with a capital ‘P’.
+`-C` - enable compression
+`-l` - limit bandwidth (counted in bits, ex: 100KB/s (100*8), specify the parameter as 800)
+`-r` - recursively copy an entire directory
+`-3` - copies between two remote hosts are transferred through the localhost.  Without this option the data is copied directly between the two remote hosts.  Note that this option disables the progress meter.
+```
 
 
-
-Instructor Note:
-Instructor Notes
-
-
-
-9.1.5.2 Demonstration of SCP
+---
+#### 9.1.5.2 Demonstration of SCP
 SCP is used to copy file to/from remote systems. In doing so you have the following 3 options:
+1. Copy from remote system to your local system.
+2. Copy from your local system to a remote system.
+3. Copy from remote system to another remote system.
 
-Copy from remote system to your local system.
-
-Copy from your local system to a remote system.
-
-Copy from remote system to another remote system.
-
-
-
-Demonstration of file transfer from a remote host to a local host:
+**Demonstration of file transfer from a remote host to a local host:**
 
 Create a file called "secretstuff.txt" in the /home/student directory on BLUE_HOST-1. This file will later be transfered to the Internet Host:
-
+```
 $ echo "this is a secret" > secretstuff.txt
+```
 Execute the scp command on the Internet Host and copy the newly created file from the remote host’s (BLUE_HOST-1) home directory to the local host’s (INTERNET-HOST) current directory.
-
+```
 $ scp student@172.16.82.106:/home/student/secretstuff.txt /home/student
+```
+```
 ~ can be used to indicate home directory
 . can be used to indicate current directory
 /home/student is the default login path and is not required if that is the location of the file
-
+```
 
 In the example below a file is being transferred from the home directory of 172.16.82.106 (/home/student/ has been omitted since it is the default location upon login) and placed in the current working directory (indicated by the ".") of the machine executing the command.
-
+```
 $ scp student@172.16.82.106:secretstuff.txt .
-
+```
 
 The ~ can also be used to indicate the home directory. In this example, SCP is use to copy a file called secretstuff.txt from the home directory of student on 172.16.82.106 and placed in the home directory of the machine running the command.
-
+```
 $ scp student@172.16.82.106:~/secretstuff.txt ~
+```
 
-
-Demonstration of file transfer from a local host to a remote host:
+**Demonstration of file transfer from a local host to a remote host:**
 
 Remove previous file from BH1:
-
+```
 $ rm secretstuff.txt
+```
 Copy the file secretstuff.txt from a local host(INTERNET-HOST) to a remote host(BLUE_HOST-1)
-
+```
 $ scp secretstuff.txt student@172.16.82.106:/home/student
+```
 Again, /home/sudent is implied as its the student’s home directory so it can also be written as this:
-
+```
 $ scp secretstuff.txt student@172.16.82.106:
+```
 
-
-Demonstration of 3rd party file transfer from a remote host to another remote host:
+**Demonstration of 3rd party file transfer from a remote host to another remote host:**
 
 Copy the file secretstuff.txt from a remote host(BLUE_HOST-1) to another remote host(BLUE_HOST-3)
-
+```
 $ scp -3 student@172.16.82.106:/home/student/secretstuff.txt student@172.16.82.112:/home/student
-
+```
 
 When running this command the output may appear confusing because the system is requesting 2 passwords (see below). To complete the file transfer, enter the passwords in the order they are requested. Additionally, if this is the 1st time you are connecting, you may have to enter a "yes" response to the ECDSA key prompt before entering the two passwords.
 
 Figure 1: Final Image
 
-scp3
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/a8a245ae-a2fa-49fc-9933-34477a06e1e0)
 
 
 
 The passwords would be input as follows:
-
+```
 <password for student@172.16.82.112> <ENTER> <password for student@172.16.82.106> <ENTER>
+```
 If this is the first ssh connection to this device, the following prompt may be displayed:
-
+```
 The authenticity of host 'localhost (127.0.0.1)' can't be established.
 ECDSA key fingerprint is SHA256:i6VHMh9goTrL6rEls9cQoDamukr7bPrUieCsrpQin0c.
 Are you sure you want to continue connecting (yes/no)?
+```
 If so, the input would be as follows:
-
+```
 <yes> <ENTER> <password for student@172.16.82.112> <ENTER> <password for student@172.16.82.106> <ENTER>
+```
 
-
-Demonstration of file transfer from a remote host using an alternate ssh port to a local host:
+**Demonstration of file transfer from a remote host using an alternate ssh port to a local host:**
 
 Remove previous file from IH:
-
+```
 $ rm secretstuff.txt
+```
 Copy the file secretstuff.txt from a remote host(BLUE_HOST-1) requiring connection on alternate SSH port 1111 (using -P to specify the port) to the local host(INTERNET-HOST)
-
+```
 $ scp -P 1111 student@172.16.82.106:secretstuff.txt ~
 
 Note: -P (upper case) is used for scp while -p (lower case) is used to specify an alternate port with SSH.
+```
 
-
-Demonstration of file transfer from a local host to a remote host using an alternate ssh port:
+**Demonstration of file transfer from a local host to a remote host using an alternate ssh port:**
 
 Remove previous file from BH1:
-
+```
 $ rm secretstuff.txt
+```
 Copy the file stuff.txt from a local host(INTERNET-HOST) to a remote host(BLUE_HOST-1) at IP 172.16.82.106 using the -P (uppercase P) to specify port 1111 as the alternate SSH port.
-
+```
 $ scp -P 1111 secretstuff.txt student@172.16.82.106:
+```
 
-
-Demonstration of file transfer from a remote host to a local host using a tunnel:
+**Demonstration of file transfer from a remote host to a local host using a tunnel:**
 
 First set up a tunnel. SSH from IH to BH1 at IP 172.16.82.106 and create a local port forward on the internet host that will forward traffic through the existing connection to the localhost port 22 of BH1.
-
+```
 $ ssh student@172.16.82.106 -L 1111:localhost:22 -NT
 
 Note:  If 172.16.82.106 required alternate port 7777 to log in, a -p (lowercase p) would be used in the login portion of the syntax.
 
 $ ssh student@172.16.82.106 -p 7777 -L 1111:localhost:22 -NT
-
+```
 
 Next, copy the file secretstuff.txt from BH1 via the IH’s local port forward on port 1111 (specified with the -P) to the IH’s current directory. This is especially useful when a Firewall prevents a direct ssh connection, but allows for the establishment of a remote tunnel.
-
+```
 $ scp -P 1111 student@localhost:secretstuff.txt .
-
+```
 
 This can also be done in reverse. In the example below, the file secretstuff.txt is transferred to the home directory (indicated by the ~) of BH1 via the established local port forward on IH port 1111 (indicated by the -P).
-
+```
 $ scp secretstuff.txt student@localhost:~ -P 1111
-Notes regarding SCP through a local port forward
-
-the -P switch can be placed before or after the file locations.
-
-even though SCP is being executed on our localhost port 1111, the port forward in that port connect directly to 172.16.82.106 and therefore the credentials used when prompted would be those of student@172.16.82.106.
+```
+- Notes regarding SCP through a local port forward
+  - the `-P` switch can be placed before or after the file locations.
+  - even though SCP is being executed on our localhost port 1111, the port forward in that port connect directly to 172.16.82.106 and therefore the credentials used when prompted would be those of student@172.16.82.106.
 
 
 
