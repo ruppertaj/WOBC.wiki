@@ -568,61 +568,34 @@ Port forwarding
 
 Port forwarding is a mechanism in SSH that allows the tunneling of an application port from a client machine to a server. This can also be done in the reverse order. SSH port forwarding is often used to add encryption to legacy applications, provide access to internal network service, and to bypass firewall restrictions. Though port forwarding has legitimate uses, it can also be abused by attackers if not monitored, incorrectly configured, or if poor key management policies are in place. Attackers can use port forwarding through tunnels as a means of data ex-filtration and to hide their tracks by bouncing off several random devices through encrypted tunnels. Akamai has documented the use of IoT devices that are used for this very purpose.
 
-Syntax - SSH port forwarding is broken up into 4 distinct parts.
-
-The ssh command. The command must come first so the system can then expect what comes after.
-
-The ssh authentication - this must come after the ssh command, but can come before or after the socket creation.
-
-This is the vital piece of the ssh port forwarding.
-
-Authentication to the remote host is what authorizes the connection and the port forward.
-
-The typical syntax is username@ip_address.
-
-If the username is not specified then the current logged in username is assumed.
-
-The -p can be used to specify an alternate port to be used. When used, it can be specified immediatly before or immediatly after the ssh authentication.
-
-The socket creation - this must come after the ssh command, but can come before or after the ssh authentication.
-
-This part is vital is the creation of the listener port mapped to the target IP and port.
-
-Consists of 2 main parts.
-
-The first is the -L or -R. The -L for Local-port-forwarding or the -R for Remote-port-forwarding.
-
-The -L is used when we want to create the listener port on the client (local system) mapped to a target IP and port via the server.
-
-The -R is used when we want to create the listener port on a server (remote system) mapped to a target IP and port via the client (local system).
-
-The second is the bind of the listener IP and port to the target IP and port. <listener ip>:<listener bind port>:<target ip>:<target port>.
-
-<listener ip> - This is optional. If not specified then 127.0.0.1 is assumed. 0.0.0.0 or any other configured IP on the system can be specified. When using 0.0.0.0, this will make the listening port a gateway forwarding port. This means the port can be targeted like a service port by any remote system. Gateway forwarding must be enabled in the /etc/ssh/sshd_config file to make the listening port a gateway forwarding port.
-
-<listener bind port> - This is mandatory. A port (typically above 1023) is specified as the listener port for this connection.
-
-<target ip> - This is mandatory. The IP address of the target that is accessible from the pivot.
-
-<target port> - This is mandatory. The port on the target that is accessible from the pivot.
-
-Optionally we can create a Dynamic tunnel using -D.
-
-The -D creates a port on the client (local system) and sets up a SOCKS4 proxy tunnel where the target ip:port can be specified dynamically via the server (remote system).
-
-The port created can be any ephemeral port but typically we use port 9050 which is used with The Onion Router ([TOR](https://www.torproject.org/)).
-
-The options. These are not required but can be used.
-
-N - Do not execute a remote command. This is useful for just forwarding ports. This is typically used in conjunction with the T option.
-
-T - Disable pseudo-terminal allocation. This will prevent the creation of a remote shell. This is typically used in conjunction with the N option.
-
-X - Allows for X11 forwarding. Typically used with typical ssh remote connections. Not typically used with ssh port forwarding.
-
-v - Verbose mode. Causes ssh to print debugging messages about its progress. Can be used to troubleshoot an ssh connection. Not used for any typical remote ssh connection or ssh port forward.
-
-f - Requests ssh to go to background just before command execution. When used the ssh will request the authenticating password then background. This is not to be confused with the & used with typical process backgrounding.
+- Syntax - SSH port forwarding is broken up into 4 distinct parts.
+  - The `ssh` command. The command must come first so the system can then expect what comes after.
+  - The ssh authentication - this must come after the `ssh` command, but can come before or after the socket creation.
+    - This is the vital piece of the ssh port forwarding.
+    - Authentication to the remote host is what authorizes the connection and the port forward.
+    - The typical syntax is `username@ip_address`.
+    - If the username is not specified then the current logged in username is assumed.
+    - The `-p` can be used to specify an alternate port to be used. When used, it can be specified immediately before or immediately after the ssh authentication.
+  - The socket creation - this must come after the `ssh` command, but can come before or after the ssh authentication.
+    - This part is vital is the creation of the listener port mapped to the target IP and port.
+    - Consists of 2 main parts.
+      - The first is the -L or -R. The -L for Local-port-forwarding or the -R for Remote-port-forwarding.
+        - The -L is used when we want to create the listener port on the client (local system) mapped to a target IP and port via the server.
+        - The -R is used when we want to create the listener port on a server (remote system) mapped to a target IP and port via the client (local system).
+      - The second is the bind of the listener IP and port to the target IP and port. `<listener ip>:<listener bind port>:<target ip>:<target port>`.
+        - `<listener ip>` - This is optional. If not specified then 127.0.0.1 is assumed. 0.0.0.0 or any other configured IP on the system can be specified. When using 0.0.0.0, this will make the listening port a gateway forwarding port. This means the port can be targeted like a service port by any remote system. Gateway forwarding must be enabled in the /etc/ssh/sshd_config file to make the listening port a gateway forwarding port.
+        - `<listener bind port>` - This is mandatory. A port (typically above 1023) is specified as the listener port for this connection.
+        - `<target ip>` - This is mandatory. The IP address of the target that is accessible from the pivot.
+        - `<target port>` - This is mandatory. The port on the target that is accessible from the pivot.
+    - Optionally we can create a Dynamic tunnel using -D.
+      - The -D creates a port on the client (local system) and sets up a SOCKS4 proxy tunnel where the target ip:port can be specified dynamically via the server (remote system).
+      - The port created can be any ephemeral port but typically we use port 9050 which is used with The Onion Router ([TOR](https://www.torproject.org/)).
+    - The options. These are not required but can be used.
+      - `N` - Do not execute a remote command. This is useful for just forwarding ports. This is typically used in conjunction with the T option.
+      - `T` - Disable pseudo-terminal allocation. This will prevent the creation of a remote shell. This is typically used in conjunction with the N option.
+      - `X` - Allows for X11 forwarding. Typically used with typical ssh remote connections. Not typically used with ssh port forwarding.
+      - `v` - Verbose mode. Causes ssh to print debugging messages about its progress. Can be used to troubleshoot an ssh connection. Not used for any typical remote ssh connection or ssh port forward.
+      - `f` - Requests ssh to go to background just before command execution. When used the ssh will request the authenticating password then background. This is not to be confused with the & used with typical process backgrounding.
 
 
 
@@ -640,281 +613,215 @@ Local Forwarding
 Local port forwarding is used to forward a port on a client’s machine to a server machine. An SSH client allocates a local socket to listen for connections, once a connection is received, a secure tunnel is established. The server is then forwarded to the destination and port established in the port forward command issued by the client.
 
 [Syntax:](https://miro.com/app/board/o9J_klSqCSY=/?moveToWidget=3458764561528602623&cot=10)
-
+```
 $ ssh <username>@<pivot IP> -L <local bind port>:<target IP>:<target port> -NT
 |__________________________||____________________________________________||_____|
           |                                       |                          |
    ssh authentication                     local port forward               options
+```
+
 This command performs the following:
 
-ssh: This initiates an SSH connection from the client (localhost) to a remote server.
-
-<username>: Replace this with the username you have access to on the remote server (pivot machine).
-
-<pivot IP>: Replace this with the IP address of the remote server you’re connecting to.
-
--L <local bind port>:<target IP>:<target port>: This flag (-L) specifies a local port forwarding configuration. Here’s what each part within this section does:
-
-<local bind port>: Created on your local machine that will be used to access the forwarded service. You can choose any unused port number here (commonly used ports are above 1024). This port will be mapped to 127.0.0.1 (localhost) on the client.
-
-<target IP>: This is the IP address of the target machine you want to ultimately connect to. This machine might be located behind the pivot machine (server) and not directly accessible from your local machine. The target can be the server itself by targeting 127.0.0.1 (localhost).
-
-<target port>: This is the port number of the service running on the target machine that you want to access. The port can also be on the server machine. This can be any TCP port.
-
--N: This flag tells SSH not to execute any remote commands after the tunnel is established. It keeps the SSH connection open solely for maintaining the tunnel.
-
--T: This flag disables pseudo-terminal allocation. This means no interactive shell session will be opened on the remote server.
+- `ssh`: This initiates an SSH connection from the client (localhost) to a remote server.
+- `<username>`: Replace this with the username you have access to on the remote server (pivot machine).
+- `<pivot IP>`: Replace this with the IP address of the remote server you’re connecting to.
+- `-L <local bind port>:<target IP>:<target port>`: This flag (-L) specifies a local port forwarding configuration. Here’s what each part within this section does:
+- `<local bind port>`: Created on your local machine that will be used to access the forwarded service. You can choose any unused port number here (commonly used ports are above 1024). This port will be mapped to 127.0.0.1 (localhost) on the client.
+- `<target IP>`: This is the IP address of the target machine you want to ultimately connect to. This machine might be located behind the pivot machine (server) and not directly accessible from your local machine. The target can be the server itself by targeting 127.0.0.1 (localhost).
+- `<target port>`: This is the port number of the service running on the target machine that you want to access. The port can also be on the server machine. This can be any TCP port.
+- `-N`: This flag tells SSH not to execute any remote commands after the tunnel is established. It keeps the SSH connection open solely for maintaining the tunnel.
+- `-T`: This flag disables pseudo-terminal allocation. This means no interactive shell session will be opened on the remote server.
 
 This syntax can also be written as this:
-
+```
 $ ssh -L <local bind port>:<target IP>:<target port> <username>@<pivot IP> -NT
 |__________________________________________________||____________________||_____|
                       |                                      |               |
                local port forward                    ssh authentication   options
+```
 
 
-References:
-
-
-
-Instructor Note
-Instructor Notes.
-
-
-
-4.5.1.1 Local Port Forward to localhost of server
+---
+#### 4.5.1.1 Local Port Forward to localhost of server
 Local port forwarding to the localhost of a server allows you to establish a secure communication channel between a local client and a service running on the server’s localhost (127.0.0.1). This can be useful for accessing services or resources that are only available on the server itself, such as SSH, Telnet, or a web server running locally.
 
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/8ad33138-041f-4de4-b715-572c8ceea5a9)
 
-
-local1
-
-
-
-Creates 1122 on the Internet_Host mapped to the localhost port 22 of Blue_DMZ_Host-1.
-
+- Creates 1122 on the Internet_Host mapped to the localhost port 22 of Blue_DMZ_Host-1.
+```
 $ ssh student@172.16.1.15 -L 1122:localhost:22 -NT
 or
 $ ssh -L 1122:localhost:22 student@172.16.1.15 -NT
+```
 The command performs the following:
-
-The Internet_Host (client) authenticates to the server (remote host 172.16.1.15) with student’s credentials.
-
-Establishes a local port bind (1122) on the client (Internet_Host) the command is issued from.
-
-Port forwards to the localhost (127.0.0.1) of the server (172.16.1.15) on port 22.
-
-Sets options for no terminal prompt.
+- The Internet_Host (client) authenticates to the server (remote host 172.16.1.15) with student’s credentials.
+- Establishes a local port bind (1122) on the client (Internet_Host) the command is issued from.
+- Port forwards to the localhost (127.0.0.1) of the server (172.16.1.15) on port 22.
+- Sets options for no terminal prompt.
 
 Now all traffic that goes to socket 127.0.0.1:1122 on the local machine (Internet_Host) will be sent to localhost:22 on 172.16.1.15.
-
+```
 $ ssh student@localhost -p 1122
 Blue_DMZ_Host-1~$
+```
+---
 
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/1e023423-edd4-4f46-bc5f-6e81379ef4ab)
 
-
-
-local2
-
-
-
-Creates 1123 on the Internet_Host mapped to the localhost port 23 of Blue_DMZ_Host-1.
-
+- Creates 1123 on the Internet_Host mapped to the localhost port 23 of Blue_DMZ_Host-1.
+```
 $ ssh student@172.16.1.15 -L 1123:localhost:23 -NT
 or
 $ ssh -L 1123:localhost:23 student@172.16.1.15 -NT
+```
 The command performs the following:
-
-The Internet_Host (client) authenticates to the server (remote host 172.16.1.15) with student’s credentials.
-
-Establishes a local port bind (1123) on the client (Internet_Host) the command is issued from.
-
-Port forwards to the localhost (127.0.0.1) of the server (172.16.1.15) on port 23.
-
-Sets options for no terminal prompt.
+- The Internet_Host (client) authenticates to the server (remote host 172.16.1.15) with student’s credentials.
+- Establishes a local port bind (1123) on the client (Internet_Host) the command is issued from.
+- Port forwards to the localhost (127.0.0.1) of the server (172.16.1.15) on port 23.
+- Sets options for no terminal prompt.
 
 Now all traffic that goes to socket 127.0.0.1:1123 on the local machine (Internet_Host) will be sent to localhost:23 on 172.16.1.15.
-
+```
 $ telnet localhost 1123
 Blue_DMZ_Host-1~$
+```
+---
 
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/569c5ce1-1882-468c-8d2c-adc9fb96a616)
 
-
-
-local3
-
-
-
-Creates 1180 on the Internet_Host mapped to the localhost port 80 of Blue_DMZ_Host-1.
-
+- Creates 1180 on the Internet_Host mapped to the localhost port 80 of Blue_DMZ_Host-1.
+```
 $ ssh student@172.16.1.15 -L 1180:localhost:80 -NT
 or
 $ ssh -L 1180:localhost:80 student@172.16.1.15 -NT
+```
 The command performs the following:
-
-The Internet_Host (client) authenticates to the server (remote host 172.16.1.15) with student’s credentials.
-
-Establishes a local port bind (1180) on the client (Internet_Host) the command is issued from.
-
-Port forwards to the localhost (127.0.0.1) of the server (172.16.1.15) on port 80.
-
-Sets options for no terminal prompt.
+- The Internet_Host (client) authenticates to the server (remote host 172.16.1.15) with student’s credentials.
+- Establishes a local port bind (1180) on the client (Internet_Host) the command is issued from.
+- Port forwards to the localhost (127.0.0.1) of the server (172.16.1.15) on port 80.
+- Sets options for no terminal prompt.
 
 Now all traffic that goes to socket 127.0.0.1:1180 on the local machine (Internet_Host) will be sent to localhost:80 on 172.16.1.15.
-
+```
 $ firefox http://localhost:1180
 {Webpage of Blue_DMZ_Host-1}
-
+```
 
 ---
 #### 4.5.1.2 Local Port Forward to remote target via server
 Local port forwarding to a remote target via a server allows you to establish a secure communication channel between a local client and a service running on a remote target accessible via the server. This can be useful for accessing resources or services that are not directly accessible from your local machine but can be reached through an intermediate server.
 
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/05fc8300-6f24-41d0-8e4a-5a0c6ccb6b68)
 
-
-local4
-
-
-
-Creates 2222 on the Internet_Host mapped to port 22 of Blue_INT_DMZ_Host-1 (172.16.40.10) via the server Blue_DMZ_Host-1 (172.16.1.15).
-
+- Creates 2222 on the Internet_Host mapped to port 22 of Blue_INT_DMZ_Host-1 (172.16.40.10) via the server Blue_DMZ_Host-1 (172.16.1.15).
+```
 $ ssh student@172.16.1.15 -L 2222:172.16.40.10:22 -NT
 or
 $ ssh -L 2222:172.16.40.10:22 student@172.16.1.15 -NT
+```
 The command performs the following:
-
-The Internet_Host (client) authenticates to the server (remote host 172.16.1.15) with student’s credentials.
-
-Establishes a local port bind (2222) on the client (Internet_Host) the command is issued from.
-
-Port forwards to the the target 172.16.40.10 on port 22.
-
-Sets options for no terminal prompt.
+- The Internet_Host (client) authenticates to the server (remote host 172.16.1.15) with student’s credentials.
+- Establishes a local port bind (2222) on the client (Internet_Host) the command is issued from.
+- Port forwards to the the target 172.16.40.10 on port 22.
+- Sets options for no terminal prompt.
 
 Now all traffic that goes to socket 127.0.0.1:2222 on the local machine (Internet_Host) will be sent to 172.16.40.10:22.
-
+```
 $ ssh student@localhost -p 2222
 Blue_INT_DMZ_Host-1~$
+```
+---
 
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/6cd71c13-5cb5-49e4-b190-fe3c28cc0581)
 
-
-
-local5
-
-
-
-Creates 2223 on the Internet_Host mapped to port 23 of Blue_INT_DMZ_Host-1 (172.16.40.10) via the server Blue_DMZ_Host-1 (172.16.1.15).
-
+- Creates 2223 on the Internet_Host mapped to port 23 of Blue_INT_DMZ_Host-1 (172.16.40.10) via the server Blue_DMZ_Host-1 (172.16.1.15).
+```
 $ ssh student@172.16.1.15 -L 2223:172.16.40.10:23 -NT
 or
 $ ssh -L 2223:172.16.40.10:23 student@172.16.1.15 -NT
+```
 The command performs the following:
-
-The Internet_Host (client) authenticates to the server (remote host 172.16.1.15) with student’s credentials.
-
-Establishes a local port bind (2223) on the client (Internet_Host) the command is issued from.
-
-Port forwards to the the target 172.16.40.10 on port 23.
-
-Sets options for no terminal prompt.
+- The Internet_Host (client) authenticates to the server (remote host 172.16.1.15) with student’s credentials.
+- Establishes a local port bind (2223) on the client (Internet_Host) the command is issued from.
+- Port forwards to the the target 172.16.40.10 on port 23.
+- Sets options for no terminal prompt.
 
 Now all traffic that goes to socket 127.0.0.1:2223 on the local machine (Internet_Host) will be sent to 172.16.40.10:23.
-
+```
 $ telnet localhost 2223
 Blue_INT_DMZ_Host-1~$
+```
+---
 
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/b877697f-9750-4d48-8e5e-d60be75f56af)
 
-
-
-local6
-
-
-
-Creates 2280 on the Internet_Host mapped to port 80 of Blue_INT_DMZ_Host-1 (172.16.40.10) via the server Blue_DMZ_Host-1 (172.16.1.15).
-
+- Creates 2280 on the Internet_Host mapped to port 80 of Blue_INT_DMZ_Host-1 (172.16.40.10) via the server Blue_DMZ_Host-1 (172.16.1.15).
+```
 $ ssh student@172.16.1.15 -L 2280:172.16.40.10:80 -NT
 or
 $ ssh -L 2280:172.16.40.10:80 student@172.16.1.15 -NT
+```
 The command performs the following:
-
-The Internet_Host (client) authenticates to the server (remote host 172.16.1.15) with student’s credentials.
-
-Establishes a local port bind (2280) on the client (Internet_Host) the command is issued from.
-
-Port forwards to the the target 172.16.40.10 on port 80.
-
-Sets options for no terminal prompt.
+- The Internet_Host (client) authenticates to the server (remote host 172.16.1.15) with student’s credentials.
+- Establishes a local port bind (2280) on the client (Internet_Host) the command is issued from.
+- Port forwards to the the target 172.16.40.10 on port 80.
+- Sets options for no terminal prompt.
 
 Now all traffic that goes to socket 127.0.0.1:2280 on the local machine (Internet_Host) will be sent to 172.16.40.10:80.
-
+```
 $ firefox http://localhost:2280
 {Webpage of Blue_INT_DMZ_Host-1}
-
+```
 
 ---
 #### 4.5.1.3 Local Port Forward through a previously established port forward to extend a tunnel
 To extend a tunnel by forwarding a local port through a previously established port forward, you can leverage SSH’s ability to create multiple layers of port forwarding. This method allows you to create a nested or chained set of SSH tunnels, enabling you to access services on remote hosts that are not directly reachable from your local machine.
 
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/3babb45f-cb06-4339-9152-9d42e213d0d4)
 
-
-local4
-
-
-
-Creates 2222 on the Internet_Host mapped to port 22 of Blue_INT_DMZ_Host-1 (172.16.40.10) via the server Blue_DMZ_Host-1 (172.16.1.15).
-
+- Creates 2222 on the Internet_Host mapped to port 22 of Blue_INT_DMZ_Host-1 (172.16.40.10) via the server Blue_DMZ_Host-1 (172.16.1.15).
+```
 $ ssh student@172.16.1.15 -L 2222:172.16.40.10:22 -NT
 or
 $ ssh -L 2222:172.16.40.10:22 student@172.16.1.15 -NT
+```
 The command performs the following:
-
-The Internet_Host (client) authenticates to the server (remote host 172.16.1.15) with student’s credentials.
-
-Establishes a local port bind (2222) on the client (Internet_Host) the command is issued from.
-
-Port forwards to the the target 172.16.40.10 on port 22.
-
-Sets options for no terminal prompt.
+- The Internet_Host (client) authenticates to the server (remote host 172.16.1.15) with student’s credentials.
+- Establishes a local port bind (2222) on the client (Internet_Host) the command is issued from.
+- Port forwards to the the target 172.16.40.10 on port 22.
+- Sets options for no terminal prompt.
 
 Now all traffic that goes to socket 127.0.0.1:2222 on the local machine (Internet_Host) will be sent to 172.16.40.10:22.
+---
+- We will now use this previous tunnel to establish another tunnel through it.
+  - We will authenticate to the remote host 172.16.40.10 through the tunnel by calling localhost -p 2222.
 
-We will now use this previous tunnel to establish another tunnel through it.
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/51ccec4c-6a0c-4f77-8e7a-fbd5595fe86d)
 
-We will authenticate to the remote host 172.16.40.10 through the tunnel by calling localhost -p 2222.
-
-
-
-doublelocal1
-
-
-
-Creates 3322 on the Internet_Host mapped to port 22 of Blue_Host-1 (172.16.82.106) via the server Blue_INT_DMZ_Host-1 (127.0.0.1:2222)
-
+- Creates 3322 on the Internet_Host mapped to port 22 of Blue_Host-1 (172.16.82.106) via the server Blue_INT_DMZ_Host-1 (127.0.0.1:2222)
+```
 $ ssh student@localhost -p 2222 -L 3322:172.16.82.106:22 -NT
 $ ssh student@localhost -p 3322
 Blue_Host-1~$
+```
 
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/7644bc08-0db0-4287-9ba9-853f4157ef15)
 
-doublelocal2
-
-
-
-Creates 3323 on the Internet_Host mapped to port 23 of Blue_Host-1 (172.16.82.106) via the server Blue_INT_DMZ_Host-1 (127.0.0.1:2222)
-
+- Creates 3323 on the Internet_Host mapped to port 23 of Blue_Host-1 (172.16.82.106) via the server Blue_INT_DMZ_Host-1 (127.0.0.1:2222)
+```
 $ ssh student@localhost -p 2222 -L 3323:172.16.82.106:23 -NT
 $ telnet localhost 3323
 Blue_Host-1~$
+```
 
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/136cf7a8-1b2e-4383-8de7-1fb264513c36)
 
-doublelocal3
-
-
-
-Creates 3380 on the Internet_Host mapped to port 80 of Blue_Host-1 (172.16.82.106) via the server Blue_INT_DMZ_Host-1 (127.0.0.1:2222)
-
+- Creates 3380 on the Internet_Host mapped to port 80 of Blue_Host-1 (172.16.82.106) via the server Blue_INT_DMZ_Host-1 (127.0.0.1:2222)
+```
 $ ssh student@localhost -p 2222 -L 3380:172.16.82.106:80 -NT
 $ firefox http://localhost:3380
 {Webpage of Blue_Host-1}
+```
 
 
 ---
@@ -924,72 +831,64 @@ Dynamic port forwarding provides the ability to dynamically set up and tear down
 
 Dynamic port forwarding is a feature of SSH that allows you to create a SOCKS proxy server on your local machine. This proxy server forwards traffic through an encrypted SSH connection to a remote SSH server, which then forwards the traffic to its destination on the internet. It’s particularly useful for securely tunneling your internet traffic through an SSH connection, bypassing network restrictions, and enhancing privacy and security.
 
-Dynamic Port Forwarding Uses
+- Dynamic Port Forwarding Uses
 Dynamic port forwarding provides the ability to dynamically set up and tear down connections via a proxy to a specified port. This is extremely useful for performing actions on a remote network through tunnels and port forwards that have been previously established. Doing this allows the tools on a client to interact with hosts and services on a remote network dynamically.
 
-How does Dynamic Port Forwarding work?
+- How does Dynamic Port Forwarding work?
 Dynamic port forwarding works by allocating a socket to listen to a port on the local side, optionally bound to the specified bind_address. Whenever a connection is made to this port, the connection is forwarded over the secure channel, and the application protocol is then used to determine where to connect to from the remote machine. Currently the SOCKS4 and SOCKS5 protocols are supported, and ssh will act as a SOCKS server
-
+```
 $ ssh <user>@<IP address> -D 9050 -NT
 |_______________________||______||__|
           |                 |      |
   ssh authentication     dynamic  options
+```
 or
-
+```
 $ ssh -D 9050 <user>@<IP address> -NT
 |____________||_________________||__|
         |            |            |
      dynamic  ssh authentication options
+```
+
 The above command performs the following:
-
-ssh: Initiates an SSH connection from the client (localhost) to a remote server.
-
-<username>: Replace this with the username you have access to on the remote server (pivot machine).
-
-<IP address>: Replace this with the IP address of the remote server you’re connecting to.
-
--D 9050: This flag (-D) specifies a dynamic port forwarding configuration for a SOCKS proxy.
-
-9050: This is the port number on the remote server that will be used by the SOCKS proxy which is the port used by the tool proxychains. You can choose any unused port number here, but commonly used ports for SOCKS proxies are between 1024 and 49151.
-
--N: This flag tells SSH not to execute any remote commands after the tunnel is established. It keeps the SSH connection open solely for maintaining the tunnel.
-
--T: This flag disables pseudo-terminal allocation. This means no interactive shell session will be opened on the remote server.
+- `ssh`: Initiates an SSH connection from the client (localhost) to a remote server.
+- `<username>`: Replace this with the username you have access to on the remote server (pivot machine).
+- `<IP address>`: Replace this with the IP address of the remote server you’re connecting to.
+- `-D 9050`: This flag (-D) specifies a dynamic port forwarding configuration for a SOCKS proxy.
+- `9050`: This is the port number on the remote server that will be used by the SOCKS proxy which is the port used by the tool proxychains. You can choose any unused port number here, but commonly used ports for SOCKS proxies are between 1024 and 49151.
+- `-N`: This flag tells SSH not to execute any remote commands after the tunnel is established. It keeps the SSH connection open solely for maintaining the tunnel.
+- `-T`: This flag disables pseudo-terminal allocation. This means no interactive shell session will be opened on the remote server.
 
 
 ---
 #### 4.5.2.1 Dynamic Port Forwarding to server
 
-
-dynamic1
-
-
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/d3ed277f-4e7e-4101-8812-2fcb13baed34)
 
 Dynamic Port Forwarding example:
-
+```
 $ ssh student@172.16.1.15 -D 9050 -NT
 or
 $ ssh -D 9050 student@172.16.1.15 -NT
+```
+
 The above command performs the the following:
-- Sends authentication credentials of student to the SSH port of 172.16.1.15. - Opens up a Dynamic Port Forward with port 9050 (enabling the next command to us the proxychains tool). - Sets options for no terminal prompt.
-
-With this extablished tunnel mapped to port 9050 on the Internet_Host mapped to the SSH port on the server Blue_DMZ_Host-1 (172.16.1.15).
-
-We do not need specify a target IP or port.
-
-With dynamic tunnels we can pick any IP and TCP port accessible from the server Blue_DMZ_Host-1 (172.16.1.15).
-
-We choose port 9050 because this is the default port for the proxifying tool called proxychains.
-
-ProxyChains is a tool used for proxying network connections through intermediary servers. It allows you to route TCP and DNS traffic through a series of proxy servers, enabling you to hide your identity, bypass firewalls, and access resources that may be restricted by network policies.
-
+> - Sends authentication credentials of student to the SSH port of 172.16.1.15. 
+> - Opens up a Dynamic Port Forward with port 9050 (enabling the next command to us the proxychains tool). 
+> - Sets options for no terminal prompt.
+- With this extablished tunnel mapped to port 9050 on the Internet_Host mapped to the SSH port on the server Blue_DMZ_Host-1 (172.16.1.15).
+- We do not need specify a target IP or port.
+- With dynamic tunnels we can pick any IP and TCP port accessible from the server Blue_DMZ_Host-1 (172.16.1.15).
+- We choose port 9050 because this is the default port for the proxifying tool called proxychains.
+  - ProxyChains is a tool used for proxying network connections through intermediary servers. It allows you to route TCP and DNS traffic through a series of proxy servers, enabling you to hide your identity, bypass firewalls, and access resources that may be restricted by network policies.
+```
 $ proxychains ./scan.sh
 $ proxychains nmap -Pn -sT 172.16.40.0/27 -p 21-23,80
 $ proxychains ssh student@172.16.40.10
 $ proxychains telnet 172.16.40.10
 $ proxychains wget -r http://172.16.40.10
 $ proxychains wget -r ftp://172.16.40.10
-
+```
 
 References:  
 http://proxychains.net/  
@@ -1002,36 +901,32 @@ Dynamic port forwarding through a previously established port forward involves c
 
 Create a Dynamic Port Forward through an already established Local Port Forward:
 
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/e30ce20d-653b-4932-8112-dbb99836cb4e)
 
-
-dynamic2
-
-
-
-Creates 2222 on the Internet_Host mapped to port 22 of Blue_INT_DMZ_Host-1 (172.16.40.10) via the server Blue_DMZ_Host-1 (172.16.1.15).
-
+- Creates 2222 on the Internet_Host mapped to port 22 of Blue_INT_DMZ_Host-1 (172.16.40.10) via the server Blue_DMZ_Host-1 (172.16.1.15).
+```
 $ ssh student@172.16.1.15 -L 2222:172.16.40.10:22 -NT
 or
 $ ssh -L 2222:172.16.40.10:22 student@172.16.1.15 -NT
+```
 Create the Dynamic Port Forward by authenticating through the port 2222 we just created.
-
+```
 $ ssh student@localhost -p 2222 -D 9050 -NT
 or
 $ ssh -D 9050 student@localhost -p 2222 -NT
+```
 The above command does the following:
-
-Authenticates to Blue_INT_DMZ_Host-1 (172.16.40.10) by calling the local port 2222 we establish from the SSH tunnel from prior.
-
-Opens up a Dynamic Port Forward with port 9050 (Be sure to close out any other dynamic tunnels using port 9050 first).
-
-Sets options for verbosity and no terminal prompt.
-
+- Authenticates to Blue_INT_DMZ_Host-1 (172.16.40.10) by calling the local port 2222 we establish from the SSH tunnel from prior.
+- Opens up a Dynamic Port Forward with port 9050 (Be sure to close out any other dynamic tunnels using port 9050 first).
+- Sets options for verbosity and no terminal prompt.
+```
 $ proxychains ./scan.sh
 $ proxychains nmap -Pn -sT 172.16.82.96/27 -p 21-23,80
 $ proxychains ssh student@172.16.82.106
 $ proxychains telnet 172.16.82.106
 $ proxychains wget -r http://172.16.82.106
 $ proxychains wget -r ftp://172.16.82.106
+```
 
 
 ---
@@ -1041,118 +936,96 @@ Remote port forwarding is a feature of SSH that allows you to securely expose a 
 Remote port forwarding is used to give access to a client’s machine from the point of view of the writer of the command. Remote port forwarding will open up a port on the remote machine and forward all traffic from that designated port through the pivot point of where the command was written.
 
 Syntax:
-
+```
 $ ssh <user>@<remote IP> -R <RHP>:<target IP>:<target port> -NT
 |_______________________||________________________________||___|
           |                             |                    |
   ssh authentication          remote port forward         options
+```
 or
-
+```
 $ ssh -R <RHP>:<target IP>:<target port> <user>@<remote IP> -NT
 |______________________________________||__________________||___|
               |                                 |             |
       remote port forward                ssh authentication options
+```
 The above command performs the following:
-
-ssh: This initiates an SSH connection from the client (localhost) to a remote server.
-
-<username>: Replace this with the username you have access to on the remote server (pivot machine).
-
-<pivot IP>: Replace this with the IP address of the remote server you’re connecting to.
-
--R <local bind port>:<target IP>:<target port>: This flag (-R) specifies a remote port forwarding configuration. Here’s what each part within this section does:
-
-<local bind port>: Created on the remote server, this becomes the port that will be used to access the forwarded service. This port should not be in use by any other service on the pivot machine. This port will be mapped to 127.0.0.1 (localhost) on the server.
-
-<target IP>: This is the IP address of the target machine you want to ultimately give access to. This can also be the system that you are on by using 127.0.0.1 (localhost) or a machine that is accessible from your local machine but not from the remote server where you created the port.
-
-<target port>: This is the port number on target machine you want to ultimately give access to. The port can also be on on your local machine. This can be any TCP port.
-
--N: This flag tells SSH not to execute any remote commands after the tunnel is established. It keeps the SSH connection open solely for maintaining the tunnel.
-
--T: This flag disables pseudo-terminal allocation. This means no interactive shell session will be opened on the remote server.
+- `ssh`: This initiates an SSH connection from the client (localhost) to a remote server.
+- `<username>`: Replace this with the username you have access to on the remote server (pivot machine).
+- `<pivot IP>`: Replace this with the IP address of the remote server you’re connecting to.
+- `-R` <local bind port>:<target IP>:<target port>: This flag (-R) specifies a remote port forwarding configuration. Here’s what each part within this section does:
+- `<local bind port>`: Created on the remote server, this becomes the port that will be used to access the forwarded service. This port should not be in use by any other service on the pivot machine. This port will be mapped to 127.0.0.1 (localhost) on the server.
+- `<target IP>`: This is the IP address of the target machine you want to ultimately give access to. This can also be the system that you are on by using 127.0.0.1 (localhost) or a machine that is accessible from your local machine but not from the remote server where you created the port.
+- `<target port>`: This is the port number on target machine you want to ultimately give access to. The port can also be on on your local machine. This can be any TCP port.
+- `-N`: This flag tells SSH not to execute any remote commands after the tunnel is established. It keeps the SSH connection open solely for maintaining the tunnel.
+- `-T`: This flag disables pseudo-terminal allocation. This means no interactive shell session will be opened on the remote server.
 
 
 ---
 #### 4.5.3.1 Remote Port Forwarding from localhost of client
 Remote port forwarding from the localhost of the client involves forwarding a port from the client’s localhost to a remote server. This allows incoming connections to the specified port on the client’s localhost to be forwarded to a port on the remote server, enabling access to services running on the client’s machine from the remote server.
 
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/cef97f04-7ae4-42df-83c1-a1c6bcdce982)
 
-
-remote1
-
-
-
-Creates 4422 on the Internet_Host mapped to the localhost port 22 of Blue_DMZ_Host-1.
-
+- Creates 4422 on the Internet_Host mapped to the localhost port 22 of Blue_DMZ_Host-1.
+```
 Blue_DMZ_Host-1~$ ssh student@10.10.0.40 -R 4422:localhost:22 -NT
 or
 Blue_DMZ_Host-1~$ ssh -R 4422:localhost:22 student@10.10.0.40 -NT
+```
 The above command performs the following:
-
-The Blue_DMZ_Host-1 (client) authenticates to the server (remote host 10.10.0.40) with student’s credentials.
-
-Establishes a local port bind (4422) on the server (Internet_Host).
-
-On the Internet_Host port 127.0.0.1:4422 forwards to the localhost (127.0.0.1) of the client (172.16.1.15) on port 22.
-
-Sets options for no terminal prompt.
+- The Blue_DMZ_Host-1 (client) authenticates to the server (remote host 10.10.0.40) with student’s credentials.
+- Establishes a local port bind (4422) on the server (Internet_Host).
+- On the Internet_Host port 127.0.0.1:4422 forwards to the localhost (127.0.0.1) of the client (172.16.1.15) on port 22.
+- Sets options for no terminal prompt.
 
 Now all traffic that goes to socket 127.0.0.1:4422 on the local machine (Internet_Host) will be sent to localhost:22 on 172.16.1.15.
-
+```
 $ ssh student@localhost -p 4422
 Blue_DMZ_Host-1~$
+```
+---
 
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/aa063343-aec0-4d58-818f-1055eeb03fad)
 
-remote2
-
-
-
-Creates 4423 on the Internet_Host mapped to the localhost port 23 of Blue_DMZ_Host-1.
-
+- Creates 4423 on the Internet_Host mapped to the localhost port 23 of Blue_DMZ_Host-1.
+```
 Blue_DMZ_Host-1~$ ssh student@10.10.0.40 -R 4423:localhost:23 -NT
 or
 Blue_DMZ_Host-1~$ ssh -R 4423:localhost:23 student@10.10.0.40 -NT
+```
 The above command performs the following:
-
-The Blue_DMZ_Host-1 (client) authenticates to the server (remote host 10.10.0.40) with student’s credentials.
-
-Establishes a local port bind (4423) on the server (Internet_Host).
-
-On the Internet_Host port 127.0.0.1:4423 forwards to the localhost (127.0.0.1) of the client (172.16.1.15) on port 23.
-
-Sets options for no terminal prompt.
+- The Blue_DMZ_Host-1 (client) authenticates to the server (remote host 10.10.0.40) with student’s credentials.
+- Establishes a local port bind (4423) on the server (Internet_Host).
+- On the Internet_Host port 127.0.0.1:4423 forwards to the localhost (127.0.0.1) of the client (172.16.1.15) on port 23.
+- Sets options for no terminal prompt.
 
 Now all traffic that goes to socket 127.0.0.1:4423 on the local machine (Internet_Host) will be sent to localhost:23 on 172.16.1.15.
-
+```
 $ telnet localhost 4423
 Blue_DMZ_Host-1~$
+```
+---
 
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/80100fa7-9a87-44a5-a40b-9ba7aec6468b)
 
-remote3
-
-
-
-Creates 4480 on the Internet_Host mapped to the localhost port 80 of Blue_DMZ_Host-1.
-
+- Creates 4480 on the Internet_Host mapped to the localhost port 80 of Blue_DMZ_Host-1.
+```
 Blue_DMZ_Host-1~$ ssh student@10.10.0.40 -R 4480:localhost:80 -NT
 or
 Blue_DMZ_Host-1~$ ssh -R 4480:localhost:80 student@10.10.0.40 -NT
+```
 The above command performs the following:
-
-The Blue_DMZ_Host-1 (client) authenticates to the server (remote host 10.10.0.40) with student’s credentials.
-
-Establishes a local port bind (4480) on the server (Internet_Host).
-
-On the Internet_Host port 127.0.0.1:4480 forwards to the localhost (127.0.0.1) of the client (172.16.1.15) on port 80.
-
-Sets options for no terminal prompt.
+- The Blue_DMZ_Host-1 (client) authenticates to the server (remote host 10.10.0.40) with student’s credentials.
+- Establishes a local port bind (4480) on the server (Internet_Host).
+- On the Internet_Host port 127.0.0.1:4480 forwards to the localhost (127.0.0.1) of the client (172.16.1.15) on port 80.
+- Sets options for no terminal prompt.
 
 Now all traffic that goes to socket 127.0.0.1:4480 on the local machine (Internet_Host) will be sent to localhost:80 on 172.16.1.15.
-
+```
 $ firefox http://localhost:4480
 {Webpage of Blue_DMZ_Host-1}
-
+```
 
 ---
 #### 4.5.3.2 Remote Port Forwarding to remote target via client
@@ -1160,82 +1033,67 @@ Remote port forwarding to a remote target via a client involves forwarding a por
 
 Remote port forwarding from the localhost of the client involves forwarding a port from the client’s localhost to a remote server. This allows incoming connections to the specified port on the client’s localhost to be forwarded to a port on the remote server, enabling access to services running on the client’s machine from the remote server.
 
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/eb6820a2-dd38-4237-920b-1f437dd1cf4d)
 
-
-remote4
-
-
-
-Creates 5522 on the Internet_Host mapped to port 22 of Blue_INT_DMZ_Host-1.
-
+- Creates 5522 on the Internet_Host mapped to port 22 of Blue_INT_DMZ_Host-1.
+```
 Blue_DMZ_Host-1~$ ssh student@10.10.0.40 -R 5522:172.16.40.10:22 -NT
 or
 Blue_DMZ_Host-1~$ ssh -R 5522:172.16.40.10:22 student@10.10.0.40 -NT
+```
 The above command performs the following:
-
-The Blue_DMZ_Host-1 (client) authenticates to the server (remote host 10.10.0.40) with student’s credentials.
-
-Establishes a local port bind (5522) on the server (Internet_Host).
-
-On the Internet_Host port 127.0.0.1:5522 forwards to the target 172.16.40.10:22 via the client 172.16.1.15.
-
-Sets options for no terminal prompt.
+- The Blue_DMZ_Host-1 (client) authenticates to the server (remote host 10.10.0.40) with student’s credentials.
+- Establishes a local port bind (5522) on the server (Internet_Host).
+- On the Internet_Host port 127.0.0.1:5522 forwards to the target 172.16.40.10:22 via the client 172.16.1.15.
+- Sets options for no terminal prompt.
 
 Now all traffic that goes to socket 127.0.0.1:5522 on the local machine (Internet_Host) will be sent to 172.16.40.10:22.
-
+```
 $ ssh student@localhost -p 5522
 Blue_INT_DMZ_Host-1~$
+```
+---
 
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/cc2200ff-108b-4355-b796-5fa86bd17b29)
 
-remote5
-
-
-
-Creates 5523 on the Internet_Host mapped to port 23 of Blue_INT_DMZ_Host-1.
-
+- Creates 5523 on the Internet_Host mapped to port 23 of Blue_INT_DMZ_Host-1.
+```
 Blue_DMZ_Host-1~$ ssh student@10.10.0.40 -R 5523:172.16.40.10:23 -NT
 or
 Blue_DMZ_Host-1~$ ssh -R 5523:172.16.40.10:23 student@10.10.0.40 -NT
+```
 The above command performs the following:
-
-The Blue_DMZ_Host-1 (client) authenticates to the server (remote host 10.10.0.40) with student’s credentials.
-
-Establishes a local port bind (5523) on the server (Internet_Host).
-
-On the Internet_Host port 127.0.0.1:5523 forwards to the target 172.16.40.10:23 via the client 172.16.1.15.
-
-Sets options for no terminal prompt.
+- The Blue_DMZ_Host-1 (client) authenticates to the server (remote host 10.10.0.40) with student’s credentials.
+- Establishes a local port bind (5523) on the server (Internet_Host).
+- On the Internet_Host port 127.0.0.1:5523 forwards to the target 172.16.40.10:23 via the client 172.16.1.15.
+- Sets options for no terminal prompt.
 
 Now all traffic that goes to socket 127.0.0.1:5523 on the local machine (Internet_Host) will be sent to 172.16.40.10:23.
-
+```
 $ telnet localhost 5523
 Blue_INT_DMZ_Host-1~$
+```
+---
 
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/bcb6b911-447e-4969-aaa3-ed5fb55836b0)
 
-remote6
-
-
-
-Creates 5580 on the Internet_Host mapped to port 80 of Blue_INT_DMZ_Host-1.
-
+- Creates 5580 on the Internet_Host mapped to port 80 of Blue_INT_DMZ_Host-1.
+```
 Blue_DMZ_Host-1~$ ssh student@10.10.0.40 -R 5580:172.16.40.10:80 -NT
 or
 Blue_DMZ_Host-1~$ ssh -R 5580:172.16.40.10:80 student@10.10.0.40 -NT
+```
 The above command performs the following:
-
-The Blue_DMZ_Host-1 (client) authenticates to the server (remote host 10.10.0.40) with student’s credentials.
-
-Establishes a local port bind (5580) on the server (Internet_Host).
-
-On the Internet_Host port 127.0.0.1:5580 forwards to the target 172.16.40.10:80 via the client 172.16.1.15.
-
-Sets options for no terminal prompt.
+- The Blue_DMZ_Host-1 (client) authenticates to the server (remote host 10.10.0.40) with student’s credentials.
+- Establishes a local port bind (5580) on the server (Internet_Host).
+- On the Internet_Host port 127.0.0.1:5580 forwards to the target 172.16.40.10:80 via the client 172.16.1.15.
+- Sets options for no terminal prompt.
 
 Now all traffic that goes to socket 127.0.0.1:5580 on the local machine (Internet_Host) will be sent to 172.16.40.10:80.
-
+```
 $ firefox http://localhost:5580
 {Webpage of Blue_INT_DMZ_Host-1}
-
+```
 
 ---
 ### 4.5.4 Combining Local and Remote Port Forwarding
