@@ -1743,3 +1743,40 @@ https://www.trisul.org/blog/detecting-ssh-tunnels/
 https://posts.specterops.io/offensive-security-guide-to-ssh-tunnels-and-proxies-b525cbd4d4c6  
 https://www.ssh.com/academy/ssh/tunneling/example  
 https://www.arridae.com/blogs/SSH-tunnelling.php
+
+
+---
+Quick Notes:
+```
+# create Listening tunnel from atk-box to target
+IHST:$ `ssh student@172.16.82.106 -L 1111:192.168.1.10:22`
+client      server                  c port  tgt
+
+# create Reverse tunnel from target to atk-box
+BDH1:$ `ssh -R 1234:172.16.82.106:22 student@10.10.0.40`
+client         s port  tgt               server
+
+IHST:$ `ssh student@172.16.82.106 -D 9050`
+client       server                  c port
+
+IHST:$ `ssh student@localhost -1111 -D 9050`
+client       server thru open -1111    c port
+```
+
+- Normal SSH connection
+10.10.0.40:54321  -->  172.168.82.106:22
+
+- What if a firewall blocks SSH?
+10.10.0.40:54321  --> //FW//    172.168.82.106:22
+
+- We need to try to get around firewall through an accepted firewall port, i.e. telnet
+10.10.0.40:54321  --> //FW// -->  172.168.82.106:23
+
+- Now we can create a **Reverse** tunnel to our attack box to create access
+BDH1:$ `ssh -R 1234:172.16.82.106:22 student@10.10.0.40`
+
+10.10.0.40:54321  --> //FW// -->  172.168.82.106:23
+10.10.0.40:54321  <-- //FW// <--   172.168.82.106:22
+
+- Remove ssh keys after exercise
+`rm .ssh/known_hosts`
