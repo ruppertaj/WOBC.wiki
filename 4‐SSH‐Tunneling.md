@@ -1755,6 +1755,7 @@ client      server                  c port  tgt
 # create Reverse tunnel from target to atk-box
 BDH1:$ `ssh -R 1234:172.16.82.106:22 student@10.10.0.40`
 client         s port  tgt               server
+               "alias" for tgt ip 
 
 IHST:$ `ssh student@172.16.82.106 -D 9050`
 client       server                  c port
