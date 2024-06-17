@@ -25,6 +25,7 @@ Methods: - Enabling Promiscuous Mode - Port Mirroring (SPAN) - Test Access Point
 Effective network information monitoring is performed through the data collected from multiple sensors on a network. The sensors on a network generate different types of data for specific purposes. A sensor can be many different things, such as a tap to a firewall log. A sensor is simply a mechanism that collects information about the network.
 
 The more sensors on a network, the more man hours you need to monitor those sensors. While there are solutions out there that run a clustered set up where an analyst can monitor a frontend to read data from all the sensor nodes - this does not reduce the man hours required to accurately analyze the data. In large networks this could cost more man hours. In a large environment, multiple node / frontend setups are highly recommended.
+
 ---
 - Types of Sensors
   - In-line Sensor
@@ -44,6 +45,7 @@ The more sensors on a network, the more man hours you need to monitor those sens
     - Normal method to deploy an Intrusion Detection System (IDS).
     - As this is a copy of the network traffic, this method has zero impact on network latency. All traffic continues on as normal.
     - Malicious traffic that generates an alert will be seconds to minutes behind the actual attack.
+
 ---
 **TAP (Test Access Point)**
 
@@ -52,10 +54,12 @@ The more sensors on a network, the more man hours you need to monitor those sens
 A hardware appliance tool that allows you to access and monitor the network when placed in-line. Taps can be used by active and passive sensors. Since taps are in-line, a low quality tap on a busy network segment can lead to network latency. Bad enough latency can be a problem for legitimate authorized users, but also is easily detected by malicious users. This might cause them to change their TTP’s, or find another way to move around the network to avoid detection. Taps are not generally scalable in networks. This is because they can only capture traffic on one network segment. To capture traffic on other network segments more taps must be installed.
 
 There are two common places to locate taps - the edge of the network and the boundaries between network segments (ie before the gateway that leads out of the user lan and before the gateway that leads out of the admin lan, etc).
+
 ---
 **MitM (Man in the Middle)**
 
 Man-in-the-Middle (MitM) or On-path attacks represent a highly active form of sniffing, requiring the malicious agent to actively intervene and interject themselves between the two communicating devices. In MitM attacks, the attacker employs various techniques such as ARP spoofing, DNS spoofing, HTTPS stripping, rogue access points, and proxy servers to insert themselves into the communication flow. By successfully positioning themselves in the network path between the communicating devices, the attacker gains the ability to intercept and eavesdrop on all transmitted data. This clandestine monitoring can be executed using a variety of sophisticated sniffing tools, enabling the attacker to capture sensitive information, credentials, or other valuable data exchanged between the targeted devices.
+
 ---
 **SPAN (Switch Port for Analysis)**
 
@@ -68,6 +72,7 @@ Oversubscribing is if you have a 1 Gig port that is receiving spanned traffic fr
 SPAN may face scalability challenges, particularly in large or high-speed network environments where the volume of network traffic surpasses the capabilities of the switch or monitoring device. When mirroring network traffic to a monitoring port, the switch is tasked with duplicating all frames, leading to increased resource and bandwidth utilization. However, as the switch reaches its capacity, it may prioritize forwarding frames to their intended destinations over creating copies for monitoring purposes. This dynamic allocation of resources can result in potential packet loss, diminishing the effectiveness of network monitoring and analysis. Thus, in such scenarios, SPAN may struggle to provide comprehensive visibility into network traffic, hindering the detection and mitigation of performance issues, security threats, or network anomalies.
 
 ![image](https://github.com/ruppertaj/WOBC/assets/93789685/07922dbb-9834-44a0-b350-85e1ee9a29ea)
+
 ---
 **When to Use SPAN Ports**
 
@@ -103,6 +108,7 @@ Differences in RFC implementation across various operating systems and systems a
 By discerning the operating systems running on specific target machines, attackers gain insights into the exact vulnerabilities ripe for exploitation. Each deployed OS harbors its unique set of bugs and vulnerabilities, facilitating targeted exploitation even before vendors receive bug reports and develop corresponding patches.
 
 Consequently, fortifying defenses against OS fingerprinting holds the potential to thwart zero-day attacks. OS fingerprinting techniques encompass two overarching categories: active and passive methodologies. By understanding and strategically countering these techniques, organizations can bolster their security posture and mitigate potential threats more effectively.
+
 ---
 - **Active OS fingerprinting**
 
@@ -117,6 +123,7 @@ Active fingerprinting works by sending packets to a target and analyzing the pac
   - sinfp3
   - Satori
   - Netcat Banner Grabbing
+
 ---
 - **Passive OS fingerprinting**
 
@@ -130,6 +137,7 @@ While sniffing traffic, passive fingerprinting does its best to determine a targ
   - p0f
   - Ettercap
   - PRADS
+
 ---
 - **Fingerprinting methods:**
   - IP and TCP implementations using p0f (Passive)
@@ -545,7 +553,7 @@ Here is a list of common and popular Wireshark Display filters.
     - Individual Flags: `tcp.flags.syn == 1`, `tcp.flags.ack == 0`, `tcp.flags.urg == 1`, `tcp.flags.reset == 1`
     - Flag Combinations: `tcp.flags == 0x002`, `tcp.flags == 0x012`, `tcp.flags == 0x010`, `tcp.flags == 0x018`
   - Urgent Pointer: `tcp.urgent_pointer > 0`
-- HTTP specific filters:
+- **HTTP specific filters**:
   - `http.request`
   - `http.request.method == <method>`
     - <method> = GET, POST, HEAD, etc.
@@ -1150,13 +1158,13 @@ IOA (Indicators of Attack) and IOC (Indicators of Compromise) are both important
 
 ---
 
-- Indicator of Attack Proactive
+- Indicator of Attack - *Proactive*
   - A series of actions together that are suspicious
   - Focuses on the intent not the tools
   - Focuses on pieces that must happen so will never change
     - code execution, persistence, lateral movement
 ---
-- Indicator of Compromise Reactive
+- Indicator of Compromise - *Reactive*
   - Evidence that something has happened on a network/ host aka forensic evidence
   - Gives information that can change
     - Malware, IP addresses, exploits, signatures
