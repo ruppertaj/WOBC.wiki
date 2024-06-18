@@ -291,6 +291,9 @@ Instructor Notes
 
 
 11.1.2 Discuss filtering device types
+
+![image](https://github.com/ruppertaj/WOBC/assets/93789685/1513fdcd-298e-414b-a72c-b223c00268ca)
+
 Switch
 
 Port Based ACL (PACL) or VLAN ACL (VACL).
